@@ -117,7 +117,7 @@ export function MovieCarousel({ initialMovies }: MovieCarouselProps) {
     <div className="relative">
       {items.length > cardsPerPage ? (
         <div className="mb-4 flex items-center justify-end gap-2">
-          <span className="mr-2 text-xs font-bold text-zinc-500">
+          <span className="mr-2 text-xs font-bold text-[#a79e8e]">
             {page + 1} / {totalPages}
           </span>
           <button
@@ -125,7 +125,7 @@ export function MovieCarousel({ initialMovies }: MovieCarouselProps) {
             disabled={page <= 0}
             onClick={() => movePage(-1)}
             aria-label="이전 영화 카드"
-            className="inline-flex size-10 items-center justify-center rounded-full border border-zinc-700 bg-black text-xl font-black text-zinc-200 transition hover:border-red-700 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex size-10 items-center justify-center rounded-full border border-[#d8d0bf] bg-[#fffdf8] text-xl font-black text-[#3d3831] transition hover:border-[#c8402a] hover:text-[#c8402a] disabled:cursor-not-allowed disabled:opacity-40"
           >
             ‹
           </button>
@@ -134,7 +134,7 @@ export function MovieCarousel({ initialMovies }: MovieCarouselProps) {
             disabled={page >= totalPages - 1}
             onClick={() => movePage(1)}
             aria-label="다음 영화 카드"
-            className="inline-flex size-10 items-center justify-center rounded-full border border-zinc-700 bg-black text-xl font-black text-zinc-200 transition hover:border-red-700 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex size-10 items-center justify-center rounded-full border border-[#d8d0bf] bg-[#fffdf8] text-xl font-black text-[#3d3831] transition hover:border-[#c8402a] hover:text-[#c8402a] disabled:cursor-not-allowed disabled:opacity-40"
           >
             ›
           </button>

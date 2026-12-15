@@ -45,7 +45,7 @@ export default async function HomePage() {
       ) : null}
 
       {visibleSections.movies ? (
-        <section className="border-y border-zinc-900 bg-black/35">
+        <section className="border-y border-[#e3ded2] bg-[#f2eee5]/70">
           <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
             <SectionHeader
               eyebrow="Now Playing"
@@ -78,10 +78,10 @@ export default async function HomePage() {
               <Link
                 key={category.id}
                 href={category.href}
-                className="rounded-lg border border-zinc-800 bg-zinc-950 p-5 transition hover:border-red-700 hover:bg-zinc-900"
+                className="rounded-2xl border border-[#e3ded2] bg-[#fffdf8] p-5 shadow-sm shadow-[#262320]/5 transition hover:-translate-y-0.5 hover:border-[#c8402a]/60"
               >
-                <h2 className="text-lg font-black text-white">{category.label}</h2>
-                <p className="mt-2 text-sm leading-6 text-zinc-400">{category.description}</p>
+                <h2 className="text-lg font-black text-[#262320]">{category.label}</h2>
+                <p className="mt-2 text-sm leading-6 text-[#6d675c]">{category.description}</p>
               </Link>
             ))}
           </div>
