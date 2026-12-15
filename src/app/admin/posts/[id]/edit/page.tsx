@@ -8,7 +8,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export const runtime = "edge";
 
 type AdminEditPostPageProps = {
   params: Promise<{

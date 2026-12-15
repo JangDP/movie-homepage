@@ -1,7 +1,6 @@
 import { CategoryPage, createDynamicCategoryMetadata } from "@/components/CategoryPage";
 import type { ContentCategory } from "@/types/site";
 
-export const runtime = "edge";
 
 type DynamicCategoryPageProps = {
   params: Promise<{

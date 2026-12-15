@@ -2,7 +2,6 @@ import { siteConfig } from "@/data/site-config";
 import { absoluteUrl, escapeXml } from "@/lib/seo";
 import { fetchPublishedPostsLite } from "@/lib/supabase-rest-lite";
 
-export const runtime = "edge";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 

@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { PostDetailClient } from "@/components/PostDetailClient";
 import type { ContentCategory } from "@/types/site";
 
-export const runtime = "edge";
 
 export const metadata: Metadata = {
   title: "시네마틱 유니버스 글 보기",

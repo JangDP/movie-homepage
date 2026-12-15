@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 
-export const runtime = "edge";
 
 function supabaseRestUrl() {
   const rawUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
