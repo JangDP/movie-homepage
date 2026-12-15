@@ -111,16 +111,16 @@ function PostListOverview({
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="rounded-lg border border-zinc-800 bg-black/50 p-4 shadow-2xl shadow-black/20">
-        <div className="flex flex-col gap-3 border-b border-zinc-800 pb-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="text-sm text-zinc-400">
-            <span className="font-black text-white">전체보기</span>{" "}
-            <span className="text-zinc-500">{total.toLocaleString("ko-KR")}개의 글</span>
+      <div className="rounded-2xl border border-[#e3ded2] bg-[#fffdf8] p-4 shadow-sm shadow-[#262320]/5">
+        <div className="flex flex-col gap-3 border-b border-[#e3ded2] pb-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="text-sm text-[#6d675c]">
+            <span className="font-black text-[#262320]">전체보기</span>{" "}
+            <span className="text-[#a79e8e]">{total.toLocaleString("ko-KR")}개의 글</span>
           </div>
           <button
             type="button"
             onClick={onToggle}
-            className="self-start text-xs font-bold text-zinc-500 transition hover:text-red-400 sm:self-auto"
+            className="self-start text-xs font-bold text-[#a79e8e] transition hover:text-[#c8402a] sm:self-auto"
           >
             {open ? "목록닫기" : "목록열기"}
           </button>
@@ -128,15 +128,15 @@ function PostListOverview({
 
         {open ? (
           <>
-            <div className="hidden grid-cols-[minmax(0,1fr)_100px_120px] border-b border-zinc-800 py-2 text-xs font-bold text-zinc-500 md:grid">
+            <div className="hidden grid-cols-[minmax(0,1fr)_100px_120px] border-b border-[#e3ded2] py-2 text-xs font-bold text-[#a79e8e] md:grid">
               <span>글 제목</span>
               <span className="text-right">조회수</span>
               <span className="text-right">작성일</span>
             </div>
 
-            <div className="divide-y divide-zinc-900">
+            <div className="divide-y divide-[#e3ded2]">
               {loading ? (
-                <p className="py-6 text-center text-sm text-zinc-500">글 목록을 불러오는 중입니다.</p>
+                <p className="py-6 text-center text-sm text-[#a79e8e]">글 목록을 불러오는 중입니다.</p>
               ) : posts.length > 0 ? (
                 posts.map((item) => {
                   const active = item.id === currentPostId;
@@ -146,7 +146,7 @@ function PostListOverview({
                       key={item.id}
                       href={`/${item.category}/${item.slug}`}
                       className={`grid gap-2 py-3 text-sm transition md:grid-cols-[minmax(0,1fr)_100px_120px] md:items-center ${
-                        active ? "text-red-200" : "text-zinc-300 hover:text-white"
+                        active ? "text-[#c8402a]" : "text-[#3d3831] hover:text-[#c8402a]"
                       }`}
                     >
                       <span className="min-w-0">
@@ -157,20 +157,20 @@ function PostListOverview({
                           </span>
                         ) : null}
                       </span>
-                      <span className="text-xs text-zinc-500 md:text-right">
+                      <span className="text-xs text-[#a79e8e] md:text-right">
                         <span className="md:hidden">조회수 </span>
                         {(item.viewCount ?? 0).toLocaleString("ko-KR")}
                       </span>
-                      <span className="text-xs text-zinc-500 md:text-right">
+                      <span className="text-xs text-[#a79e8e] md:text-right">
                         <span className="md:hidden">작성일 </span>
-                        <span className="block text-zinc-400">{formatRelativeTime(item.publishedAt)}</span>
-                        <span className="block text-[11px] text-zinc-600">{formatPostDate(item.publishedAt)}</span>
+                        <span className="block text-[#6d675c]">{formatRelativeTime(item.publishedAt)}</span>
+                        <span className="block text-[11px] text-[#a79e8e]">{formatPostDate(item.publishedAt)}</span>
                       </span>
                     </Link>
                   );
                 })
               ) : (
-                <p className="py-6 text-center text-sm text-zinc-500">표시할 글이 없습니다.</p>
+                <p className="py-6 text-center text-sm text-[#a79e8e]">표시할 글이 없습니다.</p>
               )}
             </div>
 
@@ -178,7 +178,7 @@ function PostListOverview({
               <select
                 value={pageSize}
                 onChange={(event) => onPageSizeChange(Number(event.target.value))}
-                className="h-9 rounded border border-zinc-800 bg-black px-3 text-xs font-bold text-zinc-300 outline-none focus:border-red-700"
+                className="h-9 rounded border border-[#e3ded2] bg-white px-3 text-xs font-bold text-[#3d3831] outline-none focus:border-red-700"
               >
                 {postListPageSizeOptions.map((option) => (
                   <option key={option} value={option}>
@@ -192,7 +192,7 @@ function PostListOverview({
                   type="button"
                   disabled={page <= 1}
                   onClick={() => onPageChange(page - 1)}
-                  className="min-h-8 rounded border border-zinc-800 px-3 font-bold text-zinc-400 disabled:cursor-not-allowed disabled:opacity-40 hover:border-red-700 hover:text-white"
+                  className="min-h-8 rounded border border-[#e3ded2] px-3 font-bold text-[#6d675c] disabled:cursor-not-allowed disabled:opacity-40 hover:border-[#c8402a] hover:text-[#c8402a]"
                 >
                   이전
                 </button>
@@ -204,7 +204,7 @@ function PostListOverview({
                     className={`size-8 rounded border font-bold ${
                       item === page
                         ? "border-red-700 bg-red-700 text-white"
-                        : "border-zinc-800 text-zinc-400 hover:border-red-700 hover:text-white"
+                        : "border-[#e3ded2] text-[#6d675c] hover:border-[#c8402a] hover:text-[#c8402a]"
                     }`}
                   >
                     {item}
@@ -214,7 +214,7 @@ function PostListOverview({
                   type="button"
                   disabled={page >= totalPages}
                   onClick={() => onPageChange(page + 1)}
-                  className="min-h-8 rounded border border-zinc-800 px-3 font-bold text-zinc-400 disabled:cursor-not-allowed disabled:opacity-40 hover:border-red-700 hover:text-white"
+                  className="min-h-8 rounded border border-[#e3ded2] px-3 font-bold text-[#6d675c] disabled:cursor-not-allowed disabled:opacity-40 hover:border-[#c8402a] hover:text-[#c8402a]"
                 >
                   다음
                 </button>
@@ -374,7 +374,7 @@ export function PostDetailClient({ category, slug }: PostDetailClientProps) {
     return (
       <main className="min-h-screen pt-24">
         <section className="mx-auto max-w-3xl px-4 py-20 text-center">
-          <p className="text-sm font-bold text-zinc-400">글을 불러오는 중입니다.</p>
+          <p className="text-sm font-bold text-[#6d675c]">글을 불러오는 중입니다.</p>
         </section>
       </main>
     );
@@ -384,14 +384,14 @@ export function PostDetailClient({ category, slug }: PostDetailClientProps) {
     return (
       <main className="min-h-screen pt-24">
         <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="rounded-lg border border-red-900 bg-red-950/30 p-6">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-red-400">
+          <div className="rounded-lg border border-[#e8c9c2] bg-[#fdf0ec] p-6">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#c8402a]">
               Supabase Error
             </p>
-            <h1 className="mt-3 text-2xl font-black text-white">
+            <h1 className="mt-3 text-2xl font-black text-[#262320]">
               글을 불러오지 못했습니다.
             </h1>
-            <p className="mt-3 text-sm leading-6 text-red-100">{errorMessage}</p>
+            <p className="mt-3 text-sm leading-6 text-[#6d675c]">{errorMessage}</p>
           </div>
         </section>
       </main>
@@ -403,7 +403,7 @@ export function PostDetailClient({ category, slug }: PostDetailClientProps) {
       <main className="min-h-screen pt-24">
         <section className="mx-auto max-w-3xl px-4 py-20 text-center">
           <p className="text-sm font-bold text-red-500">404</p>
-          <h1 className="mt-3 text-3xl font-black text-white">글을 찾을 수 없습니다.</h1>
+          <h1 className="mt-3 text-3xl font-black text-[#262320]">글을 찾을 수 없습니다.</h1>
           <Link
             href="/"
             className="mt-6 inline-flex min-h-10 items-center rounded bg-red-700 px-4 text-sm font-bold text-white"
@@ -435,7 +435,7 @@ export function PostDetailClient({ category, slug }: PostDetailClientProps) {
         }}
       />
       <article>
-        <header className="relative isolate min-h-[520px] overflow-hidden border-b border-zinc-900">
+        <header className="relative isolate min-h-[520px] overflow-hidden border-b border-[#e3ded2]">
           {post.image ? (
             <Image
               src={post.image}
@@ -454,7 +454,7 @@ export function PostDetailClient({ category, slug }: PostDetailClientProps) {
             <h1 className="mt-4 text-3xl font-black leading-tight text-white sm:text-5xl">
               {post.title}
             </h1>
-            <p className="mt-5 max-w-3xl text-base leading-7 text-zinc-300">
+            <p className="mt-5 max-w-3xl text-base leading-7 text-zinc-200">
               {post.excerpt}
             </p>
             <div className="mt-5 flex flex-wrap gap-2 text-xs text-zinc-400">
@@ -483,14 +483,14 @@ export function PostDetailClient({ category, slug }: PostDetailClientProps) {
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded border border-zinc-800 bg-zinc-950 px-3 py-1 text-xs text-zinc-400"
+                  className="rounded-full border border-[#e3ded2] bg-[#fffdf8] px-3 py-1 text-xs text-[#6d675c]"
                 >
                   #{tag}
                 </span>
               ))}
             </div>
 
-            <div className="rounded-lg border border-zinc-800 bg-black/50 p-5 sm:p-8">
+            <div className="rounded-lg border border-[#e3ded2] bg-white/50 p-5 sm:p-8">
               <ArticleBody content={post.body} />
               <AdPlaceholder label="Article middle AdSense slot" className="my-8" />
             </div>
@@ -505,9 +505,9 @@ export function PostDetailClient({ category, slug }: PostDetailClientProps) {
 
           <aside className="space-y-5">
             <AdPlaceholder label="Sidebar AdSense slot" />
-            <div className="rounded-lg border border-zinc-800 bg-zinc-950 p-5">
-              <h2 className="text-lg font-bold text-white">{siteConfig.logoText}</h2>
-              <p className="mt-2 text-sm leading-6 text-zinc-500">
+            <div className="rounded-2xl border border-[#e3ded2] bg-[#fffdf8] p-5">
+              <h2 className="text-lg font-bold text-[#262320]">{siteConfig.logoText}</h2>
+              <p className="mt-2 text-sm leading-6 text-[#a79e8e]">
                 {siteConfig.description}
               </p>
             </div>
@@ -517,8 +517,8 @@ export function PostDetailClient({ category, slug }: PostDetailClientProps) {
 
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
         <div className="mb-5">
-          <h2 className="text-2xl font-black text-white">관련 글</h2>
-          <p className="mt-2 text-sm text-zinc-500">
+          <h2 className="text-2xl font-black text-[#262320]">관련 글</h2>
+          <p className="mt-2 text-sm text-[#a79e8e]">
             같은 카테고리의 다른 글입니다.
           </p>
         </div>

@@ -185,27 +185,27 @@ export function CommentsSection({ postId, initialComments }: CommentsSectionProp
 
     return (
       <div className="mt-3 grid gap-3">
-        <p className="rounded border border-zinc-800 bg-zinc-950 px-3 py-3 text-sm font-bold text-zinc-300">
+        <p className="rounded border border-[#e3ded2] bg-[#fffdf8] px-3 py-3 text-sm font-bold text-[#3d3831]">
           🔒 비밀글입니다.
         </p>
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={() => setSecretModeById((current) => ({ ...current, [comment.id]: "reveal" }))}
-            className="rounded border border-zinc-700 px-3 py-2 text-xs font-bold text-zinc-200 hover:border-red-700"
+            className="rounded border border-[#d8d0bf] px-3 py-2 text-xs font-bold text-[#3d3831] hover:border-red-700"
           >
             비밀번호 입력해서 보기
           </button>
           <button
             type="button"
             onClick={() => setSecretModeById((current) => ({ ...current, [comment.id]: "delete" }))}
-            className="rounded border border-red-900 px-3 py-2 text-xs font-bold text-red-300 hover:bg-red-950/40"
+            className="rounded border border-[#e8c9c2] px-3 py-2 text-xs font-bold text-[#c8402a] hover:bg-[#fdf0ec]"
           >
             삭제
           </button>
         </div>
         {mode ? (
-          <div className="grid gap-2 rounded border border-zinc-800 bg-black p-3 sm:grid-cols-[minmax(0,1fr)_100px]">
+          <div className="grid gap-2 rounded border border-[#e3ded2] bg-white p-3 sm:grid-cols-[minmax(0,1fr)_100px]">
             <input
               type="password"
               value={secretPasswords[comment.id] ?? ""}
@@ -213,7 +213,7 @@ export function CommentsSection({ postId, initialComments }: CommentsSectionProp
                 setSecretPasswords((current) => ({ ...current, [comment.id]: event.target.value }))
               }
               placeholder="비밀글 비밀번호"
-              className="rounded border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 outline-none placeholder:text-zinc-600"
+              className="rounded border border-[#e3ded2] bg-[#fffdf8] px-3 py-2 text-sm text-[#262320] outline-none placeholder:text-[#a79e8e]"
             />
             <button
               type="button"
@@ -230,20 +230,20 @@ export function CommentsSection({ postId, initialComments }: CommentsSectionProp
   }
 
   return (
-    <section className="rounded-lg border border-zinc-800 bg-zinc-950 p-5">
-      <h2 className="text-lg font-bold text-white">{"\ub313\uae00"}</h2>
+    <section className="rounded-lg border border-[#e3ded2] bg-[#fffdf8] p-5">
+      <h2 className="text-lg font-bold text-[#262320]">{"\ub313\uae00"}</h2>
       <div className="mt-5 grid gap-4">
         {rootComments.length === 0 ? (
-          <p className="text-sm text-zinc-500">
+          <p className="text-sm text-[#a79e8e]">
             {"\uc544\uc9c1 \ub313\uae00\uc774 \uc5c6\uc2b5\ub2c8\ub2e4."}
           </p>
         ) : (
           rootComments.map((comment) => (
-            <article key={comment.id} className="rounded border border-zinc-800 bg-black p-4">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500">
-                <span className="font-bold text-zinc-300">{comment.authorName}</span>
+            <article key={comment.id} className="rounded border border-[#e3ded2] bg-white p-4">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#a79e8e]">
+                <span className="font-bold text-[#3d3831]">{comment.authorName}</span>
                 {comment.isSecret ? (
-                  <span className="rounded bg-zinc-900 px-2 py-0.5 font-bold text-zinc-300">
+                  <span className="rounded bg-[#f2eee5] px-2 py-0.5 font-bold text-[#3d3831]">
                     🔒 비밀글
                   </span>
                 ) : null}
@@ -252,29 +252,29 @@ export function CommentsSection({ postId, initialComments }: CommentsSectionProp
               {comment.isSecret && !comment.body ? (
                 renderSecretControls(comment)
               ) : (
-                <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-zinc-300">{comment.body}</p>
+                <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-[#3d3831]">{comment.body}</p>
               )}
 
               {!(comment.isSecret && !comment.body) && (repliesByParent[comment.id] ?? []).length > 0 ? (
-                <div className="mt-4 grid gap-3 border-l border-red-900/70 pl-4">
+                <div className="mt-4 grid gap-3 border-l border-[#e8c9c2]/70 pl-4">
                   {(repliesByParent[comment.id] ?? []).map((reply) => (
                     <div
                       key={reply.id}
-                      className="rounded border border-zinc-800 bg-zinc-950 p-3"
+                      className="rounded border border-[#e3ded2] bg-[#fffdf8] p-3"
                     >
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#a79e8e]">
                         <span className="rounded bg-red-700 px-2 py-0.5 font-bold text-white">
                           관리자 답글
                         </span>
-                        <span className="font-bold text-zinc-300">{reply.authorName}</span>
+                        <span className="font-bold text-[#3d3831]">{reply.authorName}</span>
                         <span>{new Date(reply.createdAt).toLocaleString("ko-KR")}</span>
                       </div>
                       {reply.isSecret && !reply.body ? (
-                        <p className="mt-2 rounded border border-zinc-800 bg-black px-3 py-2 text-sm font-bold text-zinc-400">
+                        <p className="mt-2 rounded border border-[#e3ded2] bg-white px-3 py-2 text-sm font-bold text-[#6d675c]">
                           🔒 비밀 답글입니다.
                         </p>
                       ) : (
-                        <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-zinc-300">
+                        <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[#3d3831]">
                           {reply.body}
                         </p>
                       )}
@@ -291,15 +291,15 @@ export function CommentsSection({ postId, initialComments }: CommentsSectionProp
           type="text"
           name="authorName"
           placeholder={"\uc774\ub984"}
-          className="rounded border border-zinc-800 bg-black px-3 py-2 text-sm text-zinc-100 outline-none placeholder:text-zinc-600"
+          className="rounded border border-[#e3ded2] bg-white px-3 py-2 text-sm text-[#262320] outline-none placeholder:text-[#a79e8e]"
         />
         <textarea
           name="body"
           rows={4}
           placeholder="댓글을 입력해 주세요. (비밀글 등록 시 관리자와 비밀번호를 아는 작성자만 확인할 수 있습니다.)"
-          className="rounded border border-zinc-800 bg-black px-3 py-2 text-sm text-zinc-100 outline-none placeholder:text-zinc-600"
+          className="rounded border border-[#e3ded2] bg-white px-3 py-2 text-sm text-[#262320] outline-none placeholder:text-[#a79e8e]"
         />
-        <label className="flex items-center gap-2 text-sm font-bold text-zinc-300">
+        <label className="flex items-center gap-2 text-sm font-bold text-[#3d3831]">
           <input
             type="checkbox"
             checked={isSecret}
@@ -313,7 +313,7 @@ export function CommentsSection({ postId, initialComments }: CommentsSectionProp
             type="password"
             name="secretPassword"
             placeholder="비밀글 비밀번호 입력"
-            className="rounded border border-zinc-800 bg-black px-3 py-2 text-sm text-zinc-100 outline-none placeholder:text-zinc-600"
+            className="rounded border border-[#e3ded2] bg-white px-3 py-2 text-sm text-[#262320] outline-none placeholder:text-[#a79e8e]"
           />
         ) : null}
         <button
@@ -324,7 +324,7 @@ export function CommentsSection({ postId, initialComments }: CommentsSectionProp
           {pending ? "\uc800\uc7a5 \uc911..." : "\ub313\uae00 \ub4f1\ub85d"}
         </button>
       </form>
-      {message ? <p className="mt-3 text-xs text-zinc-500">{message}</p> : null}
+      {message ? <p className="mt-3 text-xs text-[#a79e8e]">{message}</p> : null}
     </section>
   );
 }
