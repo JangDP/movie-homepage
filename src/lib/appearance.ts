@@ -46,10 +46,21 @@ export async function fetchAppearanceSettings() {
     limit: "1",
   });
 
-  const response = await fetch(`${base}/site_settings?${search.toString()}`, {
-    headers,
-    cache: "no-store",
-  });
+  let response: Response;
+
+  try {
+    response = await fetch(`${base}/site_settings?${search.toString()}`, {
+      headers,
+      cache: "force-cache",
+    });
+  } catch {
+    // Cloudflare Workers runtime rejects the force-cache mode on dynamic
+    // routes (post detail pages returned 500). Retry without cache there.
+    response = await fetch(`${base}/site_settings?${search.toString()}`, {
+      headers,
+      cache: "no-store",
+    });
+  }
 
   if (!response.ok) {
     console.error("[appearance_settings]", await response.text());
