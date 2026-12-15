@@ -647,6 +647,17 @@ function ImageEditPanel({
         </div>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
           <label className="block text-xs font-bold text-zinc-400">
+            가로 크기 (px)
+            <input type="number" min={1} max={3000} placeholder="예: 600" value={attrs.widthPx ?? ""} onChange={(event) => updateImage({ widthPx: event.target.value ? Number(event.target.value) : null })} className="mt-1 w-full rounded border border-zinc-800 bg-black px-3 py-2 text-sm text-zinc-100 outline-none focus:border-red-700" />
+          </label>
+          <label className="block text-xs font-bold text-zinc-400">
+            세로 크기 (px)
+            <input type="number" min={1} max={3000} placeholder="비우면 비율 자동" value={attrs.heightPx ?? ""} onChange={(event) => updateImage({ heightPx: event.target.value ? Number(event.target.value) : null })} className="mt-1 w-full rounded border border-zinc-800 bg-black px-3 py-2 text-sm text-zinc-100 outline-none focus:border-red-700" />
+          </label>
+        </div>
+        <p className="text-xs leading-5 text-zinc-500">px를 입력하면 작게/중간/크게 선택보다 우선 적용됩니다. 세로를 비우면 원래 비율대로 자동 조절됩니다.</p>
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
+          <label className="block text-xs font-bold text-zinc-400">
             캡션 색상
             <input type="color" value={attrs.captionColor ?? "#6b7280"} onChange={(event) => updateImage({ captionColor: event.target.value })} className="mt-1 h-10 w-full rounded border border-zinc-800 bg-black px-2" />
           </label>

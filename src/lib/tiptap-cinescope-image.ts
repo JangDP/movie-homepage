@@ -10,6 +10,8 @@ export type CinescopeImageAttrs = {
   caption: string;
   align: CinescopeImageAlign;
   size: CinescopeImageSize;
+  widthPx: number | null;
+  heightPx: number | null;
   captionColor: string;
   captionSize: CinescopeCaptionSize;
   captionBold: boolean;
@@ -69,6 +71,20 @@ export const CinescopeImage = Node.create({
         default: "large",
         parseHTML: (element) => element.getAttribute("data-size") ?? "large",
       },
+      widthPx: {
+        default: null,
+        parseHTML: (element) => {
+          const value = Number(element.getAttribute("data-width-px"));
+          return Number.isFinite(value) && value > 0 ? value : null;
+        },
+      },
+      heightPx: {
+        default: null,
+        parseHTML: (element) => {
+          const value = Number(element.getAttribute("data-height-px"));
+          return Number.isFinite(value) && value > 0 ? value : null;
+        },
+      },
       captionColor: {
         default: "#6b7280",
         parseHTML: (element) => element.getAttribute("data-caption-color") ?? "#6b7280",
@@ -113,12 +129,20 @@ export const CinescopeImage = Node.create({
       .filter(Boolean)
       .join("; ");
 
+    const widthPx = Number(attrs.widthPx) > 0 ? Math.round(Number(attrs.widthPx)) : null;
+    const heightPx = Number(attrs.heightPx) > 0 ? Math.round(Number(attrs.heightPx)) : null;
+    const figureStyle = widthPx ? `width: min(100%, ${widthPx}px); max-width: 100%` : "";
+    const imgStyle = heightPx ? `height: ${heightPx}px; object-fit: contain` : "";
+
     return [
       "figure",
       mergeAttributes({
         "data-cinescope-image": "true",
         "data-align": attrs.align,
         "data-size": attrs.size,
+        "data-width-px": widthPx ? String(widthPx) : "",
+        "data-height-px": heightPx ? String(heightPx) : "",
+        style: figureStyle,
         "data-caption-color": attrs.captionColor,
         "data-caption-size": attrs.captionSize,
         "data-caption-bold": String(Boolean(attrs.captionBold)),
@@ -136,8 +160,9 @@ export const CinescopeImage = Node.create({
           alt: attrs.alt,
           loading: "lazy",
           decoding: "async",
-          width: "1200",
-          height: "675",
+          width: widthPx ? String(widthPx) : "1200",
+          height: heightPx ? String(heightPx) : "675",
+          style: imgStyle,
         },
       ],
       attrs.caption
