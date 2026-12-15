@@ -9,8 +9,18 @@ export type LitePostRow = {
 };
 
 function supabaseRestBase() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "");
-  return url ? `${url}/rest/v1` : null;
+  const raw = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  if (!raw) {
+    return null;
+  }
+  try {
+    // The env value may include a path (e.g. /rest/v1); PostgREST rejects
+    // doubled paths with PGRST125, so keep only the origin.
+    const withProtocol = raw.startsWith("http") ? raw : `https://${raw}`;
+    return `${new URL(withProtocol).origin}/rest/v1`;
+  } catch {
+    return null;
+  }
 }
 
 function supabaseHeaders() {
