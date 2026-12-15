@@ -62,19 +62,19 @@ export function Header() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/85 backdrop-blur">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[#e3ded2] bg-[#fffdf8]/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-3">
         <Link href={isAdminMode ? "/admin" : "/"} className="flex items-center gap-2">
-          <span className="flex size-8 items-center justify-center rounded bg-red-700 text-sm font-black text-white">
+          <span className="flex size-8 items-center justify-center rounded bg-[#c8402a] text-sm font-black text-white">
             C
           </span>
-          <span className="text-lg font-black text-white">{appearance.logoText}</span>
+          <span className="text-lg font-black text-[#262320]">{appearance.logoText}</span>
         </Link>
         {isAdminMode ? (
           <Link
             href="/admin"
-            className="rounded border border-red-800 bg-red-950/40 px-2.5 py-1 text-xs font-black text-red-200 transition hover:border-red-600 hover:bg-red-700 hover:text-white"
+            className="rounded border border-[#e8c9c2] bg-[#fdf0ec] px-2.5 py-1 text-xs font-black text-[#c8402a] transition hover:border-red-600 hover:bg-[#c8402a] hover:text-white"
           >
             에디터 모드
           </Link>
@@ -89,7 +89,7 @@ export function Header() {
                 key={`${item.href}-${item.label}`}
                 href={item.href}
                 className={`rounded px-3 py-2 text-sm font-semibold transition ${
-                  active ? "bg-red-700 text-white" : "text-zinc-300 hover:bg-white/10 hover:text-white"
+                  active ? "bg-[#c8402a] text-white" : "text-[#3d3831] hover:bg-[#f2eee5] hover:text-[#c8402a]"
                 }`}
               >
                 {item.label}
@@ -100,13 +100,13 @@ export function Header() {
         <div className="flex items-center gap-2">
           <Link
             href="/search"
-            className="hidden rounded border border-zinc-700 px-3 py-2 text-sm font-bold text-zinc-200 transition hover:border-red-700 hover:text-white sm:inline-flex"
+            className="hidden rounded border border-[#d8d0bf] px-3 py-2 text-sm font-bold text-[#3d3831] transition hover:border-[#c8402a] hover:text-[#c8402a] sm:inline-flex"
           >
             검색
           </Link>
           <button
             type="button"
-            className="inline-flex size-10 items-center justify-center rounded border border-zinc-700 text-zinc-200 lg:hidden"
+            className="inline-flex size-10 items-center justify-center rounded border border-zinc-700 text-[#3d3831] lg:hidden"
             aria-label="메뉴 열기"
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
@@ -116,13 +116,13 @@ export function Header() {
         </div>
       </div>
       {open ? (
-        <nav className="border-t border-white/10 bg-black px-4 py-4 lg:hidden">
+        <nav className="border-t border-[#e3ded2] bg-[#fffdf8] px-4 py-4 lg:hidden">
           <div className="mx-auto grid max-w-7xl gap-2">
             {[...menus, { label: "검색", href: "/search" }].map((item) => (
               <Link
                 key={`${item.href}-${item.label}`}
                 href={item.href}
-                className="rounded px-3 py-3 text-sm font-semibold text-zinc-200 hover:bg-white/10"
+                className="rounded px-3 py-3 text-sm font-semibold text-[#3d3831] hover:bg-[#f2eee5]"
                 onClick={() => setOpen(false)}
               >
                 {item.label}

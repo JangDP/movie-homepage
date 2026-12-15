@@ -8,7 +8,7 @@ type ArticleGridProps = {
 export function ArticleGrid({ articles }: ArticleGridProps) {
   if (articles.length === 0) {
     return (
-      <div className="rounded-lg border border-zinc-800 bg-zinc-950 p-8 text-center text-zinc-400">
+      <div className="rounded-lg border border-[#e3ded2] bg-[#fffdf8] p-8 text-center text-[#6d675c]">
         표시할 글이 없습니다.
       </div>
     );

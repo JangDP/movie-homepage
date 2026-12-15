@@ -149,8 +149,8 @@ export function PostReactions({
   }
 
   return (
-    <section className="rounded-lg border border-zinc-800 bg-zinc-950 p-5">
-      <h2 className="text-lg font-bold text-white">{"\uc601\ud654 \ubc18\uc751"}</h2>
+    <section className="rounded-lg border border-[#e3ded2] bg-[#fffdf8] p-5">
+      <h2 className="text-lg font-bold text-[#262320]">{"\uc601\ud654 \ubc18\uc751"}</h2>
       <div className="mt-4 grid gap-2 sm:grid-cols-2">
         {reactionItems.map((item) => {
           const isActive = activeTypes.has(item.type);
@@ -162,20 +162,20 @@ export function PostReactions({
               disabled={disabled}
               className={`flex min-h-11 items-center justify-between rounded border px-3 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-50 ${
                 isActive
-                  ? "border-red-700 bg-red-950/50 text-white"
-                  : "border-zinc-800 bg-black text-zinc-200 hover:border-red-700"
+                  ? "border-[#c8402a] bg-[#fdf0ec] text-[#c8402a]"
+                  : "border-[#e3ded2] bg-white text-[#3d3831] hover:border-[#c8402a]"
               }`}
               onClick={() => react(item.type)}
             >
               <span>{item.label}</span>
-              <span className={isActive ? "text-red-200" : "text-zinc-500"}>
+              <span className={isActive ? "text-[#c8402a]" : "text-[#a79e8e]"}>
                 {counts[item.type]}
               </span>
             </button>
           );
         })}
       </div>
-      {message ? <p className="mt-3 text-xs text-zinc-500">{message}</p> : null}
+      {message ? <p className="mt-3 text-xs text-[#a79e8e]">{message}</p> : null}
     </section>
   );
 }

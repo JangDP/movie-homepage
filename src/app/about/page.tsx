@@ -12,10 +12,10 @@ export default function AboutPage() {
     <main className="min-h-screen pt-24">
       <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
         <p className="text-xs font-bold uppercase tracking-[0.24em] text-red-500">About</p>
-        <h1 className="mt-3 text-3xl font-black text-white sm:text-4xl">
+        <h1 className="mt-3 text-3xl font-black text-[#262320] sm:text-4xl">
           영화를 더 선명하게 읽는 매거진
         </h1>
-        <div className="mt-8 space-y-5 text-sm leading-7 text-zinc-400 sm:text-base">
+        <div className="mt-8 space-y-5 text-sm leading-7 text-[#6d675c] sm:text-base">
           <p>
             {siteConfig.name}은 영화 뉴스, 리뷰, 관람 가이드, 추천 큐레이션을
             운영하는 전문 매거진입니다. 극장 개봉작과 OTT 신작을 함께 다루며,

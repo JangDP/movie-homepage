@@ -16,7 +16,7 @@ export async function SearchForm({ query = "" }: SearchFormProps) {
           name="q"
           defaultValue={query}
           placeholder="영화 제목, 장르, 키워드, 작성자를 검색하세요"
-          className="min-h-12 flex-1 rounded border border-zinc-800 bg-zinc-950 px-4 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-red-700"
+          className="min-h-12 flex-1 rounded border border-[#d8d0bf] bg-[#fffdf8] px-4 text-sm text-[#262320] outline-none transition placeholder:text-[#a79e8e] focus:border-red-700"
         />
         <button
           type="submit"

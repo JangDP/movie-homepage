@@ -28,7 +28,7 @@ function renderText(value: string, keyPrefix: string) {
 function ArticleImage({ block }: { block: ArticleImageBlock }) {
   return (
     <figure className={`my-8 ${alignClassName[block.align]}`}>
-      <div className="relative overflow-hidden rounded-lg border border-zinc-800 bg-zinc-950">
+      <div className="relative overflow-hidden rounded-lg border border-[#e3ded2] bg-[#fffdf8]">
         <Image
           src={block.src}
           alt={block.alt}
@@ -39,7 +39,7 @@ function ArticleImage({ block }: { block: ArticleImageBlock }) {
         />
       </div>
       {block.caption ? (
-        <figcaption className="mt-2 text-center text-xs leading-5 text-zinc-500">
+        <figcaption className="mt-2 text-center text-xs leading-5 text-[#a79e8e]">
           {block.caption}
         </figcaption>
       ) : null}
@@ -51,7 +51,7 @@ export function ArticleBody({ content }: ArticleBodyProps) {
   if (content.includes('data-cinescope-content="true"') || /<\/?(p|h1|h2|h3|h4|ul|ol|li|blockquote|img|iframe|table|hr|strong|em|u|a)\b/i.test(content)) {
     return (
       <div
-        className="cinescope-rich-content text-base leading-8 text-zinc-300"
+        className="cinescope-rich-content text-base leading-8 text-[#3d3831]"
         dangerouslySetInnerHTML={{ __html: content }}
       />
     );
@@ -60,7 +60,7 @@ export function ArticleBody({ content }: ArticleBodyProps) {
   const tokens = tokenizeArticleContent(content);
 
   return (
-    <div className="space-y-5 text-base leading-8 text-zinc-300">
+    <div className="space-y-5 text-base leading-8 text-[#3d3831]">
       {tokens.map((token, index) => {
         if (token.type === "image") {
           return <ArticleImage key={`image-${index}`} block={token.block} />;

@@ -124,11 +124,11 @@ export function CategoryArticlesClient({ categoryId, initialCategory }: Category
       </section>
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
         {isLoading ? (
-          <div className="rounded-lg border border-zinc-800 bg-zinc-950 p-8 text-center text-zinc-400">
+          <div className="rounded-lg border border-[#e3ded2] bg-[#fffdf8] p-8 text-center text-[#6d675c]">
             글을 불러오는 중입니다.
           </div>
         ) : errorMessage ? (
-          <div className="rounded-lg border border-red-900/70 bg-red-950/30 p-8 text-center text-sm text-red-200">
+          <div className="rounded-lg border border-[#e8c9c2] bg-[#fdf0ec] p-8 text-center text-sm text-[#c8402a]">
             글을 불러오지 못했습니다: {errorMessage}
           </div>
         ) : (

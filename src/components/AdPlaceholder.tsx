@@ -9,7 +9,7 @@ export function AdPlaceholder({
 }: AdPlaceholderProps) {
   return (
     <aside
-      className={`flex min-h-28 items-center justify-center rounded-lg border border-dashed border-zinc-700 bg-zinc-950/70 p-6 text-center text-sm text-zinc-500 ${className}`}
+      className={`flex min-h-28 items-center justify-center rounded-lg border border-dashed border-[#d8d0bf] bg-[#fffdf8]/70 p-6 text-center text-sm text-[#a79e8e] ${className}`}
       aria-label={label}
     >
       {label}

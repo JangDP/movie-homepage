@@ -1,6 +1,8 @@
 import Link from "next/link";
 
 import { AdPlaceholder } from "@/components/AdPlaceholder";
+import { BoxOfficeSection } from "@/components/BoxOfficeSection";
+import { UpcomingReleases } from "@/components/UpcomingReleases";
 import { FeaturedArticles } from "@/components/FeaturedArticles";
 import { HeroBanner } from "@/components/HeroBanner";
 import { LatestArticles } from "@/components/LatestArticles";
@@ -33,6 +35,25 @@ export default async function HomePage() {
         <AdPlaceholder label="Home top responsive AdSense slot" />
       </section>
 
+      <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
+        <SectionHeader
+          eyebrow="Box Office"
+          title="박스오피스와 사전 예매"
+          description="관객 수와 예매 수치를 게이지로 한눈에 정리했습니다."
+        />
+        <BoxOfficeSection />
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
+        <SectionHeader
+          eyebrow="Coming Soon"
+          title="개봉 예정"
+          description="다가오는 개봉작을 D-day와 함께 모았습니다."
+          href="/upcoming"
+        />
+        <UpcomingReleases />
+      </section>
+
       {visibleSections.featured ? (
         <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
           <SectionHeader
@@ -45,7 +66,7 @@ export default async function HomePage() {
       ) : null}
 
       {visibleSections.movies ? (
-        <section className="border-y border-zinc-900 bg-black/35">
+        <section className="border-y border-[#e3ded2] bg-[#f2eee5]/70">
           <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
             <SectionHeader
               eyebrow="Now Playing"
@@ -78,10 +99,10 @@ export default async function HomePage() {
               <Link
                 key={category.id}
                 href={category.href}
-                className="rounded-lg border border-zinc-800 bg-zinc-950 p-5 transition hover:border-red-700 hover:bg-zinc-900"
+                className="rounded-2xl border border-[#e3ded2] bg-[#fffdf8] p-5 shadow-sm shadow-[#262320]/5 transition hover:-translate-y-0.5 hover:border-[#c8402a]/60"
               >
-                <h2 className="text-lg font-black text-white">{category.label}</h2>
-                <p className="mt-2 text-sm leading-6 text-zinc-400">{category.description}</p>
+                <h2 className="text-lg font-black text-[#262320]">{category.label}</h2>
+                <p className="mt-2 text-sm leading-6 text-[#6d675c]">{category.description}</p>
               </Link>
             ))}
           </div>

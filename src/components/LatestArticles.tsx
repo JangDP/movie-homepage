@@ -75,7 +75,7 @@ export function LatestArticles() {
 
   if (isLoading) {
     return (
-      <div className="rounded-lg border border-zinc-800 bg-zinc-950 p-8 text-center text-sm text-zinc-400">
+      <div className="rounded-2xl border border-[#e3ded2] bg-[#fffdf8] p-8 text-center text-sm text-[#6d675c]">
         최신 글을 불러오는 중입니다.
       </div>
     );

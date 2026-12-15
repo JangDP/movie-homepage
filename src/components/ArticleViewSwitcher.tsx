@@ -70,7 +70,7 @@ function ArticleMeta({ article }: { article: Article }) {
   const relativeTime = formatRelativeTime(article.publishedAt);
 
   return (
-    <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500">
+    <div className="flex flex-wrap items-center gap-2 text-xs text-[#a79e8e]">
       <span>{formatPostDate(article.publishedAt)}</span>
       {relativeTime ? (
         <>
@@ -102,17 +102,17 @@ function ListArticle({ article }: { article: Article }) {
   const category = getCategory(article.category);
 
   return (
-    <article className="group border-b border-zinc-900 py-5 last:border-b-0">
+    <article className="group border-b border-[#e3ded2] py-5 last:border-b-0">
       <Link href={`/${article.category}/${article.slug}`} className="grid gap-4 sm:grid-cols-[180px_minmax(0,1fr)]">
-        <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-zinc-900">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-[#f2eee5]">
           <ArticleThumb article={article} sizes="(max-width: 640px) 100vw, 180px" />
         </div>
         <div className="min-w-0">
-          <p className="text-xs font-bold text-red-400">{category?.label ?? article.category}</p>
-          <h3 className="mt-2 line-clamp-2 text-lg font-black leading-snug text-white group-hover:text-red-200">
+          <p className="text-xs font-bold text-[#c8402a]">{category?.label ?? article.category}</p>
+          <h3 className="mt-2 line-clamp-2 text-lg font-black leading-snug text-[#262320] group-hover:text-[#c8402a]">
             {article.title}
           </h3>
-          <p className="mt-2 line-clamp-2 text-sm leading-6 text-zinc-400">{article.excerpt}</p>
+          <p className="mt-2 line-clamp-2 text-sm leading-6 text-[#6d675c]">{article.excerpt}</p>
           <div className="mt-3">
             <ArticleMeta article={article} />
           </div>
@@ -124,18 +124,18 @@ function ListArticle({ article }: { article: Article }) {
 
 function CompactArticle({ article }: { article: Article }) {
   return (
-    <article className="group border-b border-zinc-900 py-5 last:border-b-0">
+    <article className="group border-b border-[#e3ded2] py-5 last:border-b-0">
       <Link href={`/${article.category}/${article.slug}`} className="grid grid-cols-[minmax(0,1fr)_120px] gap-4 sm:grid-cols-[minmax(0,1fr)_170px]">
         <div className="min-w-0">
-          <h3 className="line-clamp-2 text-lg font-black leading-snug text-white group-hover:text-red-200">
+          <h3 className="line-clamp-2 text-lg font-black leading-snug text-[#262320] group-hover:text-[#c8402a]">
             {article.title}
           </h3>
-          <p className="mt-2 line-clamp-2 text-sm leading-6 text-zinc-400">{article.excerpt}</p>
+          <p className="mt-2 line-clamp-2 text-sm leading-6 text-[#6d675c]">{article.excerpt}</p>
           <div className="mt-3">
             <ArticleMeta article={article} />
           </div>
         </div>
-        <div className="relative aspect-square overflow-hidden rounded-lg bg-zinc-900 sm:aspect-[4/3]">
+        <div className="relative aspect-square overflow-hidden rounded-lg bg-[#f2eee5] sm:aspect-[4/3]">
           <ArticleThumb article={article} sizes="170px" />
         </div>
       </Link>
@@ -145,9 +145,9 @@ function CompactArticle({ article }: { article: Article }) {
 
 function ImageArticle({ article }: { article: Article }) {
   return (
-    <article className="group overflow-hidden rounded-lg border border-zinc-900 bg-zinc-950">
+    <article className="group overflow-hidden rounded-lg border border-[#e3ded2] bg-[#fffdf8]">
       <Link href={`/${article.category}/${article.slug}`} className="block">
-        <div className="relative aspect-square overflow-hidden bg-zinc-900 sm:aspect-[4/3]">
+        <div className="relative aspect-square overflow-hidden bg-[#f2eee5] sm:aspect-[4/3]">
           <ArticleThumb article={article} sizes="(max-width: 640px) 50vw, 25vw" />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-3">
             <h3 className="line-clamp-2 text-sm font-black leading-snug text-white">{article.title}</h3>
@@ -160,9 +160,9 @@ function ImageArticle({ article }: { article: Article }) {
 
 function VideoArticle({ article }: { article: Article }) {
   return (
-    <article className="group overflow-hidden rounded-lg border border-zinc-900 bg-zinc-950">
+    <article className="group overflow-hidden rounded-lg border border-[#e3ded2] bg-[#fffdf8]">
       <Link href={`/${article.category}/${article.slug}`} className="block">
-        <div className="relative aspect-video overflow-hidden bg-zinc-900">
+        <div className="relative aspect-video overflow-hidden bg-[#f2eee5]">
           <ArticleThumb article={article} sizes="(max-width: 640px) 50vw, 25vw" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
           <span className="absolute left-1/2 top-1/2 inline-flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-red-700 text-white shadow-xl shadow-black/40 transition group-hover:scale-110">
@@ -203,7 +203,7 @@ export function ArticleViewSwitcher({ articles }: ArticleViewSwitcherProps) {
 
   if (articles.length === 0) {
     return (
-      <div className="rounded-lg border border-zinc-800 bg-zinc-950 p-8 text-center text-zinc-400">
+      <div className="rounded-lg border border-[#e3ded2] bg-[#fffdf8] p-8 text-center text-[#6d675c]">
         표시할 글이 없습니다.
       </div>
     );
@@ -211,10 +211,10 @@ export function ArticleViewSwitcher({ articles }: ArticleViewSwitcherProps) {
 
   return (
     <div className="grid gap-5">
-      <div className="flex flex-col gap-4 rounded-lg border border-zinc-800 bg-black/45 p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-lg border border-[#e3ded2] bg-[#fffdf8] p-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h3 className="text-xl font-black text-white">전체글</h3>
-          <p className="mt-1 text-xs text-zinc-500">원하는 보기 방식으로 글 목록을 확인하세요.</p>
+          <h3 className="text-xl font-black text-[#262320]">전체글</h3>
+          <p className="mt-1 text-xs text-[#a79e8e]">원하는 보기 방식으로 글 목록을 확인하세요.</p>
         </div>
         <div className="flex items-center gap-2" aria-label="글 목록 보기 방식">
           {viewOptions.map((option) => {
@@ -230,7 +230,7 @@ export function ArticleViewSwitcher({ articles }: ArticleViewSwitcherProps) {
                 className={`inline-flex size-10 items-center justify-center rounded border transition ${
                   active
                     ? "border-red-700 bg-red-700 text-white"
-                    : "border-zinc-800 bg-zinc-950 text-zinc-500 hover:border-zinc-600 hover:text-white"
+                    : "border-[#e3ded2] bg-[#fffdf8] text-[#6d675c] hover:border-[#c8402a] hover:text-[#c8402a]"
                 }`}
               >
                 <ViewIcon icon={option.icon} />
@@ -242,7 +242,7 @@ export function ArticleViewSwitcher({ articles }: ArticleViewSwitcherProps) {
       </div>
 
       {viewMode === "list" ? (
-        <div className="rounded-lg border border-zinc-800 bg-zinc-950 px-4 sm:px-5">
+        <div className="rounded-lg border border-[#e3ded2] bg-[#fffdf8] px-4 sm:px-5">
           {articles.map((article) => (
             <ListArticle key={article.id} article={article} />
           ))}
@@ -250,7 +250,7 @@ export function ArticleViewSwitcher({ articles }: ArticleViewSwitcherProps) {
       ) : null}
 
       {viewMode === "compact" ? (
-        <div className="rounded-lg border border-zinc-800 bg-zinc-950 px-4 sm:px-5">
+        <div className="rounded-lg border border-[#e3ded2] bg-[#fffdf8] px-4 sm:px-5">
           {articles.map((article) => (
             <CompactArticle key={article.id} article={article} />
           ))}
@@ -273,7 +273,7 @@ export function ArticleViewSwitcher({ articles }: ArticleViewSwitcherProps) {
             ))}
           </div>
         ) : (
-          <div className="rounded-lg border border-zinc-800 bg-zinc-950 p-8 text-center text-sm text-zinc-500">
+          <div className="rounded-lg border border-[#e3ded2] bg-[#fffdf8] p-8 text-center text-sm text-[#a79e8e]">
             아직 영상이 포함된 글이 없습니다.
           </div>
         )
