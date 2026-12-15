@@ -12,6 +12,14 @@ export type BoxOfficeEntry = {
 export const boxOfficeTop10: BoxOfficeEntry[] = [
   { rank: 1, title: "폭설", dailyAudience: 18953, cumulativeAudience: 1327021 },
   { rank: 2, title: "극장판 짱구는 못말려: 기기괴괴! 나의 요괴 바캉스", dailyAudience: 10771, cumulativeAudience: 354143 },
+  { rank: 3, title: "유 캔 씨 에브리씽", dailyAudience: 5792, cumulativeAudience: 54991 },
+  { rank: 4, title: "오늘 밤, 세계에서 이 사랑이 사라진다 해도", dailyAudience: 5519, cumulativeAudience: 1328509 },
+  { rank: 5, title: "극장판 치이카와: 인어 섬의 비밀", dailyAudience: 5460, cumulativeAudience: 3294988 },
+  { rank: 6, title: "헥스: 마녀왕국", dailyAudience: 4391, cumulativeAudience: 345228 },
+  { rank: 7, title: "헝거게임 50번째 추첨의 날", dailyAudience: 2033, cumulativeAudience: 208462 },
+  { rank: 8, title: "슬픈 열대", dailyAudience: 1918, cumulativeAudience: 222300 },
+  { rank: 9, title: "듄: 파트 2 특별판", dailyAudience: 1732, cumulativeAudience: 47089 },
+  { rank: 10, title: "듄: 파트 2", dailyAudience: 1431, cumulativeAudience: 2032968 },
 ];
 
 export const presaleAsOf = "2026-12-15 오후 2시 20분";
