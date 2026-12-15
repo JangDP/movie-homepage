@@ -1,6 +1,8 @@
 import Link from "next/link";
 
 import { AdPlaceholder } from "@/components/AdPlaceholder";
+import { BoxOfficeSection } from "@/components/BoxOfficeSection";
+import { UpcomingReleases } from "@/components/UpcomingReleases";
 import { FeaturedArticles } from "@/components/FeaturedArticles";
 import { HeroBanner } from "@/components/HeroBanner";
 import { LatestArticles } from "@/components/LatestArticles";
@@ -31,6 +33,25 @@ export default async function HomePage() {
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <AdPlaceholder label="Home top responsive AdSense slot" />
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
+        <SectionHeader
+          eyebrow="Box Office"
+          title="박스오피스와 사전 예매"
+          description="관객 수와 예매 수치를 게이지로 한눈에 정리했습니다."
+        />
+        <BoxOfficeSection />
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
+        <SectionHeader
+          eyebrow="Coming Soon"
+          title="개봉 예정"
+          description="다가오는 개봉작을 D-day와 함께 모았습니다."
+          href="/upcoming"
+        />
+        <UpcomingReleases />
       </section>
 
       {visibleSections.featured ? (
