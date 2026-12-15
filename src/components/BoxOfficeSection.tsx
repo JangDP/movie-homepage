@@ -19,7 +19,12 @@ export function BoxOfficeSection() {
         </div>
         <ol className="space-y-5">
           {boxOfficeTop10.map((entry) => (
-            <li key={entry.rank}>
+            <li key={entry.rank} className="flex gap-3">
+              {entry.poster ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={entry.poster} alt={`${entry.title} 포스터`} className="h-16 w-11 shrink-0 rounded-md object-cover" loading="lazy" />
+              ) : null}
+              <div className="min-w-0 flex-1">
               <div className="flex items-baseline justify-between gap-3 text-sm">
                 <span className="font-bold text-[#262320]">
                   <span className="mr-2 text-[#c8402a]">{entry.rank}</span>
@@ -35,6 +40,7 @@ export function BoxOfficeSection() {
                   style={{ width: `${Math.round((entry.dailyAudience / maxDaily) * 100)}%` }}
                 />
               </div>
+              </div>
             </li>
           ))}
         </ol>
@@ -49,7 +55,12 @@ export function BoxOfficeSection() {
         </div>
         <ol className="space-y-5">
           {presaleTop.map((entry) => (
-            <li key={entry.rank}>
+            <li key={entry.rank} className="flex gap-3">
+              {entry.poster ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={entry.poster} alt={`${entry.title} 포스터`} className="h-16 w-11 shrink-0 rounded-md object-cover" loading="lazy" />
+              ) : null}
+              <div className="min-w-0 flex-1">
               <div className="flex items-baseline justify-between gap-3 text-sm">
                 <span className="font-bold text-[#262320]">
                   <span className="mr-2 text-[#c8402a]">{entry.rank}</span>
@@ -64,6 +75,7 @@ export function BoxOfficeSection() {
                   className="h-full rounded-full bg-gradient-to-r from-[#b07d2b] to-[#d3a24f]"
                   style={{ width: `${Math.round((entry.audience / maxPresale) * 100)}%` }}
                 />
+              </div>
               </div>
             </li>
           ))}

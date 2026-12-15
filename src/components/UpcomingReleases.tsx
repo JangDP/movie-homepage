@@ -16,8 +16,13 @@ export function UpcomingReleases() {
       {upcomingReleases.map((release) => (
         <article
           key={`${release.title}-${release.releaseDate}`}
-          className="rounded-2xl border border-[#e3ded2] bg-[#fffdf8] p-5 shadow-sm shadow-[#262320]/5 transition hover:-translate-y-0.5 hover:border-[#c8402a]/60"
+          className="overflow-hidden rounded-2xl border border-[#e3ded2] bg-[#fffdf8] shadow-sm shadow-[#262320]/5 transition hover:-translate-y-0.5 hover:border-[#c8402a]/60"
         >
+          {release.poster ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={release.poster} alt={`${release.title} 포스터`} className="aspect-[2/3] w-full object-cover" loading="lazy" />
+          ) : null}
+          <div className="p-5">
           <span className="inline-flex rounded-full bg-[#fdf0ec] px-2.5 py-1 text-xs font-black text-[#c8402a]">
             {ddayLabel(release.releaseDate)}
           </span>
@@ -25,6 +30,7 @@ export function UpcomingReleases() {
           <p className="mt-2 text-sm text-[#6d675c]">
             {release.releaseDate} · {release.note}
           </p>
+          </div>
         </article>
       ))}
     </div>
