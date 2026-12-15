@@ -58,6 +58,7 @@ export function AdminPostsTable({ posts = [] }: AdminPostsTableProps) {
   const [items, setItems] = useState(posts);
   const [message, setMessage] = useState("");
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [confirmingId, setConfirmingId] = useState<string | null>(null);
 
   useEffect(() => {
     if (!supabase) {
@@ -91,13 +92,13 @@ export function AdminPostsTable({ posts = [] }: AdminPostsTableProps) {
       return;
     }
 
-    const confirmed = window.confirm(
-      `"${post.title}"\uc744(\ub97c) \uc0ad\uc81c \ucc98\ub9ac\ud560\uae4c\uc694?`,
-    );
-
-    if (!confirmed) {
+    if (confirmingId !== post.id) {
+      setConfirmingId(post.id);
+      setMessage(`"${post.title}" 글을 삭제하려면 '정말 삭제'를 한 번 더 눌러주세요.`);
       return;
     }
+
+    setConfirmingId(null);
 
     setDeletingId(post.id);
     setMessage("");
@@ -182,7 +183,7 @@ export function AdminPostsTable({ posts = [] }: AdminPostsTableProps) {
                     onClick={() => deletePost(post)}
                     className="rounded border border-red-900 px-3 py-2 text-xs font-bold text-red-300 transition hover:bg-red-950/50 disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    {deletingId === post.id ? "\ucc98\ub9ac \uc911" : "\uc0ad\uc81c"}
+                    {deletingId === post.id ? "처리 중" : confirmingId === post.id ? "정말 삭제" : "삭제"}
                   </button>
                   </div>
                 </td>
