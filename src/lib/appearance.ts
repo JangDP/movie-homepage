@@ -48,7 +48,7 @@ export async function fetchAppearanceSettings() {
 
   const response = await fetch(`${base}/site_settings?${search.toString()}`, {
     headers,
-    cache: "force-cache",
+    cache: "no-store",
   });
 
   if (!response.ok) {
