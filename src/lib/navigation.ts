@@ -37,5 +37,8 @@ export async function fetchNavigationMenus() {
   }
 
   const menus = Array.isArray(data?.value) ? (data.value as NavItem[]) : siteConfig.menus;
-  return normalizeMenus(menus);
+  const withSeatView = menus.some((item) => item.href === "/seat-view")
+    ? menus
+    : [...menus, { id: "nav-seat-view", label: "좌석 시야", href: "/seat-view", order: 7 }];
+  return normalizeMenus(withSeatView);
 }
