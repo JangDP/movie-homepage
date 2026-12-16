@@ -246,8 +246,9 @@ export async function getPostsFromSupabase(options?: {
   }
 
   if (options?.query) {
-    const keyword = `*${options.query}*`;
-    params.or = `(title.ilike.${keyword},excerpt.ilike.${keyword},body.ilike.${keyword})`;
+    const escaped = options.query.replace(/["\\]/g, "");
+    const keyword = `"*${escaped}*"`;
+    params.or = `(title.ilike.${keyword},excerpt.ilike.${keyword},author.ilike.${keyword})`;
   }
 
   if (options?.limit) {
