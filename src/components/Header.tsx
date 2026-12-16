@@ -98,12 +98,21 @@ export function Header() {
           })}
         </nav>
         <div className="flex items-center gap-2">
-          <Link
-            href="/search"
-            className="hidden rounded border border-[#d8d0bf] px-3 py-2 text-sm font-bold text-[#3d3831] transition hover:border-[#c8402a] hover:text-[#c8402a] sm:inline-flex"
-          >
-            검색
-          </Link>
+          <form action="/search" className="hidden items-center gap-1 sm:flex">
+            <input
+              type="search"
+              name="q"
+              placeholder="글 검색"
+              aria-label="글 검색"
+              className="h-9 w-32 rounded border border-[#d8d0bf] bg-[#fffdf8] px-3 text-sm text-[#262320] outline-none transition placeholder:text-[#a79e8e] focus:w-44 focus:border-[#c8402a]"
+            />
+            <button
+              type="submit"
+              className="h-9 rounded border border-[#d8d0bf] px-3 text-sm font-bold text-[#3d3831] transition hover:border-[#c8402a] hover:text-[#c8402a]"
+            >
+              검색
+            </button>
+          </form>
           <button
             type="button"
             className="inline-flex size-10 items-center justify-center rounded border border-zinc-700 text-[#3d3831] lg:hidden"
