@@ -118,10 +118,10 @@ export function AdminTagsManager() {
         <h2 className="text-lg font-black text-white">태그 목록</h2>
         <div className="mt-5 grid gap-3 lg:grid-cols-2">
           {tags.map((tag) => (
-            <article key={tag.id} className="grid gap-3 rounded border border-zinc-800 bg-zinc-950 p-4 md:grid-cols-[1fr_1fr_90px]">
-              <input value={tag.name} onChange={(event) => updateTag(tag, { name: event.target.value })} disabled={!canEdit} className="rounded border border-zinc-800 bg-black px-3 py-2 text-sm text-zinc-100 outline-none focus:border-red-700 disabled:opacity-60" />
-              <p className="self-center break-all text-xs text-zinc-500">/{tag.slug}</p>
-              <button type="button" onClick={() => deleteTag(tag)} disabled={!canEdit} className="rounded border border-red-900 px-3 py-2 text-sm font-bold text-red-300 hover:bg-red-950/40 disabled:opacity-50">삭제</button>
+            <article key={tag.id} className="flex items-center gap-2 rounded border border-zinc-800 bg-zinc-950 px-3 py-2">
+              <input value={tag.name} onChange={(event) => updateTag(tag, { name: event.target.value })} disabled={!canEdit} className="w-36 rounded border border-zinc-800 bg-black px-3 py-1.5 text-sm font-semibold text-zinc-100 outline-none focus:border-red-700 disabled:opacity-60" />
+              <p className="min-w-0 flex-1 truncate text-xs text-zinc-500">/{tag.slug}</p>
+              <button type="button" onClick={() => deleteTag(tag)} disabled={!canEdit} className="shrink-0 rounded border border-red-900 px-3 py-1.5 text-sm font-bold text-red-300 hover:bg-red-950/40 disabled:opacity-50">삭제</button>
             </article>
           ))}
           {tags.length === 0 ? <p className="rounded border border-zinc-800 bg-zinc-950 p-5 text-sm text-zinc-500">저장된 태그가 없습니다.</p> : null}
