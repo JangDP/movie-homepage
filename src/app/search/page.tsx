@@ -1,13 +1,11 @@
-"use client";
-
-import { Suspense } from "react";
-import { useSearchParams } from "next/navigation";
-
 import { SearchForm } from "@/components/SearchForm";
 
-function SearchPageContent() {
-  const searchParams = useSearchParams();
-  const query = searchParams.get("q") ?? undefined;
+export default async function SearchPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string }>;
+}) {
+  const { q } = await searchParams;
 
   return (
     <main className="min-h-screen pt-24">
@@ -21,16 +19,8 @@ function SearchPageContent() {
             뉴스, 리뷰, 가이드, 추천 글을 키워드로 찾아보세요.
           </p>
         </div>
-        <SearchForm query={query} />
+        <SearchForm query={q ?? ""} />
       </section>
     </main>
-  );
-}
-
-export default function SearchPage() {
-  return (
-    <Suspense fallback={<main className="min-h-screen pt-24" />}>
-      <SearchPageContent />
-    </Suspense>
   );
 }
