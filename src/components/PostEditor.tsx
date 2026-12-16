@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Extension } from "@tiptap/core";
 import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import { NodeSelection, Plugin, PluginKey } from "@tiptap/pm/state";
@@ -694,6 +695,7 @@ function ImageEditPanel({
 }
 
 export function PostEditor({ postId }: PostEditorProps = {}) {
+  const router = useRouter();
   const defaultCategory = siteConfig.categories[0]?.id ?? "news";
   const formRef = useRef<HTMLFormElement | null>(null);
   const autoSaveInFlightRef = useRef(false);
@@ -1425,6 +1427,10 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
     });
     setSelectedTags(tags);
     setTagInput("");
+    if (mode === "published") {
+      router.push(`/${category}/${slug}`);
+      return;
+    }
     if (postId) {
       setExistingPost({
         ...payload,
