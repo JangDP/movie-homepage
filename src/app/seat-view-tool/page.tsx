@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SeatViewFrame } from "@/components/SeatViewFrame";
 
 export const metadata: Metadata = {
   title: "영화관 좌석 시야 - IMAX·돌비시네마·수퍼플렉스 명당 확인",
@@ -35,12 +36,7 @@ export default function SeatViewPage() {
       <AdSlot label="광고 영역 (상단 배너)" className="mt-6 h-24 w-full" />
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_300px]">
-        <iframe
-          src="/seat-view/index.html"
-          title="영화관 좌석 시야 시뮬레이션"
-          className="h-[1150px] w-full rounded-xl border border-black/10"
-          allowFullScreen
-        />
+        <SeatViewFrame />
         <aside className="grid content-start gap-6">
           <AdSlot label="광고 영역 (사이드 300×250)" className="h-[250px] w-full" />
           <AdSlot label="광고 영역 (사이드 300×600)" className="hidden h-[600px] w-full lg:flex" />
