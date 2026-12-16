@@ -29,8 +29,10 @@ export function normalizeMovieCards(value: unknown): Movie[] {
     return fallbackMovies;
   }
 
+  const dummyTitles = new Set(["레드 커튼", "새벽의 궤도", "블루 노트 클럽", "마지막 테이크"]);
   const cards = value
     .filter(isRecord)
+    .filter((item) => !dummyTitles.has(String(item.title ?? "")))
     .map((item, index) => {
       const source = String(item.source ?? "theater") as Movie["source"];
 
