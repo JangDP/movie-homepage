@@ -103,7 +103,63 @@
   .hudmode button[aria-pressed="true"]{ background:var(--accent); color:#1a1200; }
   .hudhint{ position:absolute; left:12px; bottom:10px; font-size:.72rem; color:rgba(220,230,245,.75); pointer-events:none; text-shadow:0 1px 6px #000; }
   .hudbtns{ position:absolute; right:12px; bottom:10px; display:flex; gap:6px; }
-  .hudbtns button{ background:rgba(10,14,24,.78); border:1px solid var(--line); border-radius:10px; padding:6px 12px; font-size:.78rem; font-weight:700; color:var(--text); backdrop-filter:blur(6px); }
+  .hudbtns button{ display:inline-flex; align-items:center; gap:6px; background:rgba(10,14,24,.78); border:1px solid var(--line); border-radius:10px; padding:6px 12px; font-size:.78rem; font-weight:700; color:var(--text); backdrop-filter:blur(6px); }
+  .hudbtns button svg{ width:14px; height:14px; flex:none; }
+  .hudbtns button[aria-pressed="true"]{ border-color:var(--accent); color:var(--accent); }
+  @media (max-width:700px){
+    .hudhint{ display:none; }
+    .hudbtns button{ padding:6px 9px; }
+  }
+
+  /* fullscreen / expanded seat view */
+  body.no-scroll{ overflow:hidden; }
+  .frame:fullscreen, .frame:-webkit-full-screen{
+    width:100%; height:100%; aspect-ratio:auto; max-height:none; min-height:0;
+    border:none; border-radius:0; margin:0; background:#04060b;
+  }
+  .frame.expanded{
+    position:fixed; inset:0; z-index:999; width:100%; height:100dvh;
+    aspect-ratio:auto; max-height:none; min-height:0;
+    border:none; border-radius:0; margin:0;
+  }
+  .frame:fullscreen .hud, .frame.expanded .hud{ left:max(16px, env(safe-area-inset-left,0px)); top:max(14px, env(safe-area-inset-top,0px)); }
+  .frame:fullscreen .hudmode, .frame.expanded .hudmode{ right:max(16px, env(safe-area-inset-right,0px)); top:max(14px, env(safe-area-inset-top,0px)); }
+  .frame:fullscreen .hudbtns, .frame.expanded .hudbtns{
+    right:max(16px, env(safe-area-inset-right,0px));
+    bottom:calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  .frame:fullscreen .hudhint, .frame.expanded .hudhint{
+    left:max(16px, env(safe-area-inset-left,0px));
+    bottom:calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  .frame.help-open .hudhint{ display:none; }
+
+  /* controls help overlay (stays up while viewing; drag passes through) */
+  .help{
+    position:absolute; left:50%; transform:translateX(-50%);
+    bottom:calc(56px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    width:min(540px, calc(100% - 24px));
+    background:rgba(8,12,22,.82); border:1px solid var(--line); border-radius:14px;
+    padding:12px 14px 10px; backdrop-filter:blur(8px);
+    pointer-events:none; user-select:none; -webkit-user-select:none;
+    box-shadow:0 16px 40px rgba(0,0,0,.5);
+  }
+  .help[hidden]{ display:none; }
+  .help-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+  .help-head strong{ font-size:.85rem; font-weight:900; letter-spacing:-.01em; }
+  .help-head button{
+    pointer-events:auto; width:32px; height:32px; min-height:32px; border-radius:9px;
+    border:1px solid var(--line); background:rgba(21,27,41,.85);
+    font-size:1rem; line-height:1; color:var(--muted);
+  }
+  .help ul{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:7px 16px; }
+  @media (max-width:640px){ .help ul{ grid-template-columns:1fr; gap:6px; } }
+  .help li{ display:flex; align-items:baseline; gap:8px; font-size:.78rem; line-height:1.45; color:#d7e2f2; }
+  .help .key{
+    flex:none; font-size:.7rem; font-weight:800; color:var(--accent);
+    border:1px solid rgba(255,184,28,.45); border-radius:6px; padding:1px 6px;
+    background:rgba(29,26,16,.7); white-space:nowrap;
+  }
   .glerror{ position:absolute; inset:0; display:none; place-items:center; text-align:center; padding:24px; color:var(--muted); font-size:.9rem; }
 
   /* metrics */
@@ -217,8 +273,20 @@
             <button id="modeHall" aria-pressed="false">상영관 전체</button>
           </div>
           <div class="hudhint" id="hudHint">아래로 드래그하면 앞자리 번호가 보여요</div>
+          <div class="help" id="helpOverlay" hidden>
+            <div class="help-head">
+              <strong>조작법</strong>
+              <button id="btnHelpClose" aria-label="조작법 닫기">×</button>
+            </div>
+            <ul id="helpList"></ul>
+          </div>
           <div class="hudbtns">
+            <button id="btnHelp" aria-pressed="false">조작법</button>
             <button id="btnCenter">정면으로</button>
+            <button id="btnFull" aria-pressed="false" aria-label="전체화면으로 보기">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+              <span id="btnFullLabel">전체화면</span>
+            </button>
           </div>
           <div class="glerror" id="glError">이 기기에서 3D 화면을 열 수 없어요.<br>아래 좌석 배치도와 수치는 그대로 볼 수 있습니다.</div>
         </div>
@@ -837,12 +905,116 @@ function setMode(mode){
   document.getElementById("hudHint").textContent = mode==="seat"
     ? "아래로 드래그하면 앞자리 번호가 보여요"
     : "드래그로 돌려보고, 휠·핀치로 확대해 보세요";
+  renderHelp();
 }
 modeSeatBtn.addEventListener("click", function(){ setMode("seat"); });
 modeHallBtn.addEventListener("click", function(){ setMode("hall"); });
 document.getElementById("btnCenter").addEventListener("click", function(){
   state.yaw=0; state.pitch=0; state.az=0.58; state.el=0.38; state.radius=H.overview.radius;
 });
+
+/* ---------- fullscreen seat view + controls help overlay ---------- */
+var seatFrame=document.getElementById("frame");
+var btnFull=document.getElementById("btnFull");
+var btnFullLabel=document.getElementById("btnFullLabel");
+var btnHelp=document.getElementById("btnHelp");
+var helpOverlay=document.getElementById("helpOverlay");
+var helpList=document.getElementById("helpList");
+var expanded=false;      /* fallback when native fullscreen is unavailable/blocked */
+var fullPending=false;   /* native fullscreen request in flight */
+
+function isNativeFull(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+function isFull(){ return isNativeFull() || expanded; }
+
+function renderHelp(){
+  if(!helpList) return;
+  var items = state.mode==="seat"
+    ? [["드래그","시선 이동 · 아래로 끌면 앞자리 번호가 보여요"],
+       ["방향키 ←→↑↓","좌석 이동 (번호·열 바꾸기)"],
+       ["정면으로","시선을 스크린 정면으로 되돌리기"],
+       ["좌석 시야 / 전체","오른쪽 위에서 보기 방식 전환"]]
+    : [["드래그","상영관을 돌려보기"],
+       ["휠 · 두 손가락","확대 / 축소"],
+       ["방향키 ←→↑↓","좌석 이동 (번호·열 바꾸기)"],
+       ["정면으로","처음 각도로 되돌리기"]];
+  items.push(isFull()
+    ? ["Esc · 나가기","전체화면 종료"]
+    : ["전체화면 · F키","꽉 찬 화면으로 이 자리 보기"]);
+  helpList.innerHTML = items.map(function(it){
+    return "<li><span class=\"key\">"+it[0]+"</span><span>"+it[1]+"</span></li>";
+  }).join("");
+}
+function setHelp(open){
+  helpOverlay.hidden=!open;
+  seatFrame.classList.toggle("help-open", open);
+  btnHelp.setAttribute("aria-pressed", open?"true":"false");
+  if(open) renderHelp();
+}
+function syncFullUI(){
+  var full=isFull();
+  btnFull.setAttribute("aria-pressed", full?"true":"false");
+  btnFull.setAttribute("aria-label", full?"전체화면 종료":"전체화면으로 보기");
+  btnFullLabel.textContent = full ? "나가기" : "전체화면";
+  renderHelp();
+}
+function enableExpanded(){
+  if(expanded) return;
+  expanded=true;
+  seatFrame.classList.add("expanded");
+  document.body.classList.add("no-scroll");
+  syncFullUI();
+}
+function enterFull(){
+  setHelp(true);
+  var req = seatFrame.requestFullscreen || seatFrame.webkitRequestFullscreen;
+  if(!req){ enableExpanded(); return; }
+  fullPending=true;
+  try{
+    var p = req.call(seatFrame);
+    if(p && p.catch) p.catch(function(){ fullPending=false; enableExpanded(); });
+    else setTimeout(function(){
+      /* prefix-only browsers: no promise, so confirm it actually engaged */
+      if(fullPending && !isNativeFull()){ fullPending=false; enableExpanded(); }
+    }, 500);
+  }catch(err){ fullPending=false; enableExpanded(); }
+}
+function exitFull(){
+  fullPending=false;
+  if(isNativeFull()){
+    var exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if(exit) exit.call(document);
+  }
+  if(expanded){
+    expanded=false;
+    seatFrame.classList.remove("expanded");
+    document.body.classList.remove("no-scroll");
+  }
+  setHelp(false);
+  syncFullUI();
+}
+function toggleFull(){ if(isFull()) exitFull(); else enterFull(); }
+function onFullChange(){
+  fullPending=false;
+  setHelp(isNativeFull());
+  syncFullUI();
+}
+btnFull.addEventListener("click", toggleFull);
+btnHelp.addEventListener("click", function(){ setHelp(helpOverlay.hidden); });
+document.getElementById("btnHelpClose").addEventListener("click", function(){ setHelp(false); });
+document.addEventListener("fullscreenchange", onFullChange);
+document.addEventListener("webkitfullscreenchange", onFullChange);
+seatFrame.addEventListener("dblclick", function(ev){
+  if(ev.target.closest && (ev.target.closest("button") || ev.target.closest(".help"))) return;
+  toggleFull();
+});
+document.addEventListener("keydown", function(ev){
+  var t=ev.target;
+  if(t && (t.tagName==="TEXTAREA" || t.tagName==="SELECT" || t.isContentEditable ||
+     (t.tagName==="INPUT" && t.type!=="range"))) return;
+  if(ev.key==="Escape" && expanded){ exitFull(); }
+  else if((ev.key==="f" || ev.key==="F") && !ev.metaKey && !ev.ctrlKey && !ev.altKey){ toggleFull(); }
+});
+renderHelp();
 document.addEventListener("keydown", function(ev){
   if(ev.target && (ev.target.tagName==="INPUT")) return;
   if(ev.key==="ArrowLeft"){ selectSeat(state.row, stepNum(state.row, state.num, -1)); ev.preventDefault(); }
@@ -1421,7 +1593,8 @@ function initGL(){
     requestAnimationFrame(tick);
     try{
       var w=frame.clientWidth,h=frame.clientHeight;
-      if(renderer.domElement.width!==Math.round(w*Math.min(2,window.devicePixelRatio||1))) resize();
+      var pr=Math.min(2,window.devicePixelRatio||1);
+      if(renderer.domElement.width!==Math.floor(w*pr) || renderer.domElement.height!==Math.floor(h*pr)) resize();
       var wantPos, wantTarget, CY=screenCY();
       if(state.mode==="seat"){
         var e=eyePos(state.row,state.num);
