@@ -79,11 +79,11 @@
   @media (max-width:1180px){ .layout{ grid-template-columns:minmax(0,1fr); } }
 
   /* viewport */
-  .stage{ position:sticky; top:10px; z-index:5; }
+  .stage{ position:relative; z-index:5; }
   @media (max-width:1180px){
     .layout>div:first-child{ display:contents; }
     .stage{ display:contents; }
-    .stage .frame{ position:sticky; top:0; z-index:6; margin:0 -16px; border-radius:0; border-left:none; border-right:none; }
+    .stage .frame{ position:relative; z-index:6; margin:0 -16px; border-radius:0; border-left:none; border-right:none; }
   }
   .frame{
     --text:#eef2f8; --muted:#9aa7bd; --line:#2a3448; --accent:#ffb81c;
