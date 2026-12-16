@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
+<meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>전국 특별관 좌석 시야</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,24 +11,24 @@
 <style>
   * { box-sizing: border-box; }
   :root{
-    --bg:#07090f; --panel:#10141f; --panel2:#151b29; --line:#232c40;
-    --text:#eef2f8; --muted:#9aa7bd; --faint:#6b7890;
-    --accent:#ffb81c; --cyan:#35c4e8; --good:#3ddc97; --bad:#ff6b5e;
+    --bg:#f7f5f1; --panel:#fffdf8; --panel2:#f1ede3; --line:#e3ded2;
+    --text:#262320; --muted:#6d675c; --faint:#97907f;
+    --accent:#c8402a; --gold:#d3a24f; --goldink:#a87a2e; --good:#2f9e63; --bad:#c8402a;
     --radius:16px;
   }
   html{ -webkit-text-size-adjust:100%; }
   body{
-    margin:0; background:radial-gradient(1200px 600px at 50% -10%, #16203a 0%, var(--bg) 55%);
+    margin:0; background:radial-gradient(1200px 600px at 50% -10%, #fdfbf6 0%, var(--bg) 55%);
     color:var(--text); font-family:"Noto Sans KR", system-ui, -apple-system, sans-serif;
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
   }
   button{ font:inherit; color:inherit; background:none; border:none; cursor:pointer; min-height:2.25rem; }
-  button:focus-visible, input:focus-visible, canvas:focus-visible{ outline:2px solid var(--cyan); outline-offset:2px; }
+  button:focus-visible, input:focus-visible, canvas:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
   .wrap{ max-width:1760px; margin:0 auto; padding:14px 20px 40px; }
   @media (max-width:1180px){ .wrap{ padding-left:16px; padding-right:16px; } }
 
   /* hall finder: region -> cinema -> hall */
-  .finder{ border:1px solid var(--line); background:var(--panel); border-radius:var(--radius); padding:14px 16px 16px; margin-bottom:14px; }
+  .finder{ border:1px solid var(--line); background:var(--panel); border-radius:var(--radius); padding:14px 16px 16px; margin-bottom:14px; box-shadow:0 1px 3px rgba(60,50,35,.05); }
   .finder-head{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin-bottom:12px; }
   .finder-head h2{ font-size:1rem; font-weight:900; margin:0; letter-spacing:-.01em; }
   .finder-head .fcount{ font-size:.78rem; color:var(--muted); }
@@ -44,14 +44,14 @@
     padding:8px 12px; font-size:.86rem; color:var(--muted);
   }
   .search-results button b{ color:var(--text); }
-  .search-results button:hover{ border-color:var(--cyan); }
+  .search-results button:hover{ border-color:var(--goldink); }
   .search-results .none{ font-size:.84rem; color:var(--faint); padding:4px 2px; }
   .finder-steps{ display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr) minmax(0,1.1fr); gap:16px; }
   @media (max-width:920px){ .finder-steps{ grid-template-columns:minmax(0,1fr); gap:12px; } .finder-head input{ margin-left:0; flex:1 1 100%; } }
   .fstep-t{ display:flex; align-items:center; gap:7px; font-size:.8rem; font-weight:900; color:var(--muted); margin-bottom:8px; }
   .fstep-t span{
     display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%;
-    background:#24304d; color:var(--cyan); font-size:.72rem;
+    background:#f3e7cf; color:var(--goldink); font-size:.72rem;
   }
   .fchips{ display:flex; flex-wrap:wrap; gap:6px; }
   .fchips button{
@@ -59,18 +59,18 @@
     padding:6px 12px; font-size:.84rem; font-weight:700; color:var(--muted); text-align:left;
   }
   .fchips button small{ display:block; font-size:.7rem; font-weight:500; color:var(--faint); margin-top:1px; }
-  .fchips button:hover{ border-color:var(--cyan); color:var(--text); }
-  .fchips button[aria-pressed="true"]{ border-color:var(--accent); background:#1d1a10; color:var(--accent); }
-  .fchips button[aria-pressed="true"] small{ color:#c9a24d; }
+  .fchips button:hover{ border-color:var(--goldink); color:var(--text); }
+  .fchips button[aria-pressed="true"]{ border-color:var(--accent); background:#fbeae5; color:var(--accent); }
+  .fchips button[aria-pressed="true"] small{ color:#c07a63; }
   .fchips .fhint{ font-size:.82rem; color:var(--faint); padding:6px 2px; }
 
   /* spec bar */
   .specbar{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; padding:2px 2px 14px; }
   .specbar h1{ font-size:1.15rem; font-weight:900; margin:0; letter-spacing:-.02em; }
-  .specbar h1 .imax{ color:var(--cyan); }
+  .specbar h1 .imax{ color:var(--goldink); }
   .specbar h1 .plex{ color:var(--accent); }
-  .specbar h1 .mega{ color:#c99aff; }
-  .chip{ font-size:.78rem; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:4px 10px; background:rgba(21,27,41,.7); white-space:nowrap; }
+  .specbar h1 .mega{ color:#7a5c8f; }
+  .chip{ font-size:.78rem; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:4px 10px; background:var(--panel); white-space:nowrap; }
   .chip b{ color:var(--text); font-weight:700; }
   .specbar .note{ font-size:.75rem; color:var(--faint); margin-left:auto; }
 
@@ -85,16 +85,17 @@
     .stage .frame{ position:sticky; top:0; z-index:6; margin:0 -16px; border-radius:0; border-left:none; border-right:none; }
   }
   .frame{
-    position:relative; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+    --text:#eef2f8; --muted:#9aa7bd; --line:#2a3448; --accent:#ffb81c;
+    position:relative; border:1px solid #ddd5c3; border-radius:var(--radius); overflow:hidden;
     background:#04060b; aspect-ratio:16/10; max-height:calc(100svh - 116px);
-    box-shadow:0 24px 60px rgba(0,0,0,.55);
+    box-shadow:0 18px 44px rgba(60,50,35,.28);
   }
   @media (min-width:1181px){ .frame{ min-height:420px; } }
   @media (max-width:1180px){ .frame{ aspect-ratio:16/10; max-height:72svh; } }
   @media (max-width:640px){ .frame{ aspect-ratio:4/3.6; max-height:none; } }
   .frame canvas.gl{ position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:grab; }
   .frame canvas.gl:active{ cursor:grabbing; }
-  .hud{ position:absolute; left:12px; top:12px; max-width:50%; pointer-events:none; text-shadow:0 2px 10px rgba(0,0,0,.8); }
+  .hud{ position:absolute; left:12px; top:12px; color:var(--text); max-width:50%; pointer-events:none; text-shadow:0 2px 10px rgba(0,0,0,.8); }
   .hud .seat{ font-size:clamp(1.5rem,2vw,1.9rem); font-weight:900; letter-spacing:-.02em; line-height:1.1; }
   .hud .seat span{ color:var(--accent); }
   .hud .verdict{ font-size:.85rem; color:#d7e2f2; margin-top:2px; line-height:1.4; }
@@ -141,7 +142,7 @@
     width:min(540px, calc(100% - 24px));
     background:rgba(8,12,22,.82); border:1px solid var(--line); border-radius:14px;
     padding:12px 14px 10px; backdrop-filter:blur(8px);
-    pointer-events:none; user-select:none; -webkit-user-select:none;
+    color:var(--text); pointer-events:none; user-select:none; -webkit-user-select:none;
     box-shadow:0 16px 40px rgba(0,0,0,.5);
   }
   .help[hidden]{ display:none; }
@@ -165,12 +166,12 @@
   /* metrics */
   .metrics{ display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-top:12px; }
   @media (max-width:640px){ .metrics{ grid-template-columns:repeat(3,1fr); } .metrics .m:nth-child(4),.metrics .m:nth-child(5){ grid-column:span 1; } }
-  .m{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:10px 12px; }
+  .m{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:10px 12px; box-shadow:0 1px 3px rgba(60,50,35,.05); }
   .m .k{ font-size:.7rem; color:var(--faint); font-weight:700; letter-spacing:.04em; }
   .m .v{ font-size:1.25rem; font-weight:900; margin-top:2px; font-variant-numeric:tabular-nums; }
   .m .v small{ font-size:.75rem; color:var(--muted); font-weight:500; }
-  .m .bar{ height:5px; border-radius:3px; background:#1e2740; margin-top:8px; position:relative; overflow:hidden; }
-  .m .bar i{ position:absolute; inset:0 auto 0 0; border-radius:3px; background:var(--cyan); transition:width .35s ease; }
+  .m .bar{ height:5px; border-radius:3px; background:#ece6d8; margin-top:8px; position:relative; overflow:hidden; }
+  .m .bar i{ position:absolute; inset:0 auto 0 0; border-radius:3px; background:var(--goldink); transition:width .35s ease; }
   .m.score .v{ color:var(--accent); }
   .m.score .bar i{ background:var(--accent); }
 
@@ -179,20 +180,20 @@
   @media (min-width:761px) and (max-width:1180px){
     .panel{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; }
   }
-  .card{ background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:16px; }
+  .card{ background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:16px; box-shadow:0 1px 3px rgba(60,50,35,.05); }
   .card h2{ font-size:.95rem; font-weight:900; margin:0 0 4px; letter-spacing:-.01em; }
   .card .sub{ font-size:.78rem; color:var(--muted); margin:0 0 12px; line-height:1.5; }
   .presets{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
   .presets button{ border:1px solid var(--line); background:var(--panel2); border-radius:999px; padding:6px 12px; font-size:.8rem; font-weight:700; color:var(--muted); }
-  .presets button:hover{ color:var(--text); border-color:var(--cyan); }
+  .presets button:hover{ color:var(--text); border-color:var(--goldink); }
   .presets button b{ color:var(--accent); }
   #seatmap{ width:100%; display:block; cursor:pointer; touch-action:manipulation; }
   .legend{ display:flex; align-items:center; gap:8px; font-size:.72rem; color:var(--faint); margin-top:8px; }
-  .legend .grad{ flex:1; height:6px; border-radius:3px; background:linear-gradient(90deg,#ff6b5e,#ffb81c,#3ddc97); }
-  .legend.off .grad{ background:#2a3550; }
+  .legend .grad{ flex:1; height:6px; border-radius:3px; background:linear-gradient(90deg,#c8402a,#d3a24f,#2f9e63); }
+  .legend.off .grad{ background:#ddd6c6; }
   .rowchips{ display:flex; flex-wrap:wrap; gap:5px; margin-top:14px; }
   .rowchips button{ width:38px; height:38px; border-radius:10px; border:1px solid var(--line); background:var(--panel2); font-weight:800; font-size:.85rem; color:var(--muted); }
-  .rowchips button[aria-pressed="true"]{ background:var(--accent); color:#1a1200; border-color:var(--accent); }
+  .rowchips button[aria-pressed="true"]{ background:var(--accent); color:#fff7f0; border-color:var(--accent); }
   .numctl{ display:flex; align-items:center; gap:10px; margin-top:12px; }
   .numctl .step{ width:44px; height:44px; border-radius:12px; border:1px solid var(--line); background:var(--panel2); font-size:1.2rem; font-weight:900; flex:none; }
   .numctl input[type=range]{ flex:1; accent-color:var(--accent); height:44px; }
@@ -204,15 +205,15 @@
   .seg{ display:flex; background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:3px; gap:3px; }
   .seg button{ flex:1; border-radius:9px; padding:8px 4px; font-size:.82rem; font-weight:700; color:var(--muted); line-height:1.35; }
   .seg button small{ display:block; font-size:.68rem; font-weight:500; color:var(--faint); }
-  .seg button[aria-pressed="true"]{ background:#24304d; color:var(--text); }
-  .seg button[aria-pressed="true"] small{ color:var(--cyan); }
+  .seg button[aria-pressed="true"]{ background:#efe7d6; color:var(--text); box-shadow:inset 0 0 0 1px var(--gold); }
+  .seg button[aria-pressed="true"] small{ color:var(--goldink); }
   .toggles{ display:flex; flex-direction:column; gap:8px; margin-top:12px; }
   .toggle{ display:flex; align-items:center; justify-content:space-between; gap:12px; text-align:left; border:1px solid var(--line); background:var(--panel2); border-radius:12px; padding:10px 14px; width:100%; }
   .toggle .t{ font-size:.86rem; font-weight:700; }
   .toggle .d{ font-size:.72rem; color:var(--muted); margin-top:1px; }
-  .toggle .sw{ flex:none; width:46px; height:26px; border-radius:999px; background:#2a3550; position:relative; transition:background .2s; }
-  .toggle .sw::after{ content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#8fa0bd; transition:all .2s; }
-  .toggle[aria-pressed="true"] .sw{ background:var(--cyan); }
+  .toggle .sw{ flex:none; width:46px; height:26px; border-radius:999px; background:#d8d0bf; position:relative; transition:background .2s; }
+  .toggle .sw::after{ content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fffdf8; box-shadow:0 1px 3px rgba(60,50,35,.3); transition:all .2s; }
+  .toggle[aria-pressed="true"] .sw{ background:var(--accent); }
   .toggle[aria-pressed="true"] .sw::after{ left:23px; background:#fff; }
 
   .zonelist{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; font-size:.84rem; line-height:1.5; }
@@ -223,7 +224,7 @@
   .facts{ list-style:none; margin:0; padding:0; font-size:.82rem; color:var(--muted); line-height:1.9; }
   .facts b{ color:var(--text); }
   .sources{ font-size:.78rem; color:var(--faint); line-height:1.8; margin-top:10px; }
-  .sources a{ color:var(--cyan); text-decoration:none; padding:2px 0; }
+  .sources a{ color:#b03a26; text-decoration:none; padding:2px 0; }
   .sources a:hover{ text-decoration:underline; }
   .disclaimer{ font-size:.75rem; color:var(--faint); line-height:1.65; margin:0; }
   @media (prefers-reduced-motion: reduce){ .m .bar i{ transition:none; } }
@@ -388,10 +389,10 @@ var HALLS = {
     screenTitle: "용 산 아 이 맥 스",
     aspectSub: "같은 좌석이라도 영화 화면비에 따라 체감이 크게 달라져요. 자막 위치도 함께 확인해 보세요.",
     zonesHTML:
-      '<li><span class="dot" style="background:#3ddc97"></span><b>G~J열 중앙</b><span>시야를 꽉 채우면서 목 부담은 적은 황금 구간. 처음이면 H~J열부터 보세요.</span></li>' +
-      '<li><span class="dot" style="background:#35c4e8"></span><b>E~F열 중앙</b><span>압도적인 몰입감. 대신 자막과 화면 위아래를 오가는 눈 움직임이 커져요.</span></li>' +
-      '<li><span class="dot" style="background:#ffb81c"></span><b>K~P열 중앙</b><span>화면 전체와 자막이 한눈에 들어오는 편안한 구간. 용아맥 특유의 압도감은 조금 줄어요.</span></li>' +
-      '<li><span class="dot" style="background:#ff6b5e"></span><b>A~D열 · 양 끝</b><span>올려보기 각도가 크거나 중심이 크게 벗어나 목·눈 피로가 쌓이기 쉬워요.</span></li>',
+      '<li><span class="dot" style="background:#2f9e63"></span><b>G~J열 중앙</b><span>시야를 꽉 채우면서 목 부담은 적은 황금 구간. 처음이면 H~J열부터 보세요.</span></li>' +
+      '<li><span class="dot" style="background:#d3a24f"></span><b>E~F열 중앙</b><span>압도적인 몰입감. 대신 자막과 화면 위아래를 오가는 눈 움직임이 커져요.</span></li>' +
+      '<li><span class="dot" style="background:#8a7a5c"></span><b>K~P열 중앙</b><span>화면 전체와 자막이 한눈에 들어오는 편안한 구간. 용아맥 특유의 압도감은 조금 줄어요.</span></li>' +
+      '<li><span class="dot" style="background:#c8402a"></span><b>A~D열 · 양 끝</b><span>올려보기 각도가 크거나 중심이 크게 벗어나 목·눈 피로가 쌓이기 쉬워요.</span></li>',
     factsHTML:
       '<li>스크린 <b>가로 31m × 세로 22.4m</b>, 1.43:1 상영 가능</li>' +
       '<li>좌석 <b>624석, A~P 16열</b>, 가운데는 23번 부근</li>' +
@@ -428,10 +429,10 @@ var HALLS = {
     screenTitle: "수 원 수 퍼 플 렉 스",
     aspectSub: "가로로 긴 스코프 스크린이라 플랫(1.85:1) 영화는 양옆에 검은 여백이 생겨요. 화면비를 바꿔 체감을 비교해 보세요.",
     zonesHTML:
-      '<li><span class="dot" style="background:#3ddc97"></span><b>E~F열 중앙</b><span>스크린이 시야를 알맞게 채우는 황금 구간. 가운데는 12~13번 부근이에요.</span></li>' +
-      '<li><span class="dot" style="background:#35c4e8"></span><b>C~D열 중앙</b><span>화면이 더 크게 다가오는 몰입 구간. 리클라이너를 젖히면 올려보기 부담은 줄어요.</span></li>' +
-      '<li><span class="dot" style="background:#ffb81c"></span><b>G~I열 중앙</b><span>화면 전체와 자막이 한눈에 들어오는 편안한 구간. 대형 스크린의 압도감은 조금 줄어요.</span></li>' +
-      '<li><span class="dot" style="background:#ff6b5e"></span><b>A~B열 · 양 끝</b><span>A열은 중앙 좌석이 없고 양쪽만 있어요. 끝자리는 중심이 벗어나 화면이 쏠려 보이기 쉬워요.</span></li>',
+      '<li><span class="dot" style="background:#2f9e63"></span><b>E~F열 중앙</b><span>스크린이 시야를 알맞게 채우는 황금 구간. 가운데는 12~13번 부근이에요.</span></li>' +
+      '<li><span class="dot" style="background:#d3a24f"></span><b>C~D열 중앙</b><span>화면이 더 크게 다가오는 몰입 구간. 리클라이너를 젖히면 올려보기 부담은 줄어요.</span></li>' +
+      '<li><span class="dot" style="background:#8a7a5c"></span><b>G~I열 중앙</b><span>화면 전체와 자막이 한눈에 들어오는 편안한 구간. 대형 스크린의 압도감은 조금 줄어요.</span></li>' +
+      '<li><span class="dot" style="background:#c8402a"></span><b>A~B열 · 양 끝</b><span>A열은 중앙 좌석이 없고 양쪽만 있어요. 끝자리는 중심이 벗어나 화면이 쏠려 보이기 쉬워요.</span></li>',
     factsHTML:
       '<li>스크린 <b>가로 21m × 세로 약 9m</b> (가로는 리뉴얼 보도 수치, 세로는 스코프 비율 환산 추정)</li>' +
       '<li>좌석 <b>204석, A~I 9열 전석 리클라이너</b>, 가운데는 12~13번 부근</li>' +
@@ -477,10 +478,10 @@ var HALLS = {
     screenTitle: "수 원 컴 포 트 1 관",
     aspectSub: "스크린 크기는 좌석 배치 폭으로 추정한 값이에요. 화면비를 바꿔 스코프와 플랫 영화의 체감 차이를 비교해 보세요.",
     zonesHTML:
-      '<li><span class="dot" style="background:#3ddc97"></span><b>G~I열 중앙</b><span>스크린이 시야를 알맞게 채우는 황금 구간. 가운데는 12번 부근이에요.</span></li>' +
-      '<li><span class="dot" style="background:#35c4e8"></span><b>D~F열 중앙</b><span>화면이 더 크게 다가오는 몰입 구간. 자막까지 한눈에 넣으려면 눈 움직임이 커져요.</span></li>' +
-      '<li><span class="dot" style="background:#ffb81c"></span><b>J~M열 중앙</b><span>화면 전체와 자막이 편하게 들어오는 구간. N·O열은 중앙에 휠체어석 공간이 있어 가운데 자리가 없어요.</span></li>' +
-      '<li><span class="dot" style="background:#ff6b5e"></span><b>A~C열 · 양 끝</b><span>앞줄은 올려보기 각도가 크고, 끝자리는 중심이 벗어나 화면이 쏠려 보이기 쉬워요. 오른쪽 블록은 J열까지 18~19번만 있어요.</span></li>',
+      '<li><span class="dot" style="background:#2f9e63"></span><b>G~I열 중앙</b><span>스크린이 시야를 알맞게 채우는 황금 구간. 가운데는 12번 부근이에요.</span></li>' +
+      '<li><span class="dot" style="background:#d3a24f"></span><b>D~F열 중앙</b><span>화면이 더 크게 다가오는 몰입 구간. 자막까지 한눈에 넣으려면 눈 움직임이 커져요.</span></li>' +
+      '<li><span class="dot" style="background:#8a7a5c"></span><b>J~M열 중앙</b><span>화면 전체와 자막이 편하게 들어오는 구간. N·O열은 중앙에 휠체어석 공간이 있어 가운데 자리가 없어요.</span></li>' +
+      '<li><span class="dot" style="background:#c8402a"></span><b>A~C열 · 양 끝</b><span>앞줄은 올려보기 각도가 크고, 끝자리는 중심이 벗어나 화면이 쏠려 보이기 쉬워요. 오른쪽 블록은 J열까지 18~19번만 있어요.</span></li>',
     factsHTML:
       '<li>좌석 <b>297석, A~O 15열</b>, 가운데는 12번 부근, 통로는 6·7번과 17·18번 사이</li>' +
       '<li>배치는 예매 화면 배치도를 숫자로 옮긴 것 — 왼쪽 1~6번, 가운데 7~17번, 오른쪽 18~22번 세 블록</li>' +
@@ -591,10 +592,10 @@ function makeHall(s){
       ? "돌비시네마는 1.85:1 규격이 기본이에요. 스코프 영화는 위아래 여백이 생기는지 확인해 보세요."
       : "가로로 긴 대형 스크린이라 화면비에 따라 여백 위치가 달라져요. 바꿔 가며 비교해 보세요.",
     zonesHTML:
-      '<li><span class="dot" style="background:#3ddc97"></span><b>'+rowRange(sweet[0],sweet[1])+' 중앙</b><span>스크린이 시야를 알맞게 채우는 황금 구간. 가운데는 '+centerNum+'번 부근이에요.</span></li>' +
-      '<li><span class="dot" style="background:#35c4e8"></span><b>'+rowRange(Math.max(1,sweet[0]-3),Math.max(2,sweet[0]-1))+' 중앙</b><span>화면이 더 크게 다가오는 몰입 구간. 자막까지 한눈에 넣으려면 눈 움직임이 커져요.</span></li>' +
-      '<li><span class="dot" style="background:#ffb81c"></span><b>'+rowRange(Math.min(rows-1,sweet[1]+1),rows-1)+' 중앙</b><span>화면 전체와 자막이 편하게 들어오는 구간. 대형 스크린의 압도감은 조금 줄어요.</span></li>' +
-      '<li><span class="dot" style="background:#ff6b5e"></span><b>앞줄 · 양 끝</b><span>앞줄은 올려보기 각도가 크고, 끝자리는 중심이 벗어나 화면이 쏠려 보이기 쉬워요.</span></li>',
+      '<li><span class="dot" style="background:#2f9e63"></span><b>'+rowRange(sweet[0],sweet[1])+' 중앙</b><span>스크린이 시야를 알맞게 채우는 황금 구간. 가운데는 '+centerNum+'번 부근이에요.</span></li>' +
+      '<li><span class="dot" style="background:#d3a24f"></span><b>'+rowRange(Math.max(1,sweet[0]-3),Math.max(2,sweet[0]-1))+' 중앙</b><span>화면이 더 크게 다가오는 몰입 구간. 자막까지 한눈에 넣으려면 눈 움직임이 커져요.</span></li>' +
+      '<li><span class="dot" style="background:#8a7a5c"></span><b>'+rowRange(Math.min(rows-1,sweet[1]+1),rows-1)+' 중앙</b><span>화면 전체와 자막이 편하게 들어오는 구간. 대형 스크린의 압도감은 조금 줄어요.</span></li>' +
+      '<li><span class="dot" style="background:#c8402a"></span><b>앞줄 · 양 끝</b><span>앞줄은 올려보기 각도가 크고, 끝자리는 중심이 벗어나 화면이 쏠려 보이기 쉬워요.</span></li>',
     factsHTML:
       '<li>스크린 <b>가로 '+s.w+'m × 세로 '+s.h+'m</b>'+(s.est ? ' — 공개 자료가 엇갈리거나 추정치가 섞인 <b>추정값</b>' : ' (공개 자료 기준)')+'</li>' +
       '<li>좌석 <b>'+s.seats+'석</b> (공개 자료 기준)</li>' +
@@ -754,7 +755,7 @@ function verdict(rowIdx, num, m){
 var map = document.getElementById("seatmap");
 var mapSeats = [];
 function scoreColor(s){
-  var stops = [[3,[255,107,94]],[55,[255,184,28]],[82,[61,220,151]],[99,[61,220,151]]];
+  var stops = [[3,[200,64,42]],[55,[211,162,79]],[82,[47,158,99]],[99,[47,158,99]]];
   for(var i=1;i<stops.length;i++){
     if(s<=stops[i][0]){
       var t=(s-stops[i-1][0])/(stops[i][0]-stops[i-1][0]);
@@ -762,7 +763,7 @@ function scoreColor(s){
       return "rgb("+Math.round(a[0]+(b[0]-a[0])*t)+","+Math.round(a[1]+(b[1]-a[1])*t)+","+Math.round(a[2]+(b[2]-a[2])*t)+")";
     }
   }
-  return "#3ddc97";
+  return "#2f9e63";
 }
 function drawMap(){
   var w = map.clientWidth; if(!w) return;
@@ -781,16 +782,16 @@ function drawMap(){
   var xFor = function(num){ return mid + seatX(num)*scale; };
   /* screen bar */
   var sx1 = mid - (H.screenW/2)*scale, sx2 = mid + (H.screenW/2)*scale;
-  ctx.fillStyle="#35c4e8";
+  ctx.fillStyle="#d3a24f";
   ctx.beginPath();
   if(ctx.roundRect) ctx.roundRect(sx1,8,sx2-sx1,7,3.5); else ctx.rect(sx1,8,sx2-sx1,7);
   ctx.fill();
-  ctx.fillStyle="#9aa7bd"; ctx.font="700 10px 'Noto Sans KR',sans-serif"; ctx.textAlign="center";
+  ctx.fillStyle="#6d675c"; ctx.font="700 10px 'Noto Sans KR',sans-serif"; ctx.textAlign="center";
   ctx.fillText("S C R E E N · " + H.screenW + "m", mid, 27);
   mapSeats = [];
   for(var r=0;r<rows;r++){
     var cy = top + r*rowH + rowH/2;
-    ctx.fillStyle = (r===state.row) ? "#ffb81c" : "#6b7890";
+    ctx.fillStyle = (r===state.row) ? "#c8402a" : "#97907f";
     ctx.font = "800 10px 'Noto Sans KR',sans-serif"; ctx.textAlign="center";
     ctx.fillText(H.rows[r], 11, cy+3.5);
     rowNums(r).forEach(function(n){
@@ -798,15 +799,15 @@ function drawMap(){
       mapSeats.push({row:r,num:n,cx:cx,cy:cy});
       var m = metrics(r,n,state.aspect);
       ctx.fillStyle = state.heat ? scoreColor(m.score)
-        : (Math.abs(n-H.center) <= H.centralTol ? "#4a5a7d" : "#2c3852");
+        : (Math.abs(n-H.center) <= H.centralTol ? "#b8a888" : "#ddd6c6");
       var sw = Math.max(4.5, H.pitch*scale*0.82), sh = Math.min(12, rowH-4);
       ctx.beginPath();
       if(ctx.roundRect) ctx.roundRect(cx-sw/2, cy-sh/2, sw, sh, 2); else ctx.rect(cx-sw/2,cy-sh/2,sw,sh);
       ctx.fill();
       if(r===state.row && n===state.num){
-        ctx.strokeStyle="#ffffff"; ctx.lineWidth=2;
+        ctx.strokeStyle="#262320"; ctx.lineWidth=2;
         ctx.beginPath(); ctx.arc(cx,cy,Math.max(sw,sh)*0.85,0,Math.PI*2); ctx.stroke();
-        ctx.fillStyle="#ffffff";
+        ctx.fillStyle="#262320";
         ctx.beginPath(); ctx.arc(cx,cy,2,0,Math.PI*2); ctx.fill();
       }
     });
