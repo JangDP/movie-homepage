@@ -9,13 +9,13 @@ import { canManageSpellCheckRules } from "@/types/admin";
 
 type SaveState = { type: "idle" | "success" | "error"; message: string };
 
-export function AdminSpellCheckRulesManager() {
+export function AdminSpellCheckRulesManager({ filterType }: { filterType?: SpellCheckRuleType }) {
   const adminUser = useAdminUser();
   const canEdit = canManageSpellCheckRules(adminUser.role);
   const [rules, setRules] = useState<SpellCheckRuleRow[]>([]);
   const [wrongText, setWrongText] = useState("");
   const [suggestion, setSuggestion] = useState("");
-  const [type, setType] = useState<SpellCheckRuleType>("spelling");
+  const [type, setType] = useState<SpellCheckRuleType>(filterType ?? "spelling");
   const [pending, setPending] = useState(false);
   const [saveState, setSaveState] = useState<SaveState>({ type: "idle", message: "" });
 
@@ -130,9 +130,9 @@ export function AdminSpellCheckRulesManager() {
       </section>
 
       <section className="rounded-lg border border-zinc-800 bg-black/50 p-5">
-        <h2 className="text-lg font-black text-white">맞춤법 사전 목록</h2>
+        <h2 className="text-lg font-black text-white">{filterType === "spacing" ? "띄어쓰기" : filterType === "spelling" ? "맞춤법" : "맞춤법 사전"} 목록</h2>
         <div className="mt-5 grid gap-3">
-          {rules.map((rule) => (
+          {rules.filter((rule) => !filterType || rule.type === filterType).map((rule) => (
             <article key={rule.id} className="grid gap-3 rounded border border-zinc-800 bg-zinc-950 p-4 xl:grid-cols-[1fr_1fr_150px_110px_90px]">
               <input value={rule.wrong_text} onChange={(event) => updateRule(rule, { wrong_text: event.target.value })} disabled={!canEdit} className="rounded border border-zinc-800 bg-black px-3 py-2 text-sm text-zinc-100 outline-none focus:border-red-700 disabled:opacity-60" />
               <input value={rule.suggestion} onChange={(event) => updateRule(rule, { suggestion: event.target.value })} disabled={!canEdit} className="rounded border border-zinc-800 bg-black px-3 py-2 text-sm text-zinc-100 outline-none focus:border-red-700 disabled:opacity-60" />
@@ -146,7 +146,7 @@ export function AdminSpellCheckRulesManager() {
               <button type="button" onClick={() => deleteRule(rule)} disabled={!canEdit} className="rounded border border-red-900 px-3 py-2 text-sm font-bold text-red-300 hover:bg-red-950/40 disabled:opacity-50">삭제</button>
             </article>
           ))}
-          {rules.length === 0 ? <p className="rounded border border-zinc-800 bg-zinc-950 p-5 text-sm text-zinc-500">저장된 맞춤법 사전 규칙이 없습니다.</p> : null}
+          {rules.filter((rule) => !filterType || rule.type === filterType).length === 0 ? <p className="rounded border border-zinc-800 bg-zinc-950 p-5 text-sm text-zinc-500">저장된 맞춤법 사전 규칙이 없습니다.</p> : null}
         </div>
       </section>
 

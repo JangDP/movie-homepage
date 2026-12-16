@@ -28,7 +28,14 @@ const adminNav: AdminNavItem[] = [
   { label: "댓글", href: "/admin/comments" },
   { label: "방문자 관리", href: "/admin/visitors" },
   { label: "태그", href: "/admin/tags" },
-  { label: "맞춤법 사전", href: "/admin/spell-check-rules" },
+  {
+    label: "맞춤법 사전",
+    href: "/admin/spell-check-rules",
+    children: [
+      { label: "맞춤법", href: "/admin/spell-check-rules?type=spelling" },
+      { label: "띄어쓰기", href: "/admin/spell-check-rules?type=spacing" },
+    ],
+  },
   { label: "미디어", href: "/admin/media" },
   {
     label: "꾸미기",

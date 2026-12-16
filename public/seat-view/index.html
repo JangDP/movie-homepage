@@ -74,16 +74,15 @@
   .chip b{ color:var(--text); font-weight:700; }
   .specbar .note{ font-size:.75rem; color:var(--faint); margin-left:auto; }
 
-  .layout{ display:grid; grid-template-columns:minmax(0,1fr) 384px; gap:16px; align-items:start; }
-  @media (min-width:1500px){ .layout{ grid-template-columns:minmax(0,1fr) 424px; } }
-  @media (max-width:1180px){ .layout{ grid-template-columns:minmax(0,1fr); } }
+  /* one column: screen, then the seat picker stretched into a wide
+     rectangle under it, then aspect/viewing conditions, then the
+     zone/model notes side by side. Nothing sticks or scrolls on its
+     own — the page scroll is the only scroll. */
+  .layout{ display:flex; flex-direction:column; gap:16px; }
 
   /* viewport */
-  .stage{ position:relative; z-index:5; }
-  @media (max-width:1180px){
-    .layout>div:first-child{ display:contents; }
-    .stage{ display:contents; }
-    .stage .frame{ position:relative; z-index:6; margin:0 -16px; border-radius:0; border-left:none; border-right:none; }
+  @media (max-width:640px){
+    .stage .frame{ margin:0 -16px; border-radius:0; border-left:none; border-right:none; }
   }
   .frame{
     --text:#eef2f8; --muted:#9aa7bd; --line:#2a3448; --accent:#ffb81c;
@@ -93,6 +92,9 @@
   }
   @media (min-width:1181px){ .frame{ min-height:420px; } }
   @media (max-width:1180px){ .frame{ aspect-ratio:16/10; max-height:72svh; } }
+  /* full-width frame: cap the height so it stays a wide rectangle
+     instead of growing with the page width */
+  @media (min-width:1181px){ .frame{ aspect-ratio:auto; height:min(68svh, 780px); } }
   @media (max-width:640px){ .frame{ aspect-ratio:4/3.6; max-height:none; } }
   .frame canvas.gl{ position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:grab; }
   .frame canvas.gl:active{ cursor:grabbing; }
@@ -106,7 +108,7 @@
   .hudhint{ position:absolute; left:12px; bottom:10px; font-size:.72rem; color:rgba(220,230,245,.75); pointer-events:none; text-shadow:0 1px 6px #000; }
   .hudbtns{ position:absolute; right:12px; bottom:10px; z-index:7; display:flex; gap:6px; transition:bottom .22s ease; }
   /* seat-picker button only makes sense inside the fullscreen frame,
-     where the side-panel seat map is out of reach */
+     where the seat map below the screen is out of reach */
   #btnSeats{ display:none; }
   .frame:fullscreen #btnSeats, .frame.expanded #btnSeats{ display:inline-flex; }
   .frame.picker-open .hudhint{ display:none; }
@@ -249,11 +251,24 @@
   .m.score .v{ color:var(--accent); }
   .m.score .bar i{ background:var(--accent); }
 
-  /* side panel */
+  /* below the screen: wide seat picker, conditions under it */
   .panel{ display:flex; flex-direction:column; gap:14px; }
-  @media (min-width:761px) and (max-width:1180px){
-    .panel{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; }
+  .info-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; align-items:start; }
+  @media (max-width:860px){ .info-grid{ grid-template-columns:minmax(0,1fr); } }
+  .seat-head{ display:flex; flex-wrap:wrap; align-items:flex-start; gap:6px 20px; }
+  .seat-head .seat-intro{ flex:1 1 340px; min-width:min(340px,100%); }
+  .seat-head .presets{ margin:2px 0 10px auto; }
+  .seat-controls{
+    display:grid; grid-template-columns:minmax(0,1.35fr) minmax(300px,.85fr);
+    gap:4px 28px; align-items:start; margin-top:6px;
   }
+  @media (max-width:860px){ .seat-controls{ grid-template-columns:minmax(0,1fr); } }
+  .aspect-grid{
+    display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+    gap:12px 28px; align-items:start;
+  }
+  @media (max-width:860px){ .aspect-grid{ grid-template-columns:minmax(0,1fr); } }
+  .aspect-grid .toggles{ margin-top:0; }
   .card{ background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:16px; box-shadow:0 1px 3px rgba(60,50,35,.05); }
   .card h2{ font-size:.95rem; font-weight:900; margin:0 0 4px; letter-spacing:-.01em; }
   .card .sub{ font-size:.78rem; color:var(--muted); margin:0 0 12px; line-height:1.5; }
@@ -265,8 +280,9 @@
     width:100%; display:block; cursor:pointer;
     -webkit-touch-callout:none; user-select:none; -webkit-user-select:none;
   }
-  /* Square seats overflow the width, so horizontal drags pan the side
-     map while vertical touches still scroll the page (pan-y). Once the
+  /* On narrow screens square seats overflow the width, so horizontal
+     drags pan the map while vertical touches still scroll the page
+     (pan-y). Once the
      map can also pan vertically (zoomed in, or the fullscreen picker)
      JS flips touch-action to none so drags move the map both ways. */
   #seatmap{ touch-action:pan-y; }
@@ -407,10 +423,14 @@
     </div>
 
     <div class="panel">
-      <section class="card">
-        <h2>좌석 고르기</h2>
-        <p class="sub">좌석 칸을 넓게 키웠어요. 배치도를 좌우로 드래그하면 양쪽 끝자리까지 볼 수 있고, − 버튼을 누르면 전체 배치도가 한눈에 들어와요. 열과 번호로 정확히 골라도 돼요.</p>
-        <div class="presets" id="presets"></div>
+      <section class="card seat-card">
+        <div class="seat-head">
+          <div class="seat-intro">
+            <h2>좌석 고르기</h2>
+            <p class="sub">가로로 길게 펼친 배치도에서 좌석을 눌러 고르세요. 화면이 좁으면 배치도를 좌우로 드래그하고, − 버튼을 누르면 전체가 한눈에 들어와요. 열과 번호로 정확히 골라도 돼요.</p>
+          </div>
+          <div class="presets" id="presets"></div>
+        </div>
         <div class="mapwrap">
           <canvas id="seatmap" height="330" aria-label="좌석 배치도. 드래그해 이동하고 눌러서 좌석 선택"></canvas>
           <div class="mapzoom">
@@ -419,25 +439,32 @@
             <button data-mapzoom="reset" class="reset">초기화</button>
           </div>
         </div>
-        <div class="legend" id="legend"><span>아쉬움</span><div class="grad"></div><span>명당</span></div>
-        <div class="rowchips" id="rowChips" role="group" aria-label="열 선택"></div>
-        <div class="numctl">
-          <button class="step" id="numMinus" aria-label="번호 줄이기">−</button>
-          <input type="range" id="numRange" min="1" max="45" step="1" value="23" aria-label="좌석 번호">
-          <div class="num" id="numLabel">23번</div>
-          <button class="step" id="numPlus" aria-label="번호 늘리기">+</button>
-        </div>
-        <div class="move">
-          <button data-move="front">한 열 앞</button>
-          <button data-move="back">한 열 뒤</button>
-          <button data-move="left">왼쪽 자리</button>
-          <button data-move="right">오른쪽 자리</button>
+        <div class="seat-controls">
+          <div>
+            <div class="legend" id="legend"><span>아쉬움</span><div class="grad"></div><span>명당</span></div>
+            <div class="rowchips" id="rowChips" role="group" aria-label="열 선택"></div>
+          </div>
+          <div>
+            <div class="numctl">
+              <button class="step" id="numMinus" aria-label="번호 줄이기">−</button>
+              <input type="range" id="numRange" min="1" max="45" step="1" value="23" aria-label="좌석 번호">
+              <div class="num" id="numLabel">23번</div>
+              <button class="step" id="numPlus" aria-label="번호 늘리기">+</button>
+            </div>
+            <div class="move">
+              <button data-move="front">한 열 앞</button>
+              <button data-move="back">한 열 뒤</button>
+              <button data-move="left">왼쪽 자리</button>
+              <button data-move="right">오른쪽 자리</button>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="card">
+      <section class="card aspect-card">
         <h2>화면비와 관람 조건</h2>
         <p class="sub" id="aspectSub">같은 좌석이라도 영화 화면비에 따라 체감이 크게 달라져요. 자막 위치도 함께 확인해 보세요.</p>
+        <div class="aspect-grid">
         <div class="seg" id="aspectSeg" role="group" aria-label="화면비"></div>
         <div class="toggles">
           <button class="toggle" id="tglHeads" aria-pressed="true">
@@ -449,8 +476,10 @@
             <span class="sw"></span>
           </button>
         </div>
+        </div>
       </section>
 
+      <div class="info-grid">
       <section class="card">
         <h2>구역별 체감</h2>
         <ul class="zonelist" id="zoneList"></ul>
@@ -462,6 +491,7 @@
         <p class="sources" id="sourceList"></p>
         <p class="disclaimer" id="disclaimer"></p>
       </section>
+      </div>
     </div>
   </div>
 </div>
@@ -864,12 +894,15 @@ function verdict(rowIdx, num, m){
 }
 
 /* ---------- seat maps (canvas) ----------
-   One renderer for two maps: the side-panel map and the fullscreen
-   seat picker. Seats are wide squares (~26px on a 30px grid at 1x,
-   number printed inside) instead of thin bars squeezed to fit the
-   width, so the map is wider than the viewport for most halls and
-   is dragged/swiped sideways (and vertically in the picker, where
-   the sheet height caps the rows). Zooming out with − / pinch /
+   One renderer for two maps: the wide seat-picker map under the
+   screen and the fullscreen seat picker. Seats are wide squares
+   (~26px on a 30px grid at 1x, number printed inside) instead of
+   thin bars squeezed to fit the width. The wide map auto-fits the
+   whole hall into its rectangle (scaling seats up for small halls,
+   down a touch for the widest ones); on narrow screens it keeps
+   square seats and is dragged/swiped sideways, as is the picker
+   vertically where the sheet height caps the rows. Zooming with
+   − / + / pinch /
    ctrl+wheel shrinks it back to a whole-hall overview; reset
    returns to square seats at the selected seat. Row labels stay
    pinned to the left edge while seats slide underneath, and a
@@ -884,7 +917,8 @@ var MAP_PADL = 22, MAP_PADR = 6;
 function newMapView(){
   return { zoom:1, panX:0, panY:1e9, seats:[], w:0, h:0, cx0:0, cy0:0,
            minZoom:0.2, contentW:0, contentH:0, availW:0,
-           maxPanX:0, maxPanY:0, pitchPx:MAP_CELL, follow:true };
+           maxPanX:0, maxPanY:0, pitchPx:MAP_CELL, follow:true,
+           fitOnce:true, fitW:0, fitH:0 };
 }
 var mapView = newMapView();
 var fsView  = newMapView();
@@ -1052,7 +1086,31 @@ function drawSeatMap(canvas, view, h, dark){
   }
 }
 function drawMap(){
-  drawSeatMap(map, mapView, clamp(H.rows.length*MAP_CELL+46, 300, 560), false);
+  var w = map.clientWidth; if(!w) return;
+  var rows = H.rows.length;
+  var contentH = MAP_TOP + rows * MAP_CELL + 10;
+  /* (Re)fit when the hall changes, on reset, or when the card width
+     changes materially: scale so the whole hall fills the wide
+     rectangle, height following the fitted scale. Narrow screens
+     keep square seats at 1x and pan sideways instead. */
+  if(mapView.fitOnce || Math.abs(w - mapView.fitW) > 40){
+    if(w >= 860){
+      var maxUnit = 0;
+      for(var r=0;r<rows;r++) rowNums(r).forEach(function(n){
+        maxUnit = Math.max(maxUnit, Math.abs(seatX(n)) / H.pitch);
+      });
+      var contentW = 2 * (maxUnit + 0.55) * MAP_CELL;
+      var z = Math.min((w - MAP_PADL - MAP_PADR) / contentW, 548 / contentH, 1.6);
+      mapView.zoom = Math.max(z, 0.5);
+      mapView.panX = 0; mapView.panY = 0;
+      mapView.fitH = Math.round(clamp(contentH * mapView.zoom, 260, 560));
+    }else{
+      if(mapView.fitOnce){ mapView.zoom = 1; mapView.panX = 0; mapView.panY = 1e9; }
+      mapView.fitH = clamp(rows * MAP_CELL + 46, 300, 560);
+    }
+    mapView.fitW = w; mapView.fitOnce = false; mapView.follow = true;
+  }
+  drawSeatMap(map, mapView, mapView.fitH || clamp(rows*MAP_CELL+46, 300, 560), false);
 }
 function drawFsMap(){
   if(!pickerOpen) return;
@@ -1079,8 +1137,9 @@ function bindZoomButtons(attr, view, redraw){
       var k = b.getAttribute(attr);
       if(k === "in") setMapZoom(view, view.zoom*1.55, view.cx0, view.cy0, redraw);
       else if(k === "out") setMapZoom(view, view.zoom/1.55, view.cx0, view.cy0, redraw);
-      else { /* back to square seats, at the selected seat */
+      else { /* back to the fitted whole-hall view, at the selected seat */
         view.zoom = 1; view.panX = 0; view.panY = 1e9; view.follow = true;
+        view.fitOnce = true;
         redraw();
       }
     });
@@ -1551,7 +1610,7 @@ function applyHall(id){
   state.aspect = H.aspects[0].v;
   state.yaw = 0; state.pitch = 0; state.az = 0.58; state.el = 0.38;
   state.radius = H.overview.radius;
-  mapView.zoom=1; mapView.panX=0; mapView.panY=1e9; mapView.follow=true;
+  mapView.zoom=1; mapView.panX=0; mapView.panY=1e9; mapView.follow=true; mapView.fitOnce=true;
   fsView.zoom=1; fsView.panX=0; fsView.panY=1e9; fsView.follow=true;
   document.title = H.docTitle;
   state.navRegion = H.region; state.navCinema = H.cinema;
