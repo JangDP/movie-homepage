@@ -63,7 +63,7 @@ type ExistingPostRow = {
   og_image_url: string | null;
 };
 
-const emptyContent = "<p></p>";
+const emptyContent = '<p style="text-align: center"></p>';
 
 const imageAlignOptions: Array<{ value: CinescopeImageAlign; label: string }> = [
   { value: "left", label: "왼쪽" },
@@ -867,6 +867,7 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
       }),
       TextAlign.configure({
         types: ["heading", "paragraph"],
+        defaultAlignment: "center",
       }),
       Table.configure({
         resizable: true,
