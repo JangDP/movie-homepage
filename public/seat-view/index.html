@@ -147,7 +147,7 @@
   .seatpicker{
     position:absolute; left:50%; transform:translateX(-50%); z-index:6;
     bottom:calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
-    width:min(960px, calc(100% - 20px));
+    width:min(1120px, calc(100% - 20px));
     background:rgba(9,13,23,.94); border:1px solid var(--line); border-radius:16px;
     padding:10px 14px 8px; color:var(--text); backdrop-filter:blur(8px);
     box-shadow:0 18px 44px rgba(0,0,0,.55);
@@ -265,9 +265,10 @@
     width:100%; display:block; cursor:pointer;
     -webkit-touch-callout:none; user-select:none; -webkit-user-select:none;
   }
-  /* at 1x the side map lets vertical touches scroll the page; once zoomed
-     (or in the fullscreen picker) touches pan/pinch the map instead.
-     JS flips touch-action accordingly. */
+  /* Square seats overflow the width, so horizontal drags pan the side
+     map while vertical touches still scroll the page (pan-y). Once the
+     map can also pan vertically (zoomed in, or the fullscreen picker)
+     JS flips touch-action to none so drags move the map both ways. */
   #seatmap{ touch-action:pan-y; }
   #fsSeatmap{ touch-action:none; }
   .legend{ display:flex; align-items:center; gap:8px; font-size:.72rem; color:var(--faint); margin-top:8px; }
@@ -384,14 +385,14 @@
               <button id="btnSeatsClose" aria-label="좌석 선택 닫기">×</button>
             </div>
             <div class="mapwrap dark">
-              <canvas id="fsSeatmap" aria-label="전체화면 좌석 배치도. 눌러서 좌석 선택"></canvas>
+              <canvas id="fsSeatmap" aria-label="전체화면 좌석 배치도. 드래그해 이동하고 눌러서 좌석 선택"></canvas>
               <div class="mapzoom">
                 <button data-fszoom="out" aria-label="배치도 축소">−</button>
                 <button data-fszoom="in" aria-label="배치도 확대">+</button>
                 <button data-fszoom="reset" class="reset">초기화</button>
               </div>
             </div>
-            <div class="seatpicker-foot">두 손가락으로 확대·이동할 수 있어요 · 닫으려면 × 또는 좌석 선택 버튼</div>
+            <div class="seatpicker-foot">배치도를 드래그해 좌우·위아래로 이동 · 두 손가락으로 확대 · 닫으려면 × 또는 좌석 선택 버튼</div>
           </div>
           <div class="glerror" id="glError">이 기기에서 3D 화면을 열 수 없어요.<br>아래 좌석 배치도와 수치는 그대로 볼 수 있습니다.</div>
         </div>
@@ -408,10 +409,10 @@
     <div class="panel">
       <section class="card">
         <h2>좌석 고르기</h2>
-        <p class="sub">배치도를 눌러도 되고, 열과 번호로 정확히 골라도 돼요. + 버튼으로 배치도를 확대하면 작은 자리도 정확히 누를 수 있어요. 방향키(←→↑↓)로도 이동합니다.</p>
+        <p class="sub">좌석 칸을 넓게 키웠어요. 배치도를 좌우로 드래그하면 양쪽 끝자리까지 볼 수 있고, − 버튼을 누르면 전체 배치도가 한눈에 들어와요. 열과 번호로 정확히 골라도 돼요.</p>
         <div class="presets" id="presets"></div>
         <div class="mapwrap">
-          <canvas id="seatmap" height="330" aria-label="좌석 배치도. 눌러서 좌석 선택"></canvas>
+          <canvas id="seatmap" height="330" aria-label="좌석 배치도. 드래그해 이동하고 눌러서 좌석 선택"></canvas>
           <div class="mapzoom">
             <button data-mapzoom="out" aria-label="배치도 축소">−</button>
             <button data-mapzoom="in" aria-label="배치도 확대">+</button>
@@ -864,16 +865,29 @@ function verdict(rowIdx, num, m){
 
 /* ---------- seat maps (canvas) ----------
    One renderer for two maps: the side-panel map and the fullscreen
-   seat picker. Seats are drawn as large as the width allows (the
-   scale follows the seat block, not the wider screen), rows are
-   tall, and both maps zoom (buttons / pinch / ctrl+wheel) and pan
-   so a single seat is an easy tap target on phone and desktop. */
+   seat picker. Seats are wide squares (~26px on a 30px grid at 1x,
+   number printed inside) instead of thin bars squeezed to fit the
+   width, so the map is wider than the viewport for most halls and
+   is dragged/swiped sideways (and vertically in the picker, where
+   the sheet height caps the rows). Zooming out with − / pinch /
+   ctrl+wheel shrinks it back to a whole-hall overview; reset
+   returns to square seats at the selected seat. Row labels stay
+   pinned to the left edge while seats slide underneath, and a
+   scrollbar thumb shows where the viewport sits in the hall. */
 var map = document.getElementById("seatmap");
 var fsMap = document.getElementById("fsSeatmap");
 var frameEl = document.getElementById("frame");
 var pickerOpen = false;
-var mapView = { zoom:1, panX:0, panY:0, seats:[], w:0, h:0, cx0:0, cy0:0 };
-var fsView  = { zoom:1, panX:0, panY:0, seats:[], w:0, h:0, cx0:0, cy0:0 };
+var MAP_CELL = 30;   /* seat grid pitch in px at zoom 1 */
+var MAP_TOP = 36;    /* screen bar + label zone, in content px */
+var MAP_PADL = 22, MAP_PADR = 6;
+function newMapView(){
+  return { zoom:1, panX:0, panY:1e9, seats:[], w:0, h:0, cx0:0, cy0:0,
+           minZoom:0.2, contentW:0, contentH:0, availW:0,
+           maxPanX:0, maxPanY:0, pitchPx:MAP_CELL, follow:true };
+}
+var mapView = newMapView();
+var fsView  = newMapView();
 function scoreColor(s){
   var stops = [[3,[200,64,42]],[55,[211,162,79]],[82,[47,158,99]],[99,[47,158,99]]];
   for(var i=1;i<stops.length;i++){
@@ -885,181 +899,275 @@ function scoreColor(s){
   }
   return "#2f9e63";
 }
+function seatTextColor(score, dark){
+  if(!state.heat) return dark ? "#e8eef8" : "#4a4234";
+  if(score < 40) return "#ffffff";
+  if(score < 68) return "#3d2c10";
+  return "#ffffff";
+}
+/* content geometry: x in seat units (seatX/pitch, hall centre = 0),
+   y in content px from the top of the screen-bar zone */
+function mapGeometry(view, w, h){
+  var rows = H.rows.length, maxUnit = 0;
+  for(var r=0;r<rows;r++) rowNums(r).forEach(function(n){
+    maxUnit = Math.max(maxUnit, Math.abs(seatX(n)) / H.pitch);
+  });
+  view.contentW = 2 * (maxUnit + 0.55) * MAP_CELL;
+  view.contentH = MAP_TOP + rows * MAP_CELL + 10;
+  view.availW = Math.max(40, w - MAP_PADL - MAP_PADR);
+  view.w = w; view.h = h;
+  view.cx0 = MAP_PADL + view.availW / 2;
+  view.cy0 = h / 2;
+  /* zooming out stops at the whole hall fitting the viewport */
+  view.minZoom = Math.min(1, view.availW / view.contentW, h / view.contentH);
+  if(view.zoom < view.minZoom) view.zoom = view.minZoom;
+  clampPan(view);
+}
 function clampPan(view){
-  if(view.zoom<=1.01){ view.zoom=1; view.panX=0; view.panY=0; return; }
-  var maxX=Math.max(0,(view.w/2)*(view.zoom-1));
-  var maxY=Math.max(0,(view.h/2)*(view.zoom-1));
-  view.panX=clamp(view.panX,-maxX,maxX);
-  view.panY=clamp(view.panY,-maxY,maxY);
+  view.maxPanX = Math.max(0, (view.contentW * view.zoom - view.availW) / 2);
+  view.maxPanY = Math.max(0, (view.contentH * view.zoom - view.h) / 2);
+  view.panX = clamp(view.panX, -view.maxPanX, view.maxPanX);
+  view.panY = clamp(view.panY, -view.maxPanY, view.maxPanY);
 }
 function drawSeatMap(canvas, view, h, dark){
   var w = canvas.clientWidth; if(!w) return;
   var rows = H.rows.length;
   var dpr = Math.min(2, window.devicePixelRatio||1);
   canvas.width = w*dpr; canvas.height = h*dpr; canvas.style.height = h+"px";
-  canvas.style.touchAction = (dark || view.zoom>1.01) ? "none" : "pan-y";
-  canvas.style.cursor = view.zoom>1.01 ? "grab" : "pointer";
+  mapGeometry(view, w, h);
+  var z = view.zoom;
+  var pitchPx = MAP_CELL * z;
+  var seatPx = pitchPx * 0.87;   /* square seat, small gap between */
+  view.pitchPx = pitchPx;
+  /* side map: horizontal drags pan, vertical touches scroll the page,
+     unless zoomed enough to pan vertically too. Picker: drags pan. */
+  canvas.style.touchAction = (dark || view.maxPanY > 1) ? "none" : "pan-y";
+  canvas.style.cursor = "grab";
   var ctx = canvas.getContext("2d"); ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,w,h);
-  var padL=22, padR=6, top=36, rowH=(h-top-8)/rows;
-  var maxSeatX = 0;
-  for(var r0=0;r0<rows;r0++) rowNums(r0).forEach(function(n){
-    maxSeatX = Math.max(maxSeatX, Math.abs(seatX(n)));
-  });
-  /* scale to the seat block itself: sizing to the (wider) screen was
-     what made the seats tiny. The screen bar is clipped to the canvas. */
-  var halfExtent = maxSeatX + H.pitch*0.62;
-  var mid = (padL + w - padR)/2, scale = ((w - padL - padR)/2) / halfExtent;
-  view.w=w; view.h=h; view.cx0=mid; view.cy0=h/2;
-  clampPan(view);
-  var z=view.zoom;
-  function tx(x){ return mid + (x-mid)*z + view.panX; }
-  function ty(y){ return h/2 + (y-h/2)*z + view.panY; }
-  var xFor = function(num){ return tx(mid + seatX(num)*scale); };
-  /* screen bar */
-  var sx1 = tx(mid - (H.screenW/2)*scale), sx2 = tx(mid + (H.screenW/2)*scale);
-  ctx.fillStyle="#d3a24f";
-  ctx.beginPath();
-  if(ctx.roundRect) ctx.roundRect(sx1,ty(8),sx2-sx1,7*z,3.5*z); else ctx.rect(sx1,ty(8),sx2-sx1,7*z);
-  ctx.fill();
-  ctx.fillStyle=dark?"#9aa7bd":"#6d675c";
-  ctx.font="700 "+Math.round(10*Math.min(z,1.6))+"px 'Noto Sans KR',sans-serif"; ctx.textAlign="left";
-  ctx.fillText("S C R E E N · " + H.screenW + "m", padL+2, ty(28));
+  function tx(unit){ return view.cx0 + unit * MAP_CELL * z + view.panX; }
+  function ty(y){ return view.cy0 + (y - view.contentH/2) * z + view.panY; }
+  /* after a seat change (or opening the picker) bring the selected
+     seat into view: centre it if it was off-screen, else nudge */
+  if(view.follow){
+    view.follow = false;
+    var selCx = tx(seatX(state.num) / H.pitch);
+    var selCy = ty(MAP_TOP + state.row * MAP_CELL + MAP_CELL/2);
+    var mX = seatPx/2 + 8, mY = seatPx/2 + 8;
+    if(selCx < MAP_PADL || selCx > w - MAP_PADR) view.panX += view.cx0 - selCx;
+    else if(selCx < MAP_PADL + mX) view.panX += (MAP_PADL + mX) - selCx;
+    else if(selCx > w - MAP_PADR - mX) view.panX -= selCx - (w - MAP_PADR - mX);
+    if(selCy < 0 || selCy > h) view.panY += view.cy0 - selCy;
+    else if(selCy < mY) view.panY += mY - selCy;
+    else if(selCy > h - mY) view.panY -= selCy - (h - mY);
+    clampPan(view);
+  }
+  function rr(x,y,ww,hh,r){
+    ctx.beginPath();
+    if(ctx.roundRect) ctx.roundRect(x,y,ww,hh,r); else ctx.rect(x,y,ww,hh);
+  }
+  /* seats + screen bar, clipped to the seat area so they slide
+     under the pinned row labels */
+  ctx.save();
+  ctx.beginPath(); ctx.rect(MAP_PADL, 0, w - MAP_PADL - MAP_PADR, h); ctx.clip();
+  var barY = ty(10), barH = Math.max(4, 7 * z);
+  if(barY + barH > 0 && barY < h){
+    var sx1 = tx(-H.screenW/2 / H.pitch), sx2 = tx(H.screenW/2 / H.pitch);
+    ctx.fillStyle = "#d3a24f";
+    rr(sx1, barY, sx2 - sx1, barH, barH/2); ctx.fill();
+  }
   view.seats = [];
-  var sw = Math.max(5, H.pitch*scale*z*0.9);
-  var sh = Math.max(7, rowH*z-5);
+  var showNum = seatPx >= 19;
+  if(showNum){
+    ctx.font = "800 " + Math.round(Math.min(11.5, seatPx * 0.42)) + "px 'Noto Sans KR',sans-serif";
+    ctx.textAlign = "center";
+  }
   for(var r=0;r<rows;r++){
-    var cy = ty(top + r*rowH + rowH/2);
-    if(cy > -rowH && cy < h+rowH){
-      ctx.fillStyle = (r===state.row) ? (dark?"#ffb81c":"#c8402a") : (dark?"#7d8aa5":"#97907f");
-      ctx.font = "800 11px 'Noto Sans KR',sans-serif"; ctx.textAlign="center";
-      ctx.fillText(H.rows[r], 10, cy+4);
-    }
+    var cy = ty(MAP_TOP + r * MAP_CELL + MAP_CELL/2);
     rowNums(r).forEach(function(n){
-      var cx = xFor(n);
-      view.seats.push({row:r,num:n,cx:cx,cy:cy});
-      if(cx < -sw || cx > w+sw || cy < -sh || cy > h+sh) return;
-      var m = metrics(r,n,state.aspect);
+      var cx = tx(seatX(n) / H.pitch);
+      view.seats.push({row:r, num:n, cx:cx, cy:cy});
+      if(cx < MAP_PADL - seatPx || cx > w - MAP_PADR + seatPx ||
+         cy < -seatPx || cy > h + seatPx) return;
+      var m = metrics(r, n, state.aspect);
       ctx.fillStyle = state.heat ? scoreColor(m.score)
-        : (Math.abs(n-H.center) <= H.centralTol
+        : (Math.abs(n - H.center) <= H.centralTol
             ? (dark?"#5a6c8c":"#b8a888") : (dark?"#33415c":"#ddd6c6"));
-      ctx.beginPath();
-      if(ctx.roundRect) ctx.roundRect(cx-sw/2, cy-sh/2, sw, sh, Math.min(4,sw/2));
-      else ctx.rect(cx-sw/2,cy-sh/2,sw,sh);
+      rr(cx - seatPx/2, cy - seatPx/2, seatPx, seatPx, Math.min(6, seatPx * 0.22));
       ctx.fill();
-      if(r===state.row && n===state.num){
-        ctx.strokeStyle=dark?"#ffb81c":"#262320"; ctx.lineWidth=2.4;
-        ctx.beginPath(); ctx.arc(cx,cy,Math.max(sw,sh)*0.78,0,Math.PI*2); ctx.stroke();
-        ctx.fillStyle=dark?"#ffb81c":"#262320";
-        ctx.beginPath(); ctx.arc(cx,cy,2.4,0,Math.PI*2); ctx.fill();
+      if(showNum){
+        ctx.fillStyle = seatTextColor(m.score, dark);
+        ctx.fillText(String(n), cx, cy + Math.min(11.5, seatPx * 0.42) * 0.36);
+      }
+      if(r === state.row && n === state.num){
+        ctx.strokeStyle = dark ? "#ffb81c" : "#262320";
+        ctx.lineWidth = 3;
+        rr(cx - seatPx/2 - 3.5, cy - seatPx/2 - 3.5, seatPx + 7, seatPx + 7,
+           Math.min(9, seatPx * 0.3));
+        ctx.stroke();
       }
     });
   }
+  ctx.restore();
+  /* screen label: pinned left, moves away when panned down */
+  var labelY = ty(30);
+  if(z >= 0.55 && labelY > 10 && labelY < h){
+    ctx.fillStyle = dark ? "#9aa7bd" : "#6d675c";
+    ctx.font = "700 " + Math.round(10 * clamp(z, 0.85, 1.4)) + "px 'Noto Sans KR',sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("S C R E E N · " + H.screenW + "m", MAP_PADL + 4, labelY);
+  }
+  /* pinned row labels */
+  ctx.font = "800 11px 'Noto Sans KR',sans-serif";
+  ctx.textAlign = "center";
+  for(var r2=0;r2<rows;r2++){
+    if(pitchPx < 15 && r2 !== state.row) continue;
+    var cy2 = ty(MAP_TOP + r2 * MAP_CELL + MAP_CELL/2);
+    if(cy2 < 9 || cy2 > h - 9) continue;
+    var sel = r2 === state.row;
+    ctx.fillStyle = sel ? (dark ? "#ffb81c" : "#c8402a")
+                        : (dark ? "rgba(9,13,23,.92)" : "rgba(255,253,248,.94)");
+    rr(1, cy2 - 10, 20, 20, 6); ctx.fill();
+    if(!sel){
+      ctx.strokeStyle = dark ? "#2a3448" : "#e3ded2"; ctx.lineWidth = 1;
+      rr(1, cy2 - 10, 20, 20, 6); ctx.stroke();
+    }
+    ctx.fillStyle = sel ? (dark ? "#1a1200" : "#fff7f0")
+                        : (dark ? "#9aa7bd" : "#97907f");
+    ctx.fillText(H.rows[r2], 11, cy2 + 4);
+  }
+  /* scrollbar thumbs: where the viewport sits inside the hall */
+  ctx.fillStyle = dark ? "rgba(154,167,189,.55)" : "rgba(109,103,92,.45)";
+  if(view.maxPanX > 1){
+    var trackW = w - MAP_PADL - MAP_PADR;
+    var thumbW = Math.max(36, trackW * view.availW / (view.contentW * z));
+    var progX = (view.maxPanX - view.panX) / (2 * view.maxPanX);
+    rr(MAP_PADL + (trackW - thumbW) * progX, h - 6, thumbW, 4, 2); ctx.fill();
+  }
+  if(view.maxPanY > 1){
+    var trackH = h - 12;
+    var thumbH = Math.max(36, trackH * h / (view.contentH * z));
+    var progY = (view.maxPanY - view.panY) / (2 * view.maxPanY);
+    rr(w - 5, 6 + (trackH - thumbH) * progY, 4, thumbH, 2); ctx.fill();
+  }
 }
 function drawMap(){
-  /* tall rows: ~30px per row so a fingertip lands on one row only */
-  drawSeatMap(map, mapView, clamp(H.rows.length*30+46, 300, 560), false);
+  drawSeatMap(map, mapView, clamp(H.rows.length*MAP_CELL+46, 300, 560), false);
 }
 function drawFsMap(){
   if(!pickerOpen) return;
   var maxH = Math.max(180, frameEl.clientHeight*0.54);
-  drawSeatMap(fsMap, fsView, clamp(H.rows.length*27+46, 190, maxH), true);
+  drawSeatMap(fsMap, fsView, clamp(H.rows.length*MAP_CELL+46, 190, maxH), true);
   var picker = document.getElementById("seatPicker");
   frameEl.style.setProperty("--picker-h", picker.offsetHeight+"px");
 }
 function setMapZoom(view, z, px, py, redraw){
-  z = clamp(z, 1, 3.4);
-  if(view.w && px!=null){
-    var cx=(px-view.cx0-view.panX)/view.zoom;
-    var cy=(py-view.cy0-view.panY)/view.zoom;
-    view.panX=px-view.cx0-cx*z;
-    view.panY=py-view.cy0-cy*z;
+  z = clamp(z, view.minZoom || 0.2, 2.4);
+  if(view.w && px != null){
+    var cx = (px - view.cx0 - view.panX) / view.zoom;
+    var cy = (py - view.cy0 - view.panY) / view.zoom;
+    view.panX = px - view.cx0 - cx * z;
+    view.panY = py - view.cy0 - cy * z;
   }
-  view.zoom=z;
+  view.zoom = z;
   clampPan(view);
   redraw();
 }
 function bindZoomButtons(attr, view, redraw){
   document.querySelectorAll("["+attr+"]").forEach(function(b){
     b.addEventListener("click", function(){
-      var k=b.getAttribute(attr);
-      if(k==="in") setMapZoom(view, view.zoom*1.5, view.cx0, view.cy0, redraw);
-      else if(k==="out") setMapZoom(view, view.zoom/1.5, view.cx0, view.cy0, redraw);
-      else { view.zoom=1; view.panX=0; view.panY=0; redraw(); }
+      var k = b.getAttribute(attr);
+      if(k === "in") setMapZoom(view, view.zoom*1.55, view.cx0, view.cy0, redraw);
+      else if(k === "out") setMapZoom(view, view.zoom/1.55, view.cx0, view.cy0, redraw);
+      else { /* back to square seats, at the selected seat */
+        view.zoom = 1; view.panX = 0; view.panY = 1e9; view.follow = true;
+        redraw();
+      }
     });
   });
 }
 bindZoomButtons("data-mapzoom", mapView, drawMap);
 bindZoomButtons("data-fszoom", fsView, drawFsMap);
-/* tap = pick nearest seat; drag (when zoomed) = pan; two fingers = pinch.
+/* tap = pick nearest seat; drag = pan the map; two fingers = pinch.
    Picking on pointerup means a page scroll starting on the side map
    (pointercancel) never selects a seat by accident. */
-function attachMapPointer(canvas, view, redraw, onPick){
+function attachMapPointer(canvas, view, redraw, onPick, isPicker){
   var pointers={}, startX=0, startY=0, lastX=0, lastY=0, moved=false, pinch=null;
   canvas.addEventListener("pointerdown", function(ev){
-    pointers[ev.pointerId]={x:ev.clientX,y:ev.clientY};
-    if(Object.keys(pointers).length===1){
-      startX=lastX=ev.clientX; startY=lastY=ev.clientY; moved=false;
-    }else{ moved=true; pinch=null; }
+    pointers[ev.pointerId] = {x:ev.clientX, y:ev.clientY};
+    if(Object.keys(pointers).length === 1){
+      startX = lastX = ev.clientX; startY = lastY = ev.clientY; moved = false;
+    }else{ moved = true; pinch = null; }
     try{ canvas.setPointerCapture(ev.pointerId); }catch(err){}
   });
   canvas.addEventListener("pointermove", function(ev){
     if(!pointers[ev.pointerId]) return;
-    pointers[ev.pointerId]={x:ev.clientX,y:ev.clientY};
-    var ids=Object.keys(pointers);
-    var rect=canvas.getBoundingClientRect();
-    if(ids.length===2){
-      var a=pointers[ids[0]], b=pointers[ids[1]];
-      var d=Math.hypot(a.x-b.x,a.y-b.y);
-      var mx=(a.x+b.x)/2-rect.left, my=(a.y+b.y)/2-rect.top;
-      if(pinch && pinch.d>0){
-        view.panX += mx-pinch.mx; view.panY += my-pinch.my;
-        setMapZoom(view, view.zoom*d/pinch.d, mx, my, redraw);
+    pointers[ev.pointerId] = {x:ev.clientX, y:ev.clientY};
+    var ids = Object.keys(pointers);
+    var rect = canvas.getBoundingClientRect();
+    if(ids.length === 2){
+      var a = pointers[ids[0]], b = pointers[ids[1]];
+      var d = Math.hypot(a.x-b.x, a.y-b.y);
+      var mx = (a.x+b.x)/2 - rect.left, my = (a.y+b.y)/2 - rect.top;
+      if(pinch && pinch.d > 0){
+        view.panX += mx - pinch.mx; view.panY += my - pinch.my;
+        setMapZoom(view, view.zoom * d / pinch.d, mx, my, redraw);
       }
-      pinch={d:d,mx:mx,my:my};
-      moved=true;
+      pinch = {d:d, mx:mx, my:my};
+      moved = true;
       return;
     }
-    if(ids.length!==1) return;
-    if(Math.hypot(ev.clientX-startX, ev.clientY-startY)>7) moved=true;
-    if(moved && view.zoom>1.01){
-      view.panX += ev.clientX-lastX; view.panY += ev.clientY-lastY;
+    if(ids.length !== 1) return;
+    if(Math.hypot(ev.clientX-startX, ev.clientY-startY) > 7) moved = true;
+    if(moved){
+      view.panX += ev.clientX - lastX;
+      view.panY += ev.clientY - lastY;
       clampPan(view); redraw();
     }
-    lastX=ev.clientX; lastY=ev.clientY;
+    lastX = ev.clientX; lastY = ev.clientY;
   });
   function endPointer(ev, pick){
-    var wasSingle = Object.keys(pointers).length===1 && !!pointers[ev.pointerId];
+    var wasSingle = Object.keys(pointers).length === 1 && !!pointers[ev.pointerId];
     delete pointers[ev.pointerId];
-    if(Object.keys(pointers).length<2) pinch=null;
+    if(Object.keys(pointers).length < 2) pinch = null;
     if(!pick || !wasSingle || moved) return;
-    var rect=canvas.getBoundingClientRect();
-    var x=ev.clientX-rect.left, y=ev.clientY-rect.top;
-    var best=null, bd=1e9;
+    var rect = canvas.getBoundingClientRect();
+    var x = ev.clientX - rect.left, y = ev.clientY - rect.top;
+    if(x < MAP_PADL) return;   /* row-label column is not a seat */
+    var best = null, bd = 1e9;
     for(var i=0;i<view.seats.length;i++){
-      var s=view.seats[i], d=(s.cx-x)*(s.cx-x)+(s.cy-y)*(s.cy-y)*2.2;
-      if(d<bd){ bd=d; best=s; }
+      var s = view.seats[i], d = (s.cx-x)*(s.cx-x) + (s.cy-y)*(s.cy-y);
+      if(d < bd){ bd = d; best = s; }
     }
-    if(best) onPick(best.row, best.num);
+    /* only pick when the tap actually lands on/near a seat cell,
+       not on the screen bar or empty margin */
+    if(best && bd <= Math.pow(view.pitchPx * 0.78, 2)) onPick(best.row, best.num);
   }
   canvas.addEventListener("pointerup", function(ev){ endPointer(ev, true); });
   canvas.addEventListener("pointercancel", function(ev){ endPointer(ev, false); });
   canvas.addEventListener("wheel", function(ev){
-    if(!ev.ctrlKey && !ev.metaKey) return; /* plain wheel keeps scrolling the page */
-    ev.preventDefault();
-    var rect=canvas.getBoundingClientRect();
-    setMapZoom(view, view.zoom*Math.exp(-ev.deltaY*0.0016),
-               ev.clientX-rect.left, ev.clientY-rect.top, redraw);
+    var rect = canvas.getBoundingClientRect();
+    if(ev.ctrlKey || ev.metaKey){
+      ev.preventDefault();
+      setMapZoom(view, view.zoom * Math.exp(-ev.deltaY * 0.0016),
+                 ev.clientX - rect.left, ev.clientY - rect.top, redraw);
+    }else if(isPicker || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)){
+      /* picker: wheel pans; side map: sideways trackpad scroll pans,
+         plain vertical wheel keeps scrolling the page */
+      ev.preventDefault();
+      view.panX -= ev.deltaX; view.panY -= ev.deltaY;
+      clampPan(view); redraw();
+    }
   }, {passive:false});
   canvas.addEventListener("contextmenu", function(ev){ ev.preventDefault(); });
 }
-attachMapPointer(map, mapView, drawMap, function(row, num){ selectSeat(row, num); });
+attachMapPointer(map, mapView, drawMap, function(row, num){ selectSeat(row, num); }, false);
 attachMapPointer(fsMap, fsView, drawFsMap, function(row, num){
   /* from the fullscreen picker a tap always lands in the seat view,
      facing the screen (selectSeat resets yaw/pitch to front) */
   setMode("seat");
   selectSeat(row, num);
-});
+}, true);
 
 /* ---------- controls ---------- */
 var rowChips = document.getElementById("rowChips");
@@ -1170,13 +1278,13 @@ function renderHelp(){
   if(!helpList) return;
   var items = state.mode==="seat"
     ? [["드래그","360° 둘러보기 · 아래로 끌면 앞자리 번호"],
-       ["좌석 선택","전체화면에서 다른 좌석 눌러 이동"],
+       ["좌석 선택","전체화면에서 배치도를 드래그해 다른 좌석 눌러 이동"],
        ["방향키 ←→↑↓","좌석 이동 (열·번호)"],
        ["정면으로","시선을 정면으로 되돌리기"],
        ["좌석 시야 / 전체","오른쪽 위에서 전환"]]
     : [["드래그","상영관을 돌려보기"],
        ["휠 · 두 손가락","확대 / 축소"],
-       ["좌석 선택","전체화면에서 다른 좌석 눌러 이동"],
+       ["좌석 선택","전체화면에서 배치도를 드래그해 다른 좌석 눌러 이동"],
        ["방향키 ←→↑↓","좌석 이동 (열·번호)"],
        ["정면으로","처음 각도로 되돌리기"]];
   items.push(isFull()
@@ -1242,7 +1350,7 @@ function setSeatPicker(open){
   seatFrame.classList.toggle("picker-open", open);
   btnSeats.setAttribute("aria-pressed", open?"true":"false");
   btnSeats.setAttribute("aria-label", open?"좌석 선택 닫기":"좌석 선택 열기");
-  if(open){ setHelp(false); drawFsMap(); }
+  if(open){ setHelp(false); fsView.follow = true; drawFsMap(); }
 }
 function syncFullUI(){
   var full=isFull();
@@ -1429,6 +1537,7 @@ function refresh(){
   document.getElementById("numLabel").textContent = state.num+"번";
   document.getElementById("fsCurrent").textContent =
     H.rows[state.row]+"열 "+state.num+"번 · 시야 점수 "+m.score;
+  mapView.follow = true; fsView.follow = true;
   drawMap();
   drawFsMap();
   placeSelectedMarker();
@@ -1442,8 +1551,8 @@ function applyHall(id){
   state.aspect = H.aspects[0].v;
   state.yaw = 0; state.pitch = 0; state.az = 0.58; state.el = 0.38;
   state.radius = H.overview.radius;
-  mapView.zoom=1; mapView.panX=0; mapView.panY=0;
-  fsView.zoom=1; fsView.panX=0; fsView.panY=0;
+  mapView.zoom=1; mapView.panX=0; mapView.panY=1e9; mapView.follow=true;
+  fsView.zoom=1; fsView.panX=0; fsView.panY=1e9; fsView.follow=true;
   document.title = H.docTitle;
   state.navRegion = H.region; state.navCinema = H.cinema;
   renderFinder();
