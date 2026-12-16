@@ -35,7 +35,19 @@ export async function getFeaturedArticles() {
 }
 
 export async function searchPosts(query: string) {
-  return getPostsFromSupabase({ query, status: "published" });
+  const trimmed = query.trim();
+  if (!trimmed) {
+    return getPostsFromSupabase({ status: "published" });
+  }
+  const normalize = (value: string) => value.toLowerCase().replace(/\s+/g, "");
+  const needle = normalize(trimmed);
+  const posts = await getPostsFromSupabase({ status: "published", limit: 200 });
+  return posts.filter((post) => {
+    const haystack = normalize(
+      [post.title, post.excerpt ?? "", post.author ?? "", ...(post.tags ?? [])].join(" "),
+    );
+    return haystack.includes(needle);
+  });
 }
 
 export async function searchArticles(query: string) {

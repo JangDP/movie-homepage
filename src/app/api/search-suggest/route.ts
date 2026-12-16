@@ -21,7 +21,7 @@ export async function GET(request: Request) {
   }
 
   const suggestions = [...terms]
-    .filter((term) => !q || term.toLowerCase().includes(q.toLowerCase()))
+    .filter((term) => !q || term.toLowerCase().replace(/\s+/g, "").includes(q.toLowerCase().replace(/\s+/g, "")))
     .slice(0, 8);
 
   return Response.json({ suggestions });
