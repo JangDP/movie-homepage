@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { movieCards } from "@/data/movies";
+import { useEffect, useMemo, useState } from "react";
+import { movieCards as fallbackCards, type MovieCard } from "@/data/movies";
+import { supabase } from "@/lib/supabase";
 
 const HANGUL = ["ㄱ","ㄴ","ㄷ","ㄹ","ㅁ","ㅂ","ㅅ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
 const ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
@@ -20,9 +21,14 @@ function initialOf(title: string) {
 
 export function MovieCards() {
   const [filter, setFilter] = useState<string>("전체");
+  const [cards, setCards] = useState<MovieCard[]>(fallbackCards);
+  useEffect(() => {
+    supabase?.from("site_settings").select("value").eq("key", "movie_info_cards").maybeSingle()
+      .then(({ data }) => { if (Array.isArray(data?.value) && data.value.length) setCards(data.value as MovieCard[]); });
+  }, []);
   const sorted = useMemo(
-    () => [...movieCards].sort((a, b) => a.title.localeCompare(b.title, "ko")),
-    [],
+    () => [...cards].filter((c) => c.title.trim()).sort((a, b) => a.title.localeCompare(b.title, "ko")),
+    [cards],
   );
   const shown = filter === "전체" ? sorted : sorted.filter((m) => initialOf(m.title) === filter || (m.originalTitle && initialOf(m.originalTitle) === filter));
 
