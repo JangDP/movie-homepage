@@ -516,7 +516,7 @@ var HALLS = {
     aisles: [{after:12,w:0.45},{after:33,w:0.45}],
     screenW: 31, screenH: 22.4, screenBottom: -1.0,
     aDist: 11.8, rowGap: 1.3, floorA: 0.38, floorB: 0.012,
-    eyeH: 1.18, headH: 1.22, seatW: 0.52, seatD: 0.5, backH: 0.78, centralTol: 9,
+    eyeH: 1.18, headH: 1.14, seatW: 0.52, seatD: 0.5, backH: 0.66, centralTol: 9,
     aspects: [
       {v:1.43, label:"1.43:1", sub:"IMAX 풀스크린"},
       {v:1.90, label:"1.90:1", sub:"디지털 IMAX"},
@@ -555,8 +555,8 @@ var HALLS = {
     center: 12.5, pitch: 0.92,
     aisles: [{after:6,w:0.7},{after:18,w:0.7}],
     screenW: 21, screenH: 9, screenBottom: 1.5,
-    aDist: 10.5, rowGap: 1.65, floorA: 0.32, floorB: 0.01,
-    eyeH: 1.15, headH: 1.18, seatW: 0.8, seatD: 0.62, backH: 0.72, centralTol: 5,
+    aDist: 11.7, rowGap: 1.65, floorA: 0.32, floorB: 0.01,
+    eyeH: 1.15, headH: 1.08, seatW: 0.8, seatD: 0.62, backH: 0.52, backTilt: 0.30, eyeZ: 0.28, centralTol: 5,
     aspects: [
       {v:2.39, label:"2.39:1", sub:"시네마스코프"},
       {v:1.85, label:"1.85:1", sub:"플랫"},
@@ -579,7 +579,7 @@ var HALLS = {
       '<li>스크린 <b>가로 21m × 세로 약 9m</b> (가로는 리뉴얼 보도 수치, 세로는 스코프 비율 환산 추정)</li>' +
       '<li>좌석 <b>204석, A~I 9열 전석 리클라이너</b>, 가운데는 12~13번 부근</li>' +
       '<li>A열은 <b>1~6번·19~24번</b>만 있고 중앙이 비어 있는 배치</li>' +
-      '<li>E열 거리 <b>약 17m</b>를 기준으로 A열 약 10.5m, 열 간격 약 1.65m로 추정</li>' +
+      '<li>A열 거리 약 11.7m, 열 간격 약 1.65m로 추정 — 실제 G열 시야 사진과 비교해 스크린 거리를 늘리고, 전석 리클라이너 등받이를 낮고 젖혀진 형태로 보정했어요</li>' +
       '<li>4K 레이저 영사 · Dolby Atmos (2024년 리뉴얼)</li>',
     sourcesHTML:
       '참고: <a href="https://www.fnnews.com/news/202403211335243898" target="_blank" rel="noopener">파이낸셜뉴스 리뉴얼 보도</a> · ' +
@@ -605,7 +605,7 @@ var HALLS = {
     aisles: [{after:6,w:0.45},{after:17,w:0.45}],
     screenW: 14.5, screenH: 6.1, screenBottom: 1.0,
     aDist: 8.5, rowGap: 1.15, floorA: 0.34, floorB: 0.008,
-    eyeH: 1.18, headH: 1.22, seatW: 0.58, seatD: 0.52, backH: 0.8, centralTol: 5,
+    eyeH: 1.18, headH: 1.14, seatW: 0.58, seatD: 0.52, backH: 0.66, centralTol: 5,
     aspects: [
       {v:2.39, label:"2.39:1", sub:"시네마스코프"},
       {v:1.85, label:"1.85:1", sub:"플랫"},
@@ -707,7 +707,8 @@ function makeHall(s){
     screenBottom: s.screenBottom != null ? s.screenBottom
       : s.type==="IMAX" ? clamp(2.4 - s.h*0.13, 0.1, 1.4) : s.type==="DOLBY" ? 1.0 : 1.4,
     aDist: aDist, rowGap: rowGap, floorA: 0.34, floorB: 0.01,
-    eyeH: 1.18, headH: 1.22, seatW: pitch-0.08, seatD: 0.52, backH: 0.8,
+    eyeH: 1.18, headH: (s.type==="IMAX" ? 1.14 : 1.09), seatW: pitch-0.08, seatD: 0.52,
+    backH: (s.type==="IMAX" ? 0.66 : 0.56), backTilt: (s.type==="IMAX" ? 0.16 : 0.28), eyeZ: (s.type==="IMAX" ? 0.1 : 0.24),
     centralTol: Math.max(4, Math.round(cols*0.18)),
     aspects: aspects,
     defaultSeat: [sweetRow, centerNum],
@@ -839,7 +840,7 @@ function seatPos(rowIdx, num){
 }
 function eyePos(rowIdx, num){
   var p = seatPos(rowIdx,num);
-  return { x:p.x, y:p.y + H.eyeH, z:p.z + 0.1 };
+  return { x:p.x, y:p.y + H.eyeH, z:p.z + (H.eyeZ != null ? H.eyeZ : 0.1) };
 }
 function rowNums(rowIdx){
   var out = [];
@@ -1763,6 +1764,7 @@ function updateFrontPlates(){
   });
   var start = clamp(idx - 7, 0, Math.max(0, nums.length - frontPlates.length));
   var win = nums.slice(start, start + frontPlates.length);
+  var backTilt = H.backTilt || 0.16;
   var labelH = Math.min(0.28, H.backH*0.36);
   var plaqueW = Math.min(H.seatW*0.68, 0.44);
   var dy = H.backH/2 - labelH/2 - 0.02;
@@ -1773,9 +1775,9 @@ function updateFrontPlates(){
     m.material.needsUpdate = true;
     m.scale.set(plaqueW, labelH*0.76, 1);
     m.position.set(seatX(win[i]),
-      rowFloorY(r) + 0.46 + H.backH/2 + dy*Math.cos(0.16) + 0.086*Math.sin(0.16),
-      rowZ(r) + 0.34 - dy*Math.sin(0.16) + 0.086*Math.cos(0.16));
-    m.rotation.x = -0.16;
+      rowFloorY(r) + 0.46 + H.backH/2 + dy*Math.cos(backTilt) + 0.086*Math.sin(backTilt),
+      rowZ(r) + 0.34 - dy*Math.sin(backTilt) + 0.086*Math.cos(backTilt));
+    m.rotation.x = -backTilt;
   });
 }
 function placeSelectedMarker(){
@@ -1936,8 +1938,9 @@ function buildScene(){
   /* seats (instanced cushion + back) */
   var seatList=[];
   for(var rr=0;rr<rows;rr++) rowNums(rr).forEach(function(nn){ seatList.push([rr,nn]); });
+  var backTilt=H.backTilt||0.16;
   var cushionGeo=new THREE.BoxGeometry(H.seatW,0.13,H.seatD);
-  var backGeo=new THREE.BoxGeometry(H.seatW,H.backH,0.14);
+  var backGeo=new THREE.BoxGeometry(H.seatW*0.92,H.backH,0.14);
   var seatMat=new THREE.MeshStandardMaterial({color:0xffffff, roughness:0.82});
   var cushions=new THREE.InstancedMesh(cushionGeo, seatMat, seatList.length);
   var backs=new THREE.InstancedMesh(backGeo, seatMat.clone(), seatList.length);
@@ -1950,7 +1953,7 @@ function buildScene(){
     dummy.rotation.set(0,0,0);
     dummy.position.set(p.x, p.y+0.46, p.z+0.05); dummy.updateMatrix();
     cushions.setMatrixAt(i,dummy.matrix);
-    dummy.rotation.set(-0.16,0,0);
+    dummy.rotation.set(-backTilt,0,0);
     dummy.position.set(p.x, p.y+0.46+H.backH/2, p.z+0.34); dummy.updateMatrix();
     backs.setMatrixAt(i,dummy.matrix);
     dummy.rotation.set(0,0,0);
@@ -2013,9 +2016,9 @@ function buildScene(){
     /* sit on the backrest's rear face, near its top, matching its tilt */
     var dy = H.backH/2 - labelH/2 - 0.02;
     strip.position.set((minX+maxX)/2,
-      rowFloorY(lr) + 0.46 + H.backH/2 + dy*Math.cos(0.16) + 0.082*Math.sin(0.16),
-      rowZ(lr) + 0.34 - dy*Math.sin(0.16) + 0.082*Math.cos(0.16));
-    strip.rotation.x = -0.16;
+      rowFloorY(lr) + 0.46 + H.backH/2 + dy*Math.cos(backTilt) + 0.082*Math.sin(backTilt),
+      rowZ(lr) + 0.34 - dy*Math.sin(backTilt) + 0.082*Math.cos(backTilt));
+    strip.rotation.x = -backTilt;
     scene.add(strip);
   }
   /* crisp overlay plates for the row directly in front of the viewer,
