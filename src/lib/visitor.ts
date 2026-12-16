@@ -24,3 +24,15 @@ export function getVisitorId() {
   return created;
 }
 
+
+const OWNER_KEY = "cinescope_owner_browser";
+
+export function markOwnerBrowser() {
+  if (typeof window !== "undefined") {
+    window.localStorage.setItem(OWNER_KEY, "1");
+  }
+}
+
+export function isOwnerBrowser() {
+  return typeof window !== "undefined" && window.localStorage.getItem(OWNER_KEY) === "1";
+}

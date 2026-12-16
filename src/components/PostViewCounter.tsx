@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { supabase } from "@/lib/supabase";
-import { getVisitorId } from "@/lib/visitor";
+import { getVisitorId, isOwnerBrowser } from "@/lib/visitor";
 
 const VIEW_DEDUPE_MINUTES = 30;
 
@@ -34,7 +34,7 @@ export function PostViewCounter({
     let mounted = true;
 
     async function trackView() {
-      if (!supabase) {
+      if (!supabase || isOwnerBrowser()) {
         return;
       }
 

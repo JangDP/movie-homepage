@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 import { AdminAuthProvider } from "@/components/AdminAuthContext";
 import { supabase } from "@/lib/supabase";
+import { markOwnerBrowser } from "@/lib/visitor";
 import type { AdminRole, AdminUser } from "@/types/admin";
 
 type AdminAuthGateProps = {
@@ -28,6 +29,7 @@ function mapAdminUser(row: {
 }
 
 export function AdminAuthGate({ children }: AdminAuthGateProps) {
+  useEffect(() => { markOwnerBrowser(); }, []);
   const pathname = usePathname();
   const router = useRouter();
   const [status, setStatus] = useState<GateStatus>("loading");

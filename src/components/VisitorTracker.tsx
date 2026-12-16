@@ -3,7 +3,8 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-import { getVisitorId } from "@/lib/visitor";
+import { getVisitorId, isOwnerBrowser, markOwnerBrowser } from "@/lib/visitor";
+import { supabase } from "@/lib/supabase";
 import { isLikelyBot, shouldTrackPath, trackSiteVisit } from "@/lib/visitor-stats";
 
 export function VisitorTracker() {
@@ -18,13 +19,27 @@ export function VisitorTracker() {
       return;
     }
 
+    if (isOwnerBrowser()) {
+      return;
+    }
+
     const visitorId = getVisitorId();
 
     if (!visitorId) {
       return;
     }
 
-    void trackSiteVisit({ visitorId, pathname });
+    void (async () => {
+      // 관리자 로그인 상태면 운영자 본인이므로 집계에서 제외하고, 이 브라우저를 운영자 브라우저로 표시한다.
+      if (supabase) {
+        const { data } = await supabase.auth.getSession();
+        if (data.session) {
+          markOwnerBrowser();
+          return;
+        }
+      }
+      await trackSiteVisit({ visitorId, pathname });
+    })();
   }, [pathname]);
 
   return null;
