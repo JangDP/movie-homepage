@@ -22,7 +22,7 @@ export function BoxOfficeSection() {
             <li key={entry.rank} className="flex gap-3">
               {entry.poster ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={entry.poster} alt={`${entry.title} 포스터`} className="h-16 w-11 shrink-0 rounded-md object-cover" loading="lazy" />
+                <img src={entry.poster} alt={`${entry.title} 포스터`} className="h-16 w-11 shrink-0 rounded-md object-cover" loading="lazy" referrerPolicy="no-referrer" />
               ) : null}
               <div className="min-w-0 flex-1">
               <div className="flex items-baseline justify-between gap-3 text-sm">
@@ -58,7 +58,7 @@ export function BoxOfficeSection() {
             <li key={entry.rank} className="flex gap-3">
               {entry.poster ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={entry.poster} alt={`${entry.title} 포스터`} className="h-16 w-11 shrink-0 rounded-md object-cover" loading="lazy" />
+                <img src={entry.poster} alt={`${entry.title} 포스터`} className="h-16 w-11 shrink-0 rounded-md object-cover" loading="lazy" referrerPolicy="no-referrer" />
               ) : null}
               <div className="min-w-0 flex-1">
               <div className="flex items-baseline justify-between gap-3 text-sm">
