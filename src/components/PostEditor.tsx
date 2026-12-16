@@ -12,6 +12,7 @@ import TableCell from "@tiptap/extension-table-cell";
 import TableHeader from "@tiptap/extension-table-header";
 import TableRow from "@tiptap/extension-table-row";
 import TextAlign from "@tiptap/extension-text-align";
+import { Color, TextStyle } from "@tiptap/extension-text-style";
 import Underline from "@tiptap/extension-underline";
 import Youtube from "@tiptap/extension-youtube";
 import { Table } from "@tiptap/extension-table";
@@ -532,6 +533,13 @@ function EditorToolbar({
       <ToolbarButton active={currentEditor.isActive("bold")} onClick={() => currentEditor.chain().focus().toggleBold().run()}>B</ToolbarButton>
       <ToolbarButton active={currentEditor.isActive("italic")} onClick={() => currentEditor.chain().focus().toggleItalic().run()}>I</ToolbarButton>
       <ToolbarButton active={currentEditor.isActive("underline")} onClick={() => currentEditor.chain().focus().toggleUnderline().run()}>U</ToolbarButton>
+      <ToolbarButton onClick={() => currentEditor.chain().focus().setColor("#f97316").setBold().run()}><span style={{ color: "#f97316", fontWeight: 800 }}>인물</span></ToolbarButton>
+      <ToolbarButton onClick={() => currentEditor.chain().focus().setColor("#65a30d").setBold().run()}><span style={{ color: "#65a30d", fontWeight: 800 }}>영화제목</span></ToolbarButton>
+      <label className="flex items-center gap-1 rounded border border-zinc-700 px-2 py-1 text-xs text-zinc-200">
+        색상
+        <input type="color" defaultValue="#262320" onChange={(event) => currentEditor.chain().focus().setColor(event.target.value).run()} className="h-6 w-8 cursor-pointer bg-transparent" />
+      </label>
+      <ToolbarButton onClick={() => currentEditor.chain().focus().unsetColor().run()}>색 해제</ToolbarButton>
       <ToolbarButton active={currentEditor.isActive("link")} onClick={setLink}>링크</ToolbarButton>
       <ToolbarButton active={currentEditor.isActive({ textAlign: "left" })} onClick={() => currentEditor.chain().focus().setTextAlign("left").run()}>왼쪽</ToolbarButton>
       <ToolbarButton active={currentEditor.isActive({ textAlign: "center" })} onClick={() => currentEditor.chain().focus().setTextAlign("center").run()}>가운데</ToolbarButton>
@@ -838,6 +846,8 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
         heading: { levels: [1, 2, 3, 4] },
       }),
       Underline,
+      TextStyle,
+      Color,
       SpellCheckHighlight,
       Link.configure({
         openOnClick: false,
