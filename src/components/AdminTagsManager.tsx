@@ -116,7 +116,7 @@ export function AdminTagsManager() {
 
       <section className="rounded-lg border border-zinc-800 bg-black/50 p-5">
         <h2 className="text-lg font-black text-white">태그 목록</h2>
-        <div className="mt-5 grid gap-3">
+        <div className="mt-5 grid gap-3 lg:grid-cols-2">
           {tags.map((tag) => (
             <article key={tag.id} className="grid gap-3 rounded border border-zinc-800 bg-zinc-950 p-4 md:grid-cols-[1fr_1fr_90px]">
               <input value={tag.name} onChange={(event) => updateTag(tag, { name: event.target.value })} disabled={!canEdit} className="rounded border border-zinc-800 bg-black px-3 py-2 text-sm text-zinc-100 outline-none focus:border-red-700 disabled:opacity-60" />
