@@ -13,6 +13,7 @@ export const siteConfig: SiteConfig = {
     { id: "nav-recommendations", label: "추천", href: "/recommendations", order: 4 },
     { id: "nav-upcoming", label: "개봉예정", href: "/upcoming", order: 5 },
     { id: "nav-ott", label: "OTT", href: "/ott", order: 6 },
+    { id: "nav-movies", label: "영화", href: "/movies", order: 6.5 },
     { id: "nav-theaters", label: "영화관", href: "/seat-view-tool", order: 7, children: [{ id: "nav-seat-view", label: "좌석 시야", href: "/seat-view-tool" }] },
   ],
   categories: [

@@ -23,6 +23,7 @@ import { ArticleBody } from "@/components/ArticleBody";
 import { MediaPicker } from "@/components/MediaPicker";
 import { siteConfig } from "@/data/site-config";
 import { fetchSpellCheckRules } from "@/lib/spell-check-rules";
+import { withFocal } from "@/lib/focal";
 import { supabase } from "@/lib/supabase";
 import { fetchTags, type TagRow } from "@/lib/tags";
 import {
@@ -703,6 +704,8 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
   const [activePostId, setActivePostId] = useState<string | null>(postId ?? null);
   const [title, setTitle] = useState("");
   const [featuredImage, setFeaturedImage] = useState<MediaFile | null>(null);
+  const [focalX, setFocalX] = useState(50);
+  const [focalY, setFocalY] = useState(50);
   const [existingThumbnailUrl, setExistingThumbnailUrl] = useState<string | null>(null);
   const [featuredUrlInput, setFeaturedUrlInput] = useState("");
   const [pickerTarget, setPickerTarget] = useState<"featured" | "body" | null>(null);
@@ -794,6 +797,8 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
       setMetaDescriptionValue(post.meta_description ?? "");
       setSelectedTags(uniqueTags(post.tags ?? []));
       setExistingThumbnailUrl(post.thumbnail_url ?? post.og_image_url ?? null);
+      const focalMatch = (post.thumbnail_url ?? "").match(/#focal=(\d{1,3}),(\d{1,3})$/);
+      if (focalMatch) { setFocalX(Number(focalMatch[1])); setFocalY(Number(focalMatch[2])); }
       setPreviewHtml(html);
       setBodyText("");
       setLoadingPost(false);
@@ -1217,7 +1222,8 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
       setSaveState({ type: "idle", message: "" });
     }
 
-    const imageUrl = featuredImage?.webpUrl ?? existingThumbnailUrl ?? getFirstImageFromHtml(html);
+    const rawImageUrl = featuredImage?.webpUrl ?? existingThumbnailUrl ?? getFirstImageFromHtml(html);
+    const imageUrl = rawImageUrl ? withFocal(rawImageUrl, focalX, focalY) : rawImageUrl;
     const summary = excerpt || text.slice(0, 140);
     const payload = {
       title: title.trim(),
@@ -1684,7 +1690,11 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
           <section className="rounded-lg border border-zinc-800 bg-zinc-950 p-4">
             <h2 className="text-sm font-bold text-white">대표 이미지</h2>
             <p className="mt-1 text-xs text-zinc-500">{featuredImage?.title ?? (existingThumbnailUrl ? "URL로 지정한 대표 이미지가 사용됩니다." : "선택한 이미지가 없습니다. 본문 첫 이미지가 자동 사용됩니다.")}</p>
-            {featuredImage ? <img src={featuredImage.thumbnailUrl} alt={featuredImage.alt} className="mt-3 aspect-video w-full rounded object-cover" /> : existingThumbnailUrl ? <img src={existingThumbnailUrl} alt="대표 이미지 미리보기" className="mt-3 aspect-video w-full rounded object-cover" /> : null}
+            {featuredImage ? <img src={featuredImage.thumbnailUrl} alt={featuredImage.alt} style={{ objectPosition: `${focalX}% ${focalY}%` }} className="mt-3 aspect-video w-full rounded object-cover" /> : existingThumbnailUrl ? <img src={existingThumbnailUrl.replace(/#focal=\d+,\d+$/, "")} alt="대표 이미지 미리보기" style={{ objectPosition: `${focalX}% ${focalY}%` }} className="mt-3 aspect-video w-full rounded object-cover" /> : null}
+            <div className="mt-3 grid gap-2">
+              <label className="text-xs font-semibold text-zinc-400">이미지 가로 위치 {focalX}%<input type="range" min={0} max={100} value={focalX} onChange={(e) => setFocalX(Number(e.target.value))} className="w-full" /></label>
+              <label className="text-xs font-semibold text-zinc-400">이미지 세로 위치 {focalY}% (얼굴이 위쪽이면 낮게)<input type="range" min={0} max={100} value={focalY} onChange={(e) => setFocalY(Number(e.target.value))} className="w-full" /></label>
+            </div>
             <button type="button" onClick={() => setPickerTarget("featured")} className="mt-3 w-full rounded border border-zinc-700 px-3 py-2 text-xs font-bold text-zinc-200 hover:border-red-700">
               미디어에서 선택
             </button>

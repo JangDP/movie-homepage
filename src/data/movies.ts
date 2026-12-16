@@ -54,3 +54,21 @@ export const movies: Movie[] = [
     source: "theater",
   },
 ];
+export type MovieCard = {
+  title: string;
+  originalTitle?: string;
+  poster?: string;
+  releaseDate?: string;
+  cookieScene?: boolean | null; // 쿠키영상 유/무 (null=미정)
+  ott?: string | null; // OTT 제공처 (null=미정/없음)
+  director?: string;
+  genre?: string;
+  note?: string;
+};
+
+export const movieCards: MovieCard[] = [
+  { title: "어벤져스: 둠스데이", originalTitle: "Avengers: Doomsday", poster: "https://cdnweb01.wikitree.co.kr/webdata/editor/202608/18/img_20260818132011_6d44170d.jpg", releaseDate: "2026-12-16", cookieScene: null, ott: null, director: "루소 형제", genre: "액션 · SF", note: "국내 전 세계 최초 개봉" },
+  { title: "듄: 파트 3", originalTitle: "Dune: Part Three", poster: "https://img.etoday.co.kr/pto_db/2026/11/20261130135937_2426024_1200_1713.jpg", releaseDate: "2026-12-16", cookieScene: null, ott: null, director: "드니 빌뇌브", genre: "SF · 드라마" },
+  { title: "폭설", genre: "드라마", note: "박스오피스 1위 (12월 15일 기준)", poster: "https://photo.newsen.com/news_photo/2026/10/27/202610271336436710_1.jpg", cookieScene: null, ott: null },
+  { title: "밤을 기다리는 사람들", note: "12월 16일 개봉", poster: "https://img.etoday.co.kr/pto_db/2026/11/20261127134451_2424932_1000_1425.jpg", releaseDate: "2026-12-16", cookieScene: null, ott: null },
+];

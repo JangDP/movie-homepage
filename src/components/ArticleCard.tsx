@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { siteConfig } from "@/data/site-config";
 import { getCategory } from "@/lib/content";
+import { parseFocal } from "@/lib/focal";
 import { formatPostDate, formatRelativeTime } from "@/lib/date-format";
 import type { Article } from "@/types/site";
 
@@ -21,7 +22,8 @@ export function ArticleCard({ article, priority = false }: ArticleCardProps) {
       <Link href={`/${article.category}/${article.slug}`} className="block">
         <div className="relative aspect-[16/10] overflow-hidden bg-[#efece5]">
           <Image
-            src={imageSrc}
+            src={parseFocal(imageSrc).src}
+            style={{ objectPosition: parseFocal(imageSrc).position }}
             alt={article.imageAlt}
             fill
             sizes="(max-width: 768px) 100vw, 33vw"

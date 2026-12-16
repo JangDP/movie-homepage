@@ -84,7 +84,7 @@ export function AdminShell({ title, description, children }: AdminShellProps) {
                   <details key={item.href} open className="group">
                     <summary className="flex cursor-pointer list-none items-center justify-between rounded px-3 py-2 text-sm font-bold text-zinc-200 transition hover:bg-red-700 hover:text-white [&::-webkit-details-marker]:hidden">
                       <Link href={item.href}>{item.label}</Link>
-                      <span aria-hidden="true" className="text-xs transition group-open:rotate-180">▾</span>
+                      <span aria-hidden="true" className="text-xl leading-none transition group-open:rotate-180">▾</span>
                     </summary>
                     <div className="mt-1 grid gap-1 border-l border-zinc-800 pl-3">
                       {item.children.map((child) => (

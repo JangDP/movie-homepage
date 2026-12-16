@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { parseFocal } from "@/lib/focal";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -438,7 +439,8 @@ export function PostDetailClient({ category, slug }: PostDetailClientProps) {
         <header className="relative isolate min-h-[520px] overflow-hidden border-b border-[#e3ded2]">
           {post.image ? (
             <Image
-              src={post.image}
+              src={parseFocal(post.image).src}
+              style={{ objectPosition: parseFocal(post.image).position }}
               alt={post.imageAlt}
               fill
               priority
