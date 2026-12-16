@@ -1,8 +1,16 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "영화관 좌석 시야",
-  description: "상영관 좌석을 클릭하면 그 자리에서 스크린이 어떻게 보이는지 확인하는 3D 좌석 시야 시뮬레이션입니다.",
+  title: "영화관 좌석 시야 - IMAX·돌비시네마·수퍼플렉스 명당 확인",
+  description:
+    "CGV IMAX, 메가박스 돌비시네마, 롯데시네마 수퍼플렉스 등 특별관 46곳의 좌석을 클릭하면 그 자리에 앉았을 때 스크린이 어떻게 보이는지 360도 3D 시야와 전체화면으로 확인할 수 있습니다.",
+  openGraph: {
+    title: "영화관 좌석 시야 - IMAX·돌비시네마·수퍼플렉스 명당 확인",
+    description:
+      "특별관 46곳에서 좌석을 고르면 그 자리의 스크린 시야를 360도 3D와 전체화면으로 보여줍니다.",
+    url: "https://wkdemvnfworld.com/seat-view-tool",
+    type: "website",
+  },
 };
 
 function AdSlot({ label, className = "" }: { label: string; className?: string }) {
