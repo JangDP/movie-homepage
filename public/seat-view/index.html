@@ -135,27 +135,52 @@
   }
   .frame.help-open .hudhint{ display:none; }
 
-  /* controls help overlay (stays up while viewing; drag passes through) */
+  /* controls help: docked in the dark space at the left edge, out of the
+     screen's way; grab its title bar to move it anywhere in the frame.
+     The body lets drags pass through so looking around still works. */
   .help{
-    position:absolute; left:50%; transform:translateX(-50%);
-    bottom:calc(56px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
-    width:min(540px, calc(100% - 24px));
-    background:rgba(8,12,22,.82); border:1px solid var(--line); border-radius:14px;
-    padding:12px 14px 10px; backdrop-filter:blur(8px);
+    position:absolute; left:12px; top:104px; z-index:4;
+    width:min(252px, calc(100% - 24px));
+    background:rgba(8,12,22,.95); border:1px solid var(--line); border-radius:14px;
+    padding:8px 12px 10px; backdrop-filter:blur(8px);
     color:var(--text); pointer-events:none; user-select:none; -webkit-user-select:none;
     box-shadow:0 16px 40px rgba(0,0,0,.5);
   }
   .help[hidden]{ display:none; }
-  .help-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
-  .help-head strong{ font-size:.85rem; font-weight:900; letter-spacing:-.01em; }
-  .help-head button{
-    pointer-events:auto; width:32px; height:32px; min-height:32px; border-radius:9px;
-    border:1px solid var(--line); background:rgba(21,27,41,.85);
-    font-size:1rem; line-height:1; color:var(--muted);
+  .frame:fullscreen .help:not(.moved), .frame.expanded .help:not(.moved){
+    left:max(12px, env(safe-area-inset-left,0px));
+    top:calc(104px + env(safe-area-inset-top,0px));
   }
-  .help ul{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:7px 16px; }
-  @media (max-width:640px){ .help ul{ grid-template-columns:1fr; gap:6px; } }
-  .help li{ display:flex; align-items:baseline; gap:8px; font-size:.78rem; line-height:1.45; color:#d7e2f2; }
+  .help-head{
+    display:flex; align-items:center; gap:8px; margin:-2px -4px 6px; padding:4px;
+    border-bottom:1px solid rgba(154,167,189,.22);
+    pointer-events:auto; cursor:grab; touch-action:none;
+  }
+  .help.dragging .help-head{ cursor:grabbing; }
+  .help-head strong{ font-size:.85rem; font-weight:900; letter-spacing:-.01em; }
+  .help-move{ font-size:.68rem; color:var(--muted); white-space:nowrap; }
+  .help-head button{
+    margin-left:auto; width:32px; height:32px; min-height:32px; border-radius:9px;
+    border:1px solid var(--line); background:rgba(21,27,41,.9);
+    font-size:1rem; line-height:1; color:var(--muted); cursor:pointer;
+  }
+  .help ul{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr; gap:6px; }
+  .help li{ display:flex; align-items:baseline; gap:8px; font-size:.76rem; line-height:1.45; color:#d7e2f2; }
+  @media (max-width:640px){
+    .help{ left:10px; top:88px; width:min(248px, calc(100% - 20px)); }
+    .frame:fullscreen .help:not(.moved), .frame.expanded .help:not(.moved){
+      left:max(10px, env(safe-area-inset-left,0px));
+      top:calc(88px + env(safe-area-inset-top,0px));
+    }
+  }
+  @media (max-height:520px){
+    .help{ top:78px; padding:6px 10px 8px; }
+    .frame:fullscreen .help:not(.moved), .frame.expanded .help:not(.moved){
+      top:calc(78px + env(safe-area-inset-top,0px));
+    }
+    .help ul{ gap:4px; }
+    .help li{ font-size:.72rem; line-height:1.35; }
+  }
   .help .key{
     flex:none; font-size:.7rem; font-weight:800; color:var(--accent);
     border:1px solid rgba(255,184,28,.45); border-radius:6px; padding:1px 6px;
@@ -273,10 +298,11 @@
             <button id="modeSeat" aria-pressed="true">좌석 시야</button>
             <button id="modeHall" aria-pressed="false">상영관 전체</button>
           </div>
-          <div class="hudhint" id="hudHint">아래로 드래그하면 앞자리 번호가 보여요</div>
+          <div class="hudhint" id="hudHint">드래그해 360° 둘러보기 · 아래로 끌면 앞자리 번호</div>
           <div class="help" id="helpOverlay" hidden>
-            <div class="help-head">
+            <div class="help-head" id="helpHead" title="제목줄을 끌어 창을 옮길 수 있어요">
               <strong>조작법</strong>
+              <span class="help-move">끌어서 이동</span>
               <button id="btnHelpClose" aria-label="조작법 닫기">×</button>
             </div>
             <ul id="helpList"></ul>
@@ -904,7 +930,7 @@ function setMode(mode){
   modeSeatBtn.setAttribute("aria-pressed", mode==="seat"?"true":"false");
   modeHallBtn.setAttribute("aria-pressed", mode==="hall"?"true":"false");
   document.getElementById("hudHint").textContent = mode==="seat"
-    ? "아래로 드래그하면 앞자리 번호가 보여요"
+    ? "드래그해 360° 둘러보기 · 아래로 끌면 앞자리 번호"
     : "드래그로 돌려보고, 휠·핀치로 확대해 보세요";
   renderHelp();
 }
@@ -930,17 +956,17 @@ function isFull(){ return isNativeFull() || expanded; }
 function renderHelp(){
   if(!helpList) return;
   var items = state.mode==="seat"
-    ? [["드래그","시선 이동 · 아래로 끌면 앞자리 번호가 보여요"],
-       ["방향키 ←→↑↓","좌석 이동 (번호·열 바꾸기)"],
-       ["정면으로","시선을 스크린 정면으로 되돌리기"],
-       ["좌석 시야 / 전체","오른쪽 위에서 보기 방식 전환"]]
+    ? [["드래그","360° 둘러보기 · 아래로 끌면 앞자리 번호"],
+       ["방향키 ←→↑↓","좌석 이동 (열·번호)"],
+       ["정면으로","시선을 정면으로 되돌리기"],
+       ["좌석 시야 / 전체","오른쪽 위에서 전환"]]
     : [["드래그","상영관을 돌려보기"],
        ["휠 · 두 손가락","확대 / 축소"],
-       ["방향키 ←→↑↓","좌석 이동 (번호·열 바꾸기)"],
+       ["방향키 ←→↑↓","좌석 이동 (열·번호)"],
        ["정면으로","처음 각도로 되돌리기"]];
   items.push(isFull()
     ? ["Esc · 나가기","전체화면 종료"]
-    : ["전체화면 · F키","꽉 찬 화면으로 이 자리 보기"]);
+    : ["전체화면 · F키","꽉 찬 화면으로 보기"]);
   helpList.innerHTML = items.map(function(it){
     return "<li><span class=\"key\">"+it[0]+"</span><span>"+it[1]+"</span></li>";
   }).join("");
@@ -949,14 +975,59 @@ function setHelp(open){
   helpOverlay.hidden=!open;
   seatFrame.classList.toggle("help-open", open);
   btnHelp.setAttribute("aria-pressed", open?"true":"false");
-  if(open) renderHelp();
+  if(open){ renderHelp(); clampHelp(); }
 }
+/* drag the help window by its title bar; once moved it stays where it was
+   put (for this session), clamped inside the frame on resize/fullscreen */
+function clampHelp(){
+  if(helpOverlay.hidden || !helpOverlay.classList.contains("moved")) return;
+  var maxX=Math.max(6, seatFrame.clientWidth - helpOverlay.offsetWidth - 6);
+  var maxY=Math.max(6, seatFrame.clientHeight - helpOverlay.offsetHeight - 6);
+  var x=Math.min(Math.max(6, parseFloat(helpOverlay.style.left)||6), maxX);
+  var y=Math.min(Math.max(6, parseFloat(helpOverlay.style.top)||6), maxY);
+  helpOverlay.style.left=x+"px";
+  helpOverlay.style.top=y+"px";
+}
+(function(){
+  var head=document.getElementById("helpHead");
+  var drag=null;
+  head.addEventListener("pointerdown", function(ev){
+    if(ev.target.closest && ev.target.closest("button")) return;
+    var fr=seatFrame.getBoundingClientRect();
+    var hr=helpOverlay.getBoundingClientRect();
+    drag={ id:ev.pointerId, dx:ev.clientX-hr.left, dy:ev.clientY-hr.top,
+           fx:fr.left, fy:fr.top };
+    helpOverlay.classList.add("moved","dragging");
+    helpOverlay.style.left=(hr.left-fr.left)+"px";
+    helpOverlay.style.top=(hr.top-fr.top)+"px";
+    if(head.setPointerCapture) head.setPointerCapture(ev.pointerId);
+    ev.preventDefault();
+  });
+  head.addEventListener("pointermove", function(ev){
+    if(!drag || ev.pointerId!==drag.id) return;
+    var maxX=Math.max(6, seatFrame.clientWidth - helpOverlay.offsetWidth - 6);
+    var maxY=Math.max(6, seatFrame.clientHeight - helpOverlay.offsetHeight - 6);
+    var x=Math.min(Math.max(6, ev.clientX-drag.fx-drag.dx), maxX);
+    var y=Math.min(Math.max(6, ev.clientY-drag.fy-drag.dy), maxY);
+    helpOverlay.style.left=x+"px";
+    helpOverlay.style.top=y+"px";
+  });
+  function endDrag(ev){
+    if(!drag || ev.pointerId!==drag.id) return;
+    drag=null;
+    helpOverlay.classList.remove("dragging");
+  }
+  head.addEventListener("pointerup", endDrag);
+  head.addEventListener("pointercancel", endDrag);
+  window.addEventListener("resize", clampHelp);
+})();
 function syncFullUI(){
   var full=isFull();
   btnFull.setAttribute("aria-pressed", full?"true":"false");
   btnFull.setAttribute("aria-label", full?"전체화면 종료":"전체화면으로 보기");
   btnFullLabel.textContent = full ? "나가기" : "전체화면";
   renderHelp();
+  clampHelp();
 }
 function enableExpanded(){
   if(expanded) return;
@@ -1336,11 +1407,15 @@ function buildScene(){
   var ceilingY=H.screenBottom+H.screenH+2.2;
   var hallDepth=rowZ(lastRow)+6, hallMidZ=hallDepth/2-2;
 
-  scene.add(new THREE.AmbientLight(0x8899bb, 0.55));
+  scene.add(new THREE.AmbientLight(0x8899bb, 0.68));
   var screenLight=new THREE.PointLight(0xffc98a, 1.15, 90, 1.4);
   screenLight.position.set(0, CY, 4); scene.add(screenLight);
   var fill=new THREE.DirectionalLight(0xbfd4ff, 0.5);
   fill.position.set(18,30,42); scene.add(fill);
+  var rearFill=new THREE.DirectionalLight(0xffd9a8, 0.6);
+  rearFill.position.set(0, CY+6, -12);
+  rearFill.target.position.set(0, rowFloorY(lastRow), hallDepth);
+  scene.add(rearFill); scene.add(rearFill.target);
 
   /* screen */
   drawScreen();
@@ -1392,6 +1467,68 @@ function buildScene(){
   }
   var frontFloor=new THREE.Mesh(new THREE.BoxGeometry(hallHalfW*2-0.4,0.25,H.aDist), platMat);
   frontFloor.position.set(0,-0.55,H.aDist/2-0.5); scene.add(frontFloor);
+  /* rear of the hall, for turning around in the seat view: rear wall
+     (inward-facing, so the overview dollhouse view still sees in),
+     projection-booth window with the lens glow, exit doors/signs,
+     the floor behind the last row, and dim ceiling lights */
+  var projY=rowFloorY(lastRow)+H.overview.projH;
+  var rearWall=new THREE.Mesh(new THREE.PlaneGeometry(hallHalfW*2+0.6, ceilingY+3),
+    new THREE.MeshStandardMaterial({color:0x27334e, roughness:0.95}));
+  rearWall.position.set(0, ceilingY/2, hallDepth); rearWall.rotation.y=Math.PI; scene.add(rearWall);
+  var rearStrip=new THREE.Mesh(new THREE.BoxGeometry(hallHalfW*1.3,0.09,0.08),
+    new THREE.MeshBasicMaterial({color:0x2a7ea6}));
+  rearStrip.position.set(0, projY+2.3, hallDepth-0.12); scene.add(rearStrip);
+  var rearFloor=new THREE.Mesh(new THREE.BoxGeometry(hallHalfW*2-0.4, Math.max(0.25,rowFloorY(lastRow)+0.4), 6.4), platMat);
+  rearFloor.position.set(0,(rowFloorY(lastRow)-0.4)/2,rowZ(lastRow)+3.1); scene.add(rearFloor);
+  [-0.8,-0.35,0.35,0.8].forEach(function(f){
+    var rs=new THREE.Mesh(new THREE.BoxGeometry(0.1,stripH,0.08), stripMat);
+    rs.position.set(hallHalfW*f, stripH/2+1.5, hallDepth-0.12); scene.add(rs);
+  });
+  var boothFrame=new THREE.Mesh(new THREE.BoxGeometry(4.5,1.65,0.12),
+    new THREE.MeshStandardMaterial({color:0x0d1220, roughness:0.8}));
+  boothFrame.position.set(0,projY,hallDepth-0.05); scene.add(boothFrame);
+  var boothGlass=new THREE.Mesh(new THREE.PlaneGeometry(4.2,1.4),
+    new THREE.MeshBasicMaterial({color:0xa8cadd}));
+  boothGlass.position.set(0,projY,hallDepth-0.12); boothGlass.rotation.y=Math.PI; scene.add(boothGlass);
+  [-1.4,1.4].forEach(function(x){
+    var mull=new THREE.Mesh(new THREE.BoxGeometry(0.07,1.4,0.05), boothFrame.material);
+    mull.position.set(x,projY,hallDepth-0.14); scene.add(mull);
+  });
+  var lens=new THREE.Mesh(new THREE.CircleGeometry(0.23,24),
+    new THREE.MeshBasicMaterial({color:0xeaf7ff, side:THREE.DoubleSide}));
+  lens.position.set(0,projY,hallDepth-1.02); scene.add(lens);
+  var rearLight=new THREE.PointLight(0x9fd4ff, 220, 0, 2);
+  rearLight.position.set(0,projY-0.5,hallDepth-3); scene.add(rearLight);
+  var exitCv=document.createElement("canvas"); exitCv.width=256; exitCv.height=96;
+  var ex=exitCv.getContext("2d");
+  ex.fillStyle="#0a7a3d"; ex.fillRect(0,0,256,96);
+  ex.fillStyle="#ffffff"; ex.font="900 54px 'Noto Sans KR',sans-serif";
+  ex.textAlign="center"; ex.textBaseline="middle"; ex.fillText("비상구",128,52);
+  var exitTex=new THREE.CanvasTexture(exitCv);
+  if("colorSpace" in exitTex && THREE.SRGBColorSpace) exitTex.colorSpace=THREE.SRGBColorSpace;
+  var doorMat=new THREE.MeshStandardMaterial({color:0x1a2233, roughness:0.9});
+  [-hallHalfW*0.62, hallHalfW*0.62].forEach(function(x){
+    var door=new THREE.Mesh(new THREE.PlaneGeometry(1.7,2.5), doorMat);
+    door.position.set(x,rowFloorY(lastRow)+1.25,hallDepth-0.06); door.rotation.y=Math.PI; scene.add(door);
+    var sign=new THREE.Mesh(new THREE.PlaneGeometry(1.6,0.6),
+      new THREE.MeshBasicMaterial({map:exitTex}));
+    sign.position.set(x,rowFloorY(lastRow)+4.4,hallDepth-0.1); sign.rotation.y=Math.PI; scene.add(sign);
+  });
+  [-1,1].forEach(function(side){
+    var ssign=new THREE.Mesh(new THREE.PlaneGeometry(1.6,0.6),
+      new THREE.MeshBasicMaterial({map:exitTex}));
+    ssign.position.set(side*(hallHalfW-0.12), rowFloorY(lastRow)+3.6, hallDepth-3.5);
+    ssign.rotation.y = side<0 ? Math.PI/2 : -Math.PI/2;
+    scene.add(ssign);
+  });
+  var ceilMat=new THREE.MeshBasicMaterial({color:0x4a6c92});
+  for(var cz=6; cz<hallDepth-3; cz+=7){
+    [-hallHalfW*0.55,0,hallHalfW*0.55].forEach(function(x){
+      var cl=new THREE.Mesh(new THREE.PlaneGeometry(0.85,0.3), ceilMat);
+      cl.position.set(x,ceilingY-0.03,cz); cl.rotation.x=Math.PI/2; scene.add(cl);
+    });
+  }
+
 
   /* seats (instanced cushion + back) */
   var seatList=[];
@@ -1401,6 +1538,8 @@ function buildScene(){
   var seatMat=new THREE.MeshStandardMaterial({color:0xffffff, roughness:0.82});
   var cushions=new THREE.InstancedMesh(cushionGeo, seatMat, seatList.length);
   var backs=new THREE.InstancedMesh(backGeo, seatMat.clone(), seatList.length);
+  var arms=new THREE.InstancedMesh(new THREE.BoxGeometry(0.07,0.24,H.seatD*0.9),
+    new THREE.MeshStandardMaterial({color:0x27334d, roughness:0.8}), seatList.length);
   var dummy=new THREE.Object3D(), col=new THREE.Color();
   var headSpots=[];
   seatList.forEach(function(sn,i){
@@ -1411,13 +1550,19 @@ function buildScene(){
     dummy.rotation.set(-0.16,0,0);
     dummy.position.set(p.x, p.y+0.46+H.backH/2, p.z+0.34); dummy.updateMatrix();
     backs.setMatrixAt(i,dummy.matrix);
+    dummy.rotation.set(0,0,0);
+    dummy.position.set(p.x+H.pitch/2, p.y+0.6, p.z+0.02); dummy.updateMatrix();
+    arms.setMatrixAt(i,dummy.matrix);
+    var h=Math.sin(sn[0]*127.1+sn[1]*311.7)*43758.5453;
     var central=Math.abs(sn[1]-H.center)<=H.centralTol;
     col.set(central?0x46669c:0x31425f);
-    cushions.setColorAt(i,col); backs.setColorAt(i,col);
-    var h=Math.sin(sn[0]*127.1+sn[1]*311.7)*43758.5453;
+    col.multiplyScalar(0.78+((h-Math.floor(h))*0.44));
+    backs.setColorAt(i,col);
+    col.multiplyScalar(0.7);
+    cushions.setColorAt(i,col);
     if((h-Math.floor(h))<0.52) headSpots.push(p);
   });
-  scene.add(cushions); scene.add(backs);
+  scene.add(cushions); scene.add(backs); scene.add(arms);
 
   /* seat-number plates on every seat back: from the seat behind,
      the plate on the front seat's backrest reads e.g. "G23".
@@ -1485,7 +1630,7 @@ function buildScene(){
 
   /* heads */
   var headGeo=new THREE.SphereGeometry(0.145, 14, 12);
-  var headMat=new THREE.MeshStandardMaterial({color:0x0c0f16, roughness:0.9});
+  var headMat=new THREE.MeshStandardMaterial({color:0x2a3242, roughness:0.9});
   headsMesh=new THREE.InstancedMesh(headGeo, headMat, headSpots.length);
   headSpots.forEach(function(p,i){
     dummy.rotation.set(0,0,0);
@@ -1516,18 +1661,18 @@ function buildScene(){
   placeSelectedMarker();
 
   /* projector beam (overview) */
-  var projPos=new THREE.Vector3(0, rowFloorY(lastRow)+H.overview.projH, rowZ(lastRow)+3.2);
+  var projPos=new THREE.Vector3(0, projY, hallDepth-1.02);
   var beamLen=projPos.distanceTo(new THREE.Vector3(0,CY,0));
   var cone=new THREE.Mesh(
     new THREE.ConeGeometry(H.screenW*0.3, beamLen, 32, 1, true),
-    new THREE.MeshBasicMaterial({color:0x9fd4ff, transparent:true, opacity:0.05, depthWrite:false, side:THREE.DoubleSide})
+    new THREE.MeshBasicMaterial({color:0x9fd4ff, transparent:true, opacity:0.09, depthWrite:false, side:THREE.DoubleSide})
   );
   cone.position.copy(projPos).lerp(new THREE.Vector3(0,CY,0),0.5);
   cone.lookAt(0,CY,0); cone.rotateX(-Math.PI/2);
   scene.add(cone);
-  var proj=new THREE.Mesh(new THREE.BoxGeometry(1.1,0.7,1.6),
+  var proj=new THREE.Mesh(new THREE.BoxGeometry(1.1,0.7,0.9),
     new THREE.MeshStandardMaterial({color:0x222b40, roughness:0.6}));
-  proj.position.copy(projPos); scene.add(proj);
+  proj.position.set(0, projY, hallDepth-0.55); scene.add(proj);
 }
 function initGL(){
   var frame=document.getElementById("frame");
@@ -1536,7 +1681,7 @@ function initGL(){
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio||1));
   if("outputColorSpace" in renderer && THREE.SRGBColorSpace) renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.domElement.className="gl";
-  renderer.domElement.setAttribute("aria-label","3D 상영관 화면. 드래그로 시선 이동");
+  renderer.domElement.setAttribute("aria-label","3D 상영관 화면. 드래그로 360도 둘러보기");
   frame.insertBefore(renderer.domElement, frame.firstChild);
   camera=new THREE.PerspectiveCamera(68, 1.6, 0.1, 220);
   buildScene();
@@ -1562,8 +1707,10 @@ function initGL(){
     if(!dragging) return;
     var dx=ev.clientX-lx, dy=ev.clientY-ly; lx=ev.clientX; ly=ev.clientY;
     if(state.mode==="seat"){
-      state.yaw=clamp(state.yaw-dx*0.0028,-1.15,1.15);
-      state.pitch=clamp(state.pitch-dy*0.0028,-0.75,0.75);
+      /* full 360° look-around: yaw wraps, pitch runs floor to ceiling */
+      state.yaw-=dx*0.0048;
+      state.yaw=Math.atan2(Math.sin(state.yaw),Math.cos(state.yaw));
+      state.pitch=clamp(state.pitch-dy*0.0042,-1.45,1.45);
     }else{
       state.az=clamp(state.az-dx*0.005,-1.25,1.25);
       state.el=clamp(state.el+dy*0.004,0.08,1.15);
@@ -1602,7 +1749,7 @@ function initGL(){
         wantPos=new THREE.Vector3(e.x,e.y,e.z);
         var baseYaw=Math.atan2(0-e.x, e.z);
         var basePitch=Math.atan2(CY-e.y, Math.hypot(e.x,e.z));
-        var yaw=baseYaw+state.yaw, pitch=basePitch+state.pitch;
+        var yaw=baseYaw+state.yaw, pitch=clamp(basePitch+state.pitch,-1.45,1.45);
         var dir=new THREE.Vector3(
           Math.sin(yaw)*Math.cos(pitch),
           Math.sin(pitch),
@@ -1630,7 +1777,10 @@ function initGL(){
         }
       }
       var k=reduced?1:0.085;
-      camPos.lerp(wantPos,k); camTarget.lerp(wantTarget,k);
+      /* seat view: the target follows the head turn closely, so a full
+         360° swing doesn't cut across through the eye point */
+      var kT=reduced?1:(state.mode==="seat"?0.45:0.085);
+      camPos.lerp(wantPos,k); camTarget.lerp(wantTarget,kT);
       camera.position.copy(camPos);
       camera.lookAt(camTarget);
       var wantFov = state.mode==="hall" ? 50 : (camera.aspect>=1.35?66:(camera.aspect>=1?76:86));
