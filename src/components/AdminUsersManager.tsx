@@ -7,6 +7,7 @@ import { supabase } from "@/lib/supabase";
 import {
   adminRoleLabels,
   canManageAdmins,
+  isOwnerAdmin,
   type AdminRole,
   type AdminUser,
 } from "@/types/admin";
@@ -95,7 +96,8 @@ export function AdminUsersManager() {
   }
 
   async function updateRole(user: AdminUser, role: AdminRole) {
-    if (!supabase || !canManage) {
+    if (!supabase || !canManage || isOwnerAdmin(user.email)) {
+      if (isOwnerAdmin(user.email)) setMessage("최고 관리자 계정은 권한을 변경할 수 없습니다.");
       return;
     }
 
@@ -117,6 +119,10 @@ export function AdminUsersManager() {
       return;
     }
 
+    if (isOwnerAdmin(user.email)) {
+      setMessage("최고 관리자 계정은 삭제할 수 없습니다.");
+      return;
+    }
     if (user.email === currentAdmin.email) {
       setMessage("현재 로그인한 최고 관리자는 삭제할 수 없습니다.");
       return;
@@ -207,10 +213,11 @@ export function AdminUsersManager() {
             <tbody className="divide-y divide-zinc-900">
               {users.map((user) => (
                 <tr key={user.id} className="text-zinc-300">
-                  <td className="py-4 pr-4 font-bold text-white">{user.email}</td>
+                  <td className="py-4 pr-4 font-bold text-white">{user.email}{isOwnerAdmin(user.email) ? <span className="ml-2 rounded bg-red-700 px-2 py-0.5 text-[11px] font-bold text-white">최고 관리자 · 변경 불가</span> : null}</td>
                   <td className="py-4 pr-4">
                     <select
-                      value={user.role}
+                      value={isOwnerAdmin(user.email) ? "super_admin" : user.role}
+                      disabled={isOwnerAdmin(user.email)}
                       onChange={(event) => void updateRole(user, event.target.value as AdminRole)}
                       className="rounded border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100"
                     >
@@ -227,7 +234,7 @@ export function AdminUsersManager() {
                   <td className="py-4">
                     <button
                       type="button"
-                      disabled={user.email === currentAdmin.email}
+                      disabled={user.email === currentAdmin.email || isOwnerAdmin(user.email)}
                       onClick={() => void deleteUser(user)}
                       className="rounded border border-red-900 px-3 py-2 text-xs font-bold text-red-300 hover:bg-red-950/50 disabled:cursor-not-allowed disabled:opacity-50"
                     >

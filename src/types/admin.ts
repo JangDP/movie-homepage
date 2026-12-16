@@ -1,3 +1,5 @@
+export const OWNER_ADMIN_EMAIL = "akskzk7@gmail.com";
+
 export type AdminRole = "super_admin" | "admin" | "editor";
 
 export type AdminUser = {
@@ -43,4 +45,13 @@ export function canManageAppearance(role: AdminRole) {
 
 export function canViewVisitorStats(role: AdminRole) {
   return role === "super_admin" || role === "admin";
+}
+
+export function isOwnerAdmin(email: string) {
+  return email.trim().toLowerCase() === OWNER_ADMIN_EMAIL;
+}
+
+// 에디터 모드(글 작성·수정)는 현재 최고 관리자만 사용한다.
+export function canUseEditorMode(role: AdminRole) {
+  return role === "super_admin";
 }

@@ -24,6 +24,8 @@ import { MediaPicker } from "@/components/MediaPicker";
 import { siteConfig } from "@/data/site-config";
 import { fetchSpellCheckRules } from "@/lib/spell-check-rules";
 import { withFocal } from "@/lib/focal";
+import { useAdminUser } from "@/components/AdminAuthContext";
+import { canUseEditorMode } from "@/types/admin";
 import { supabase } from "@/lib/supabase";
 import { fetchTags, type TagRow } from "@/lib/tags";
 import {
@@ -696,6 +698,7 @@ function ImageEditPanel({
 }
 
 export function PostEditor({ postId }: PostEditorProps = {}) {
+  const adminUser = useAdminUser();
   const router = useRouter();
   const defaultCategory = siteConfig.categories[0]?.id ?? "news";
   const formRef = useRef<HTMLFormElement | null>(null);
@@ -1475,6 +1478,14 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
     return (
       <div className="rounded-lg border border-zinc-800 bg-zinc-950 p-8 text-center text-sm text-zinc-400">
         수정할 글을 불러오는 중입니다.
+      </div>
+    );
+  }
+
+  if (!canUseEditorMode(adminUser.role)) {
+    return (
+      <div className="rounded-lg border border-zinc-800 bg-black/50 p-6 text-sm font-bold text-zinc-300">
+        에디터 모드는 현재 최고 관리자만 사용할 수 있습니다.
       </div>
     );
   }

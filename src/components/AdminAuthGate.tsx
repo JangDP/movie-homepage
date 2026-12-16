@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { AdminAuthProvider } from "@/components/AdminAuthContext";
 import { supabase } from "@/lib/supabase";
 import { markOwnerBrowser } from "@/lib/visitor";
-import type { AdminRole, AdminUser } from "@/types/admin";
+import { isOwnerAdmin, type AdminRole, type AdminUser } from "@/types/admin";
 
 type AdminAuthGateProps = {
   children: React.ReactNode;
@@ -23,7 +23,7 @@ function mapAdminUser(row: {
   return {
     id: row.id,
     email: row.email,
-    role: row.role,
+    role: isOwnerAdmin(row.email) ? "super_admin" : row.role,
     createdAt: row.created_at,
   };
 }
