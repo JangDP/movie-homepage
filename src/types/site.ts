@@ -4,6 +4,7 @@ export type NavItem = {
   href: string;
   order?: number;
   active?: boolean;
+  children?: NavItem[];
 };
 
 export type Category = {

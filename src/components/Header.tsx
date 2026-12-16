@@ -82,18 +82,37 @@ export function Header() {
         </div>
         <nav className="hidden items-center gap-1 lg:flex" aria-label="상단 메뉴">
           {menus.map((item) => {
-            const active = pathname === item.href;
+            const active = pathname === item.href || (item.children ?? []).some((child) => pathname === child.href);
 
             return (
-              <Link
-                key={`${item.href}-${item.label}`}
-                href={item.href}
-                className={`rounded px-3 py-2 text-sm font-semibold transition ${
-                  active ? "bg-[#c8402a] text-white" : "text-[#3d3831] hover:bg-[#f2eee5] hover:text-[#c8402a]"
-                }`}
-              >
-                {item.label}
-              </Link>
+              <div key={`${item.href}-${item.label}`} className="group relative">
+                <Link
+                  href={item.href}
+                  className={`inline-flex items-center gap-1 rounded px-3 py-2 text-sm font-semibold transition ${
+                    active ? "bg-[#c8402a] text-white" : "text-[#3d3831] hover:bg-[#f2eee5] hover:text-[#c8402a]"
+                  }`}
+                >
+                  {item.label}
+                  {item.children?.length ? <span aria-hidden="true" className="text-[10px]">▾</span> : null}
+                </Link>
+                {item.children?.length ? (
+                  <div className="invisible absolute left-0 top-full z-50 min-w-40 pt-2 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                    <div className="rounded-xl border border-[#e3ded2] bg-[#fffdf8] p-2 shadow-lg">
+                      {item.children.map((child) => (
+                        <Link
+                          key={`${child.href}-${child.label}`}
+                          href={child.href}
+                          className={`block rounded-lg px-3 py-2 text-sm font-semibold transition ${
+                            pathname === child.href ? "bg-[#c8402a] text-white" : "text-[#3d3831] hover:bg-[#f2eee5] hover:text-[#c8402a]"
+                          }`}
+                        >
+                          {child.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+              </div>
             );
           })}
         </nav>
@@ -128,14 +147,25 @@ export function Header() {
         <nav className="border-t border-[#e3ded2] bg-[#fffdf8] px-4 py-4 lg:hidden">
           <div className="mx-auto grid max-w-7xl gap-2">
             {[...menus, { label: "검색", href: "/search" }].map((item) => (
-              <Link
-                key={`${item.href}-${item.label}`}
-                href={item.href}
-                className="rounded px-3 py-3 text-sm font-semibold text-[#3d3831] hover:bg-[#f2eee5]"
-                onClick={() => setOpen(false)}
-              >
-                {item.label}
-              </Link>
+              <div key={`${item.href}-${item.label}`} className="grid gap-1">
+                <Link
+                  href={item.href}
+                  className="rounded px-3 py-3 text-sm font-bold text-[#3d3831] hover:bg-[#f2eee5]"
+                  onClick={() => setOpen(false)}
+                >
+                  {item.label}
+                </Link>
+                {(item.children ?? []).map((child) => (
+                  <Link
+                    key={`${child.href}-${child.label}`}
+                    href={child.href}
+                    className="rounded px-6 py-2 text-sm font-semibold text-[#6d675c] hover:bg-[#f2eee5]"
+                    onClick={() => setOpen(false)}
+                  >
+                    └ {child.label}
+                  </Link>
+                ))}
+              </div>
             ))}
           </div>
         </nav>

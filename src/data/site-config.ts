@@ -7,13 +7,13 @@ export const siteConfig: SiteConfig = {
   description:
     "영화 뉴스, 리뷰, 관람 가이드, OTT 추천을 다루는 다크톤 영화 전문 매거진입니다.",
   menus: [
-    { id: "nav-news", label: "뉴스", href: "/news", order: 1 },
+    { id: "nav-news", label: "뉴스", href: "/news", order: 1, children: [{ id: "nav-news-all", label: "전체 뉴스", href: "/news" }, { id: "nav-rumors", label: "루머", href: "/news/rumors" }] },
     { id: "nav-reviews", label: "리뷰", href: "/reviews", order: 2 },
     { id: "nav-guide", label: "가이드", href: "/guide", order: 3 },
     { id: "nav-recommendations", label: "추천", href: "/recommendations", order: 4 },
     { id: "nav-upcoming", label: "개봉예정", href: "/upcoming", order: 5 },
     { id: "nav-ott", label: "OTT", href: "/ott", order: 6 },
-    { id: "nav-seat-view", label: "좌석 시야", href: "/seat-view-tool", order: 7 },
+    { id: "nav-theaters", label: "영화관", href: "/seat-view-tool", order: 7, children: [{ id: "nav-seat-view", label: "좌석 시야", href: "/seat-view-tool" }] },
   ],
   categories: [
     {

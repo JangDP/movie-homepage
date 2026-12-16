@@ -20,6 +20,7 @@ function staticEntries(): SitemapEntry[] {
     "/contact",
     "/privacy",
     "/seat-view-tool",
+    "/news/rumors",
     ...siteConfig.categories.map((category) => category.href),
   ];
 

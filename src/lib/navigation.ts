@@ -37,8 +37,13 @@ export async function fetchNavigationMenus() {
   }
 
   const menus = Array.isArray(data?.value) ? (data.value as NavItem[]) : siteConfig.menus;
-  const withSeatView = menus.some((item) => item.href === "/seat-view-tool")
-    ? menus
-    : [...menus, { id: "nav-seat-view", label: "좌석 시야", href: "/seat-view-tool", order: 7 }];
-  return normalizeMenus(withSeatView);
+  // 대분류/소분류 구조(뉴스>루머, 영화관>좌석 시야)는 코드 설정을 따른다.
+  const structured = siteConfig.menus.map((configItem) => {
+    const dbItem = menus.find((item) => item.href === configItem.href || item.id === configItem.id);
+    return dbItem ? { ...dbItem, label: configItem.label, href: configItem.href, order: configItem.order, children: configItem.children } : configItem;
+  });
+  const extras = menus.filter(
+    (item) => !siteConfig.menus.some((configItem) => configItem.href === item.href || configItem.id === item.id) && item.href !== "/seat-view-tool",
+  );
+  return normalizeMenus([...structured, ...extras]);
 }
