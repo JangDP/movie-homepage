@@ -72,15 +72,13 @@ export function AdminShell({ title, description, children }: AdminShellProps) {
         <div className="mx-auto grid max-w-[1560px] gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:px-8">
           <aside className="h-fit rounded-lg border border-zinc-800 bg-black/50 p-3">
             <nav className="grid gap-2" aria-label="관리자 메뉴">
-              {adminNav.map((item) => (
-                <div key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="block rounded px-3 py-2 text-sm font-bold text-zinc-200 transition hover:bg-red-700 hover:text-white"
-                  >
-                    {item.label}
-                  </Link>
-                  {item.children ? (
+              {adminNav.map((item) =>
+                item.children ? (
+                  <details key={item.href} open className="group">
+                    <summary className="flex cursor-pointer list-none items-center justify-between rounded px-3 py-2 text-sm font-bold text-zinc-200 transition hover:bg-red-700 hover:text-white [&::-webkit-details-marker]:hidden">
+                      <Link href={item.href}>{item.label}</Link>
+                      <span aria-hidden="true" className="text-xs transition group-open:rotate-180">▾</span>
+                    </summary>
                     <div className="mt-1 grid gap-1 border-l border-zinc-800 pl-3">
                       {item.children.map((child) => (
                         <Link
@@ -92,9 +90,17 @@ export function AdminShell({ title, description, children }: AdminShellProps) {
                         </Link>
                       ))}
                     </div>
-                  ) : null}
-                </div>
-              ))}
+                  </details>
+                ) : (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="block rounded px-3 py-2 text-sm font-bold text-zinc-200 transition hover:bg-red-700 hover:text-white"
+                  >
+                    {item.label}
+                  </Link>
+                ),
+              )}
             </nav>
           </aside>
           <section className="min-w-0">{children}</section>
