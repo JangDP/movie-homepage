@@ -43,7 +43,7 @@ export async function fetchNavigationMenus() {
     return dbItem ? { ...dbItem, label: configItem.label, href: configItem.href, order: configItem.order, children: configItem.children } : configItem;
   });
   const extras = menus.filter(
-    (item) => !siteConfig.menus.some((configItem) => configItem.href === item.href || configItem.id === item.id) && item.href !== "/seat-view-tool",
+    (item) => !siteConfig.menus.some((configItem) => configItem.href === item.href || configItem.id === item.id) && item.href !== "/seat-view-tool" && item.href !== "/news/rumors" && item.label !== "루머",
   );
   return normalizeMenus([...structured, ...extras]);
 }

@@ -22,6 +22,9 @@ export default async function RumorsPage() {
             아직 확정되지 않은 소식을 출처와 함께 전합니다. 루머는 확정된 사실이 아니니 참고로만 봐주세요.
           </p>
         </div>
+        <div aria-label="광고 영역 (상단 배너)" className="mb-8 flex h-24 w-full items-center justify-center rounded-xl border border-dashed border-black/20 bg-black/[0.03] text-xs font-bold tracking-wide opacity-50">
+          광고 영역 (상단 배너)
+        </div>
         {articles.length ? (
           <ArticleGrid articles={articles} />
         ) : (
@@ -29,6 +32,9 @@ export default async function RumorsPage() {
             아직 루머 글이 없습니다.
           </p>
         )}
+        <div aria-label="광고 영역 (하단 배너)" className="mt-8 flex h-24 w-full items-center justify-center rounded-xl border border-dashed border-black/20 bg-black/[0.03] text-xs font-bold tracking-wide opacity-50">
+          광고 영역 (하단 배너)
+        </div>
       </section>
     </main>
   );
