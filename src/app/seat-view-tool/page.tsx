@@ -31,6 +31,7 @@ export default function SeatViewPage() {
           src="/seat-view/index.html"
           title="영화관 좌석 시야 시뮬레이션"
           className="h-[1150px] w-full rounded-xl border border-black/10"
+          allowFullScreen
         />
         <aside className="grid content-start gap-6">
           <AdSlot label="광고 영역 (사이드 300×250)" className="h-[250px] w-full" />
