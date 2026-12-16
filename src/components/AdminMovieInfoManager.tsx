@@ -45,10 +45,12 @@ export function AdminMovieInfoManager() {
               <input value={card.director ?? ""} onChange={(e) => update(i, { director: e.target.value })} placeholder="감독" className={input} />
               <input value={card.genre ?? ""} onChange={(e) => update(i, { genre: e.target.value })} placeholder="장르" className={input} />
               <input value={card.note ?? ""} onChange={(e) => update(i, { note: e.target.value })} placeholder="메모" className={input} />
-              <select value={card.cookieScene == null ? "" : card.cookieScene ? "yes" : "no"} onChange={(e) => update(i, { cookieScene: e.target.value === "" ? null : e.target.value === "yes" })} className={input}>
-                <option value="">쿠키영상 미정</option>
-                <option value="yes">쿠키영상 있음</option>
-                <option value="no">쿠키영상 없음</option>
+              <select value={card.cookieScene ?? 0} onChange={(e) => update(i, { cookieScene: Number(e.target.value) })} className={input}>
+                <option value={0}>쿠키영상 없음</option>
+                <option value={1}>쿠키영상 1개</option>
+                <option value={2}>쿠키영상 2개</option>
+                <option value={3}>쿠키영상 3개</option>
+                <option value={4}>쿠키영상 4개</option>
               </select>
               <input value={card.ott ?? ""} onChange={(e) => update(i, { ott: e.target.value || null })} placeholder="OTT 예: 넷플릭스 (비우면 미정)" className={input} />
               <button type="button" onClick={() => setCards((cur) => cur.filter((_, j) => j !== i))} className="rounded border border-red-900 px-3 py-2 text-sm font-bold text-red-300 md:col-span-2">이 카드 삭제</button>
@@ -56,7 +58,7 @@ export function AdminMovieInfoManager() {
           ))}
         </div>
         <div className="mt-5 flex flex-wrap gap-3">
-          <button type="button" onClick={() => setCards((cur) => [...cur, { title: "", cookieScene: null, ott: null }])} className="rounded border border-zinc-700 px-4 py-2 text-sm font-bold text-zinc-200">+ 영화 추가</button>
+          <button type="button" onClick={() => setCards((cur) => [...cur, { title: "", cookieScene: 0, ott: null }])} className="rounded border border-zinc-700 px-4 py-2 text-sm font-bold text-zinc-200">+ 영화 추가</button>
           <button type="button" onClick={save} disabled={pending} className="rounded bg-red-700 px-4 py-2 text-sm font-bold text-white disabled:opacity-50">{pending ? "저장 중..." : "저장"}</button>
         </div>
         {message ? <p className="mt-3 text-sm font-bold text-zinc-300">{message}</p> : null}

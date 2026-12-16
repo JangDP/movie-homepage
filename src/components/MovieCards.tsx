@@ -62,7 +62,7 @@ export function MovieCards() {
               {movie.director ? <p className="text-xs text-[#6d675c]">감독 {movie.director}</p> : null}
               {movie.genre ? <p className="text-xs text-[#6d675c]">{movie.genre}</p> : null}
               {movie.note ? <p className="text-xs text-[#6d675c]">{movie.note}</p> : null}
-              <p className="text-xs text-[#6d675c]">쿠키영상 {movie.cookieScene == null ? "미정" : movie.cookieScene ? "있음" : "없음"}</p>
+              <p className="text-xs text-[#6d675c]">쿠키영상 {!movie.cookieScene ? "없음" : `${movie.cookieScene}개`}</p>
               <p className="text-xs text-[#6d675c]">OTT {movie.ott ?? "미정"}</p>
             </div>
           </article>
