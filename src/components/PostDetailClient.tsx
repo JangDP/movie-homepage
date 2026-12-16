@@ -477,7 +477,8 @@ export function PostDetailClient({ category, slug }: PostDetailClientProps) {
           </div>
         </header>
 
-        <div className="mx-auto w-full max-w-[760px] px-4 py-10 sm:px-6">
+        <div className="mx-auto grid w-full max-w-[1480px] gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[320px_minmax(0,760px)_320px] lg:justify-center lg:px-8">
+          <div className="hidden lg:block" aria-hidden="true" />
           <div className="min-w-0 space-y-8">
             <div className="flex flex-wrap gap-2">
               {post.tags.map((tag) => (
@@ -503,7 +504,7 @@ export function PostDetailClient({ category, slug }: PostDetailClientProps) {
             <CommentsSection postId={post.id} initialComments={comments} />
           </div>
 
-          <aside className="mt-8 grid gap-5 sm:grid-cols-2">
+          <aside className="space-y-5">
             <AdPlaceholder label="Sidebar AdSense slot" />
             <div className="rounded-2xl border border-[#e3ded2] bg-[#fffdf8] p-5">
               <h2 className="text-lg font-bold text-[#262320]">{siteConfig.logoText}</h2>
