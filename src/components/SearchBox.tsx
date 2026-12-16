@@ -31,7 +31,12 @@ export function SearchBox({ large = false, defaultValue = "" }: { large?: boolea
 
   useEffect(() => {
     const el = inputRef.current;
-    if (el) setOverflowing(el.scrollWidth > el.clientWidth + 4);
+    if (!el) return;
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.font = window.getComputedStyle(el).font;
+    setOverflowing(ctx.measureText(value).width > el.clientWidth - 28);
   }, [value, focused]);
 
   function go(term: string) {
