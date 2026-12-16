@@ -297,3 +297,15 @@ a {
 .cinescope-rich-content td {
   background: #fffdf8;
 }
+
+/* 관리자 화면을 사이트 아이보리 톤으로 */
+.admin-theme { background: #f7f5f1 !important; color: #262320 !important; }
+.admin-theme [class*="bg-zinc-950"], .admin-theme [class*="bg-black"] { background-color: #fffdf8 !important; }
+.admin-theme [class*="bg-zinc-900"] { background-color: #f2eee5 !important; }
+.admin-theme [class*="bg-zinc-800"] { background-color: #efece5 !important; }
+.admin-theme [class*="border-zinc-800"], .admin-theme [class*="border-zinc-700"] { border-color: #e3ded2 !important; }
+.admin-theme [class*="text-zinc-100"], .admin-theme [class*="text-white"] { color: #262320 !important; }
+.admin-theme [class*="text-zinc-200"], .admin-theme [class*="text-zinc-300"] { color: #3d3831 !important; }
+.admin-theme [class*="text-zinc-400"], .admin-theme [class*="text-zinc-500"] { color: #6d675c !important; }
+.admin-theme input, .admin-theme textarea, .admin-theme select { background-color: #fffdf8 !important; color: #262320 !important; border-color: #d8d0bf !important; }
+.admin-theme [class*="bg-red-700"], .admin-theme [class*="bg-red-600"] { background-color: #c8402a !important; color: #fff !important; }

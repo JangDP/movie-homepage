@@ -56,7 +56,7 @@ type AdminShellProps = {
 export function AdminShell({ title, description, children }: AdminShellProps) {
   return (
     <AdminAuthGate>
-      <main className="min-h-screen bg-zinc-950 pt-16 text-zinc-100">
+      <main className="admin-theme min-h-screen bg-zinc-950 pt-16 text-zinc-100">
         <div className="border-b border-zinc-800 bg-black/70">
           <div className="mx-auto flex max-w-[1560px] flex-col gap-5 px-4 py-6 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
             <div>
