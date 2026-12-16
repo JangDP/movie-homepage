@@ -32,6 +32,7 @@ export function AdminUsersManager() {
   const currentAdmin = useAdminUser();
   const canManage = canManageAdmins(currentAdmin.role);
   const [users, setUsers] = useState<AdminUser[]>([]);
+  const [nicknames, setNicknames] = useState<Record<string, string>>({});
   const [message, setMessage] = useState("");
   const [pending, setPending] = useState(false);
 
@@ -52,6 +53,14 @@ export function AdminUsersManager() {
       }
 
       setUsers((data ?? []).map((row) => mapAdminUser(row as Parameters<typeof mapAdminUser>[0])));
+      const { data: nickData } = await supabase
+        .from("site_settings")
+        .select("value")
+        .eq("key", "admin_nicknames")
+        .maybeSingle();
+      if (nickData?.value && typeof nickData.value === "object") {
+        setNicknames(nickData.value as Record<string, string>);
+      }
     }
 
     loadUsers();
@@ -112,6 +121,12 @@ export function AdminUsersManager() {
       current.map((item) => (item.id === user.id ? { ...item, role } : item)),
     );
     setMessage("권한을 변경했습니다.");
+  }
+
+  async function saveNickname(user: AdminUser, nickname: string) {
+    const next = { ...nicknames, [user.email.toLowerCase()]: nickname };
+    setNicknames(next);
+    await supabase?.from("site_settings").upsert({ key: "admin_nicknames", value: next });
   }
 
   async function deleteUser(user: AdminUser) {
@@ -213,7 +228,18 @@ export function AdminUsersManager() {
             <tbody className="divide-y divide-zinc-900">
               {users.map((user) => (
                 <tr key={user.id} className="text-zinc-300">
-                  <td className="py-4 pr-4 font-bold text-white">{user.email}{isOwnerAdmin(user.email) ? <span className="ml-2 rounded bg-red-700 px-2 py-0.5 text-[11px] font-bold text-white">최고 관리자 · 변경 불가</span> : null}</td>
+                  <td className="py-4 pr-4 font-bold text-white">
+                    <span className="flex items-center gap-2">
+                      <input
+                        value={nicknames[user.email.toLowerCase()] ?? (isOwnerAdmin(user.email) ? "장드풀" : "")}
+                        onChange={(event) => setNicknames((cur) => ({ ...cur, [user.email.toLowerCase()]: event.target.value }))}
+                        onBlur={(event) => void saveNickname(user, event.target.value.trim())}
+                        placeholder="닉네임"
+                        className="w-24 rounded border border-zinc-800 bg-zinc-950 px-2 py-1 text-sm font-bold text-white outline-none focus:border-red-700"
+                      />
+                      {user.email}{isOwnerAdmin(user.email) ? <span className="ml-2 rounded bg-red-700 px-2 py-0.5 text-[11px] font-bold text-white">최고 관리자 · 변경 불가</span> : null}
+                    </span>
+                  </td>
                   <td className="py-4 pr-4">
                     <select
                       value={isOwnerAdmin(user.email) ? "super_admin" : user.role}
