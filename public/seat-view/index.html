@@ -209,7 +209,7 @@
             <button id="modeSeat" aria-pressed="true">좌석 시야</button>
             <button id="modeHall" aria-pressed="false">상영관 전체</button>
           </div>
-          <div class="hudhint" id="hudHint">화면을 드래그하면 고개를 돌릴 수 있어요</div>
+          <div class="hudhint" id="hudHint">아래로 드래그하면 앞자리 번호가 보여요</div>
           <div class="hudbtns">
             <button id="btnCenter">정면으로</button>
           </div>
@@ -278,7 +278,7 @@
   </div>
 </div>
 
-<script src="./three.min.js"></script>
+<script src="three.min.js"></script>
 <script>
 (function(){
 "use strict";
@@ -828,7 +828,7 @@ function setMode(mode){
   modeSeatBtn.setAttribute("aria-pressed", mode==="seat"?"true":"false");
   modeHallBtn.setAttribute("aria-pressed", mode==="hall"?"true":"false");
   document.getElementById("hudHint").textContent = mode==="seat"
-    ? "화면을 드래그하면 고개를 돌릴 수 있어요"
+    ? "아래로 드래그하면 앞자리 번호가 보여요"
     : "드래그로 돌려보고, 휠·핀치로 확대해 보세요";
 }
 modeSeatBtn.addEventListener("click", function(){ setMode("seat"); });
@@ -948,6 +948,7 @@ function refresh(){
   document.getElementById("numLabel").textContent = state.num+"번";
   drawMap();
   placeSelectedMarker();
+  updateFrontPlates();
 }
 
 function applyHall(id){
@@ -1062,10 +1063,67 @@ function drawScreen(){
 
 /* ---------- three.js scene ---------- */
 var headsMesh=null, marker=null, markerRing=null, beam=null;
+var frontPlates=[], plateTexCache={};
 var renderer=null, scene=null, camera=null;
 var camPos=null, camTarget=null;
 var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+function plateTexture(label){
+  if(plateTexCache[label]) return plateTexCache[label];
+  if(Object.keys(plateTexCache).length > 120) plateTexCache = {};
+  var cv = document.createElement("canvas"); cv.width = 320; cv.height = 192;
+  var ctx = cv.getContext("2d");
+  ctx.fillStyle = "rgba(9,14,24,0.96)";
+  ctx.strokeStyle = "rgba(214,228,248,0.6)";
+  ctx.lineWidth = 9;
+  ctx.beginPath();
+  if(ctx.roundRect) ctx.roundRect(8,8,304,176,46); else ctx.rect(8,8,304,176);
+  ctx.fill(); ctx.stroke();
+  var fs = 104;
+  ctx.font = "900 " + fs + "px Arial, sans-serif";
+  var tw = ctx.measureText(label).width;
+  if(tw > 252){
+    fs *= 252/tw;
+    ctx.font = "900 " + fs + "px Arial, sans-serif";
+  }
+  ctx.fillStyle = "#f4f8ff";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(label, 160, 100);
+  var tex = new THREE.CanvasTexture(cv);
+  if("colorSpace" in tex && THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
+  if(renderer) tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  plateTexCache[label] = tex;
+  return tex;
+}
+function updateFrontPlates(){
+  if(!frontPlates.length) return;
+  var r = state.row - 1;
+  if(r < 0){
+    frontPlates.forEach(function(m){ m.visible = false; });
+    return;
+  }
+  var nums = rowNums(r), idx = 0, bd = 1e9;
+  nums.forEach(function(n,i){
+    var d = Math.abs(n - state.num);
+    if(d < bd){ bd = d; idx = i; }
+  });
+  var start = clamp(idx - 7, 0, Math.max(0, nums.length - frontPlates.length));
+  var win = nums.slice(start, start + frontPlates.length);
+  var labelH = Math.min(0.28, H.backH*0.36);
+  var plaqueW = Math.min(H.seatW*0.68, 0.44);
+  var dy = H.backH/2 - labelH/2 - 0.02;
+  frontPlates.forEach(function(m,i){
+    if(i >= win.length){ m.visible = false; return; }
+    m.visible = true;
+    m.material.map = plateTexture(H.rows[r] + win[i]);
+    m.material.needsUpdate = true;
+    m.scale.set(plaqueW, labelH*0.76, 1);
+    m.position.set(seatX(win[i]),
+      rowFloorY(r) + 0.46 + H.backH/2 + dy*Math.cos(0.16) + 0.086*Math.sin(0.16),
+      rowZ(r) + 0.34 - dy*Math.sin(0.16) + 0.086*Math.cos(0.16));
+    m.rotation.x = -0.16;
+  });
+}
 function placeSelectedMarker(){
   if(!marker) return;
   var p=seatPos(state.row,state.num);
@@ -1083,7 +1141,7 @@ function buildScene(){
   if(scene){
     scene.traverse(function(o){
       if(o.geometry) o.geometry.dispose();
-      if(o.material){ (Array.isArray(o.material)?o.material:[o.material]).forEach(function(m){ m.dispose(); }); }
+      if(o.material){ (Array.isArray(o.material)?o.material:[o.material]).forEach(function(m){ if(m.map) m.map.dispose(); m.dispose(); }); }
     });
   }
   scene=new THREE.Scene();
@@ -1180,6 +1238,70 @@ function buildScene(){
     if((h-Math.floor(h))<0.52) headSpots.push(p);
   });
   scene.add(cushions); scene.add(backs);
+
+  /* seat-number plates on every seat back: from the seat behind,
+     the plate on the front seat's backrest reads e.g. "G23".
+     One transparent strip per row, plaques drawn at each seat centre. */
+  var labelH = Math.min(0.28, H.backH*0.36);
+  for(var lr=0; lr<rows; lr++){
+    var nums = rowNums(lr); if(!nums.length) continue;
+    var minX = seatX(nums[0]) - H.seatW/2;
+    var maxX = seatX(nums[nums.length-1]) + H.seatW/2;
+    var stripW = maxX - minX;
+    var cw = 1024; while(cw < 4096 && cw < stripW*150) cw *= 2;
+    var ch = Math.max(40, Math.round(cw*labelH/stripW));
+    var cv = document.createElement("canvas"); cv.width = cw; cv.height = ch;
+    var cx2 = cv.getContext("2d");
+    var plaqueWm = Math.min(H.seatW*0.68, 0.44);
+    nums.forEach(function(nn){
+      var px = (seatX(nn)-minX)/stripW*cw;
+      var pw = plaqueWm/stripW*cw, ph = ch*0.76;
+      cx2.fillStyle = "rgba(9,14,24,0.92)";
+      cx2.strokeStyle = "rgba(214,228,248,0.55)";
+      cx2.lineWidth = Math.max(1.5, ch*0.035);
+      cx2.beginPath();
+      if(cx2.roundRect) cx2.roundRect(px-pw/2, (ch-ph)/2, pw, ph, ph*0.28);
+      else cx2.rect(px-pw/2, (ch-ph)/2, pw, ph);
+      cx2.fill(); cx2.stroke();
+      var label = H.rows[lr] + nn;
+      var fs = ph*0.6;
+      cx2.font = "900 " + fs + "px Arial, sans-serif";
+      var tw = cx2.measureText(label).width;
+      if(tw > pw*0.84){
+        fs *= pw*0.84/tw;
+        cx2.font = "900 " + fs + "px Arial, sans-serif";
+      }
+      cx2.fillStyle = "#f4f8ff";
+      cx2.textAlign = "center"; cx2.textBaseline = "middle";
+      cx2.fillText(label, px, ch/2 + fs*0.04);
+    });
+    var labelTex = new THREE.CanvasTexture(cv);
+    if("colorSpace" in labelTex && THREE.SRGBColorSpace) labelTex.colorSpace = THREE.SRGBColorSpace;
+    if(renderer) labelTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    var strip = new THREE.Mesh(
+      new THREE.PlaneGeometry(stripW, labelH),
+      new THREE.MeshBasicMaterial({ map:labelTex, transparent:true, alphaTest:0.08 })
+    );
+    /* sit on the backrest's rear face, near its top, matching its tilt */
+    var dy = H.backH/2 - labelH/2 - 0.02;
+    strip.position.set((minX+maxX)/2,
+      rowFloorY(lr) + 0.46 + H.backH/2 + dy*Math.cos(0.16) + 0.082*Math.sin(0.16),
+      rowZ(lr) + 0.34 - dy*Math.sin(0.16) + 0.082*Math.cos(0.16));
+    strip.rotation.x = -0.16;
+    scene.add(strip);
+  }
+  /* crisp overlay plates for the row directly in front of the viewer,
+     where the row strip texture would look soft up close */
+  frontPlates = [];
+  for(var fp=0; fp<15; fp++){
+    var plate = new THREE.Mesh(
+      new THREE.PlaneGeometry(1,1),
+      new THREE.MeshBasicMaterial({ transparent:true, alphaTest:0.08 })
+    );
+    plate.visible = false;
+    scene.add(plate);
+    frontPlates.push(plate);
+  }
 
   /* heads */
   var headGeo=new THREE.SphereGeometry(0.145, 14, 12);
