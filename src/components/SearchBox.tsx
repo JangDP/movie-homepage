@@ -8,6 +8,9 @@ export function SearchBox({ large = false, defaultValue = "" }: { large?: boolea
   const [value, setValue] = useState(defaultValue);
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [open, setOpen] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [overflowing, setOverflowing] = useState(false);
   const timer = useRef<number | null>(null);
 
   useEffect(() => {
@@ -26,6 +29,11 @@ export function SearchBox({ large = false, defaultValue = "" }: { large?: boolea
     };
   }, [value]);
 
+  useEffect(() => {
+    const el = inputRef.current;
+    if (el) setOverflowing(el.scrollWidth > el.clientWidth + 4);
+  }, [value, focused]);
+
   function go(term: string) {
     setOpen(false);
     router.push(`/search?q=${encodeURIComponent(term)}`);
@@ -39,7 +47,9 @@ export function SearchBox({ large = false, defaultValue = "" }: { large?: boolea
         go(value.trim());
       }}
     >
+      <span className={large ? "relative flex-1" : "relative"}>
       <input
+        ref={inputRef}
         type="search"
         name="q"
         value={value}
@@ -47,17 +57,25 @@ export function SearchBox({ large = false, defaultValue = "" }: { large?: boolea
           setValue(event.target.value);
           setOpen(true);
         }}
-        onFocus={() => setOpen(true)}
-        onBlur={() => window.setTimeout(() => setOpen(false), 150)}
+        onFocus={() => { setOpen(true); setFocused(true); }}
+        onBlur={() => { setFocused(false); window.setTimeout(() => setOpen(false), 150); }}
         placeholder={large ? "영화 제목, 장르, 키워드, 작성자를 검색하세요" : "글 검색"}
         aria-label="글 검색"
         autoComplete="off"
         className={
           large
-            ? "min-h-12 flex-1 rounded border border-[#d8d0bf] bg-[#fffdf8] px-4 text-sm text-[#262320] outline-none transition placeholder:text-[#a79e8e] focus:border-red-700"
+            ? "min-h-12 w-full rounded border border-[#d8d0bf] bg-[#fffdf8] px-4 text-sm text-[#262320] outline-none transition placeholder:text-[#a79e8e] focus:border-red-700"
             : "h-9 w-32 rounded border border-[#d8d0bf] bg-[#fffdf8] px-3 text-sm text-[#262320] outline-none transition placeholder:text-[#a79e8e] focus:w-44 focus:border-[#c8402a]"
         }
       />
+      {!focused && overflowing && value ? (
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded bg-[#fffdf8] px-3">
+          <span className="search-marquee flex h-full items-center whitespace-nowrap text-sm text-[#262320]">
+            {value}&nbsp;&nbsp;&nbsp;{value}
+          </span>
+        </span>
+      ) : null}
+      </span>
       <button
         type="submit"
         className={

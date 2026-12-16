@@ -309,3 +309,12 @@ a {
 .admin-theme [class*="text-zinc-400"], .admin-theme [class*="text-zinc-500"] { color: #6d675c !important; }
 .admin-theme input, .admin-theme textarea, .admin-theme select { background-color: #fffdf8 !important; color: #262320 !important; border-color: #d8d0bf !important; }
 .admin-theme [class*="bg-red-700"], .admin-theme [class*="bg-red-600"] { background-color: #c8402a !important; color: #fff !important; }
+
+@keyframes search-marquee {
+  0%, 15% { transform: translateX(0); }
+  85%, 100% { transform: translateX(-50%); }
+}
+.search-marquee {
+  width: max-content;
+  animation: search-marquee 6s ease-in-out infinite alternate;
+}
