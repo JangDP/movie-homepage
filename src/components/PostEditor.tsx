@@ -1306,6 +1306,11 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
       } as unknown as ExistingPostRow);
     }
 
+    if (mode === "published" && !silent) {
+      router.push(`/${category}/${slug}`);
+      return { ok: true, message: "발행 완료" };
+    }
+
     if (postId || mode === "draft") {
       return { ok: true, message: "저장 완료" };
     }
