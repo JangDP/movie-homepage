@@ -1193,7 +1193,7 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
     const inputSlug = getValue(formData, "slug");
     const category = getValue(formData, "category") || existingPost?.category_id || defaultCategory;
     const excerpt = getValue(formData, "excerpt") || excerptValue;
-    const author = getValue(formData, "author") || existingPost?.author || "편집부";
+    const author = getValue(formData, "author") || "장드풀";
     const seoTitle = getValue(formData, "seoTitle") || seoTitleValue;
     const metaDescription = getValue(formData, "metaDescription") || metaDescriptionValue;
     const tags = uniqueTags(selectedTags);
@@ -1366,7 +1366,7 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
     const inputSlug = getValue(formData, "slug");
     const category = getValue(formData, "category") || defaultCategory;
     const excerpt = getValue(formData, "excerpt");
-    const author = getValue(formData, "author") || "편집부";
+    const author = "장드풀";
     const seoTitle = getValue(formData, "seoTitle");
     const metaDescription = getValue(formData, "metaDescription");
     const tags = uniqueTags(selectedTags);
@@ -1736,7 +1736,7 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
             <div className="mt-4 grid gap-4">
               <label className="block text-sm font-semibold text-zinc-300">
                 작성자
-                <input name="author" defaultValue={existingPost?.author ?? "편집부"} className="mt-2 w-full rounded border border-zinc-800 bg-black px-3 py-2 text-sm text-zinc-100 outline-none focus:border-red-700" />
+                <input name="author" value="장드풀" readOnly className="mt-2 w-full rounded border border-zinc-800 bg-black px-3 py-2 text-sm text-zinc-100 outline-none focus:border-red-700" />
               </label>
               <label className="block text-sm font-semibold text-zinc-300">
                 발행일
