@@ -46,7 +46,27 @@ const seedRules: SpellCheckRuleRow[] = [
   { id: "seed-spacing-14", wrong_text: "할때", suggestion: "할 때", message: "자주 틀리는 띄어쓰기 (국립국어원 기준)", type: "spacing", is_active: true, sort_order: 2014, created_at: null, updated_at: null },
   { id: "seed-spacing-15", wrong_text: "볼때", suggestion: "볼 때", message: "자주 틀리는 띄어쓰기 (국립국어원 기준)", type: "spacing", is_active: true, sort_order: 2015, created_at: null, updated_at: null },
   { id: "seed-spacing-16", wrong_text: "갈때", suggestion: "갈 때", message: "자주 틀리는 띄어쓰기 (국립국어원 기준)", type: "spacing", is_active: true, sort_order: 2016, created_at: null, updated_at: null },
-  { id: "seed-spacing-17", wrong_text: "올때", suggestion: "올 때", message: "자주 틀리는 띄어쓰기 (국립국어원 기준)", type: "spacing", is_active: true, sort_order: 2017, created_at: null, updated_at: null },
+  { id: "seed-spacing-17", wrong_text: "올때", suggestion: "올 때", message: "자주 틀리는 띄어쓰기 (국립국어원 기준)", type: "spacing", is_active: true, sort_order: 2017, created_at: null, updated_at: null },,
+  { id: "seed-extra-0", wrong_text: "설겆이", suggestion: "설거지", message: "커뮤니티에서 자주 틀리는 표기", type: "spelling", is_active: true, sort_order: 3000, created_at: null, updated_at: null },
+  { id: "seed-extra-1", wrong_text: "웬지", suggestion: "왠지", message: "커뮤니티에서 자주 틀리는 표기", type: "spelling", is_active: true, sort_order: 3001, created_at: null, updated_at: null },
+  { id: "seed-extra-2", wrong_text: "합격율", suggestion: "합격률", message: "커뮤니티에서 자주 틀리는 표기", type: "spelling", is_active: true, sort_order: 3002, created_at: null, updated_at: null },
+  { id: "seed-extra-3", wrong_text: "오랫만", suggestion: "오랜만", message: "커뮤니티에서 자주 틀리는 표기", type: "spelling", is_active: true, sort_order: 3003, created_at: null, updated_at: null },
+  { id: "seed-extra-4", wrong_text: "돼고", suggestion: "되고", message: "커뮤니티에서 자주 틀리는 표기", type: "spelling", is_active: true, sort_order: 3004, created_at: null, updated_at: null },
+  { id: "seed-extra-5", wrong_text: "안되요", suggestion: "안 돼요", message: "커뮤니티에서 자주 틀리는 표기", type: "spelling", is_active: true, sort_order: 3005, created_at: null, updated_at: null },
+  { id: "seed-extra-6", wrong_text: "않돼", suggestion: "안 돼", message: "커뮤니티에서 자주 틀리는 표기", type: "spelling", is_active: true, sort_order: 3006, created_at: null, updated_at: null },
+  { id: "seed-extra-7", wrong_text: "하지안아", suggestion: "하지 않아", message: "커뮤니티에서 자주 틀리는 표기", type: "spelling", is_active: true, sort_order: 3007, created_at: null, updated_at: null },
+  { id: "seed-extra-8", wrong_text: "이예요", suggestion: "이에요", message: "커뮤니티에서 자주 틀리는 표기", type: "spelling", is_active: true, sort_order: 3008, created_at: null, updated_at: null },
+  { id: "seed-extra-9", wrong_text: "아니예요", suggestion: "아니에요", message: "커뮤니티에서 자주 틀리는 표기", type: "spelling", is_active: true, sort_order: 3009, created_at: null, updated_at: null },
+  { id: "seed-extra-10", wrong_text: "할수있다", suggestion: "할 수 있다", message: "커뮤니티에서 자주 틀리는 표기", type: "spacing", is_active: true, sort_order: 3010, created_at: null, updated_at: null },
+  { id: "seed-extra-11", wrong_text: "하는것", suggestion: "하는 것", message: "커뮤니티에서 자주 틀리는 표기", type: "spacing", is_active: true, sort_order: 3011, created_at: null, updated_at: null },
+  { id: "seed-extra-12", wrong_text: "먹을만하다", suggestion: "먹을 만하다", message: "커뮤니티에서 자주 틀리는 표기", type: "spacing", is_active: true, sort_order: 3012, created_at: null, updated_at: null },
+  { id: "seed-extra-13", wrong_text: "하고있다", suggestion: "하고 있다", message: "커뮤니티에서 자주 틀리는 표기", type: "spacing", is_active: true, sort_order: 3013, created_at: null, updated_at: null },
+  { id: "seed-extra-14", wrong_text: "하지않다", suggestion: "하지 않다", message: "커뮤니티에서 자주 틀리는 표기", type: "spacing", is_active: true, sort_order: 3014, created_at: null, updated_at: null },
+  { id: "seed-extra-15", wrong_text: "다음주", suggestion: "다음 주", message: "커뮤니티에서 자주 틀리는 표기", type: "spacing", is_active: true, sort_order: 3015, created_at: null, updated_at: null },
+  { id: "seed-extra-16", wrong_text: "몇개", suggestion: "몇 개", message: "커뮤니티에서 자주 틀리는 표기", type: "spacing", is_active: true, sort_order: 3016, created_at: null, updated_at: null },
+  { id: "seed-extra-17", wrong_text: "볼만한", suggestion: "볼 만한", message: "커뮤니티에서 자주 틀리는 표기", type: "spacing", is_active: true, sort_order: 3017, created_at: null, updated_at: null },
+  { id: "seed-extra-18", wrong_text: "갈만한", suggestion: "갈 만한", message: "커뮤니티에서 자주 틀리는 표기", type: "spacing", is_active: true, sort_order: 3018, created_at: null, updated_at: null },
+  { id: "seed-extra-19", wrong_text: "할만한", suggestion: "할 만한", message: "커뮤니티에서 자주 틀리는 표기", type: "spacing", is_active: true, sort_order: 3019, created_at: null, updated_at: null }
 ];
 
 export async function fetchSpellCheckRules(options?: { activeOnly?: boolean }) {
