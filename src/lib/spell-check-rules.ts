@@ -5,7 +5,8 @@ export type SpellCheckRuleRow = Database["public"]["Tables"]["spell_check_rules"
 export type SpellCheckRuleType = SpellCheckRuleRow["type"];
 
 // 자주 틀리는 맞춤법·띄어쓰기 기본 사전 (국립국어원 한글 맞춤법 기준)
-const seedRules: SpellCheckRuleRow[] = [
+const seedRules = ([
+
   { id: "seed-spelling-0", wrong_text: "됬", suggestion: "됐", message: "자주 틀리는 맞춤법 (국립국어원 기준)", type: "spelling", is_active: true, sort_order: 1000, created_at: null, updated_at: null },
   { id: "seed-spelling-1", wrong_text: "되요", suggestion: "돼요", message: "자주 틀리는 맞춤법 (국립국어원 기준)", type: "spelling", is_active: true, sort_order: 1001, created_at: null, updated_at: null },
   { id: "seed-spelling-2", wrong_text: "몇일", suggestion: "며칠", message: "자주 틀리는 맞춤법 (국립국어원 기준)", type: "spelling", is_active: true, sort_order: 1002, created_at: null, updated_at: null },
@@ -67,7 +68,7 @@ const seedRules: SpellCheckRuleRow[] = [
   { id: "seed-extra-17", wrong_text: "볼만한", suggestion: "볼 만한", message: "커뮤니티에서 자주 틀리는 표기", type: "spacing", is_active: true, sort_order: 3017, created_at: null, updated_at: null },
   { id: "seed-extra-18", wrong_text: "갈만한", suggestion: "갈 만한", message: "커뮤니티에서 자주 틀리는 표기", type: "spacing", is_active: true, sort_order: 3018, created_at: null, updated_at: null },
   { id: "seed-extra-19", wrong_text: "할만한", suggestion: "할 만한", message: "커뮤니티에서 자주 틀리는 표기", type: "spacing", is_active: true, sort_order: 3019, created_at: null, updated_at: null }
-];
+] as unknown as SpellCheckRuleRow[]);
 
 export async function fetchSpellCheckRules(options?: { activeOnly?: boolean }) {
   const seeds = options?.activeOnly ? seedRules.filter((r) => r.is_active) : seedRules;
