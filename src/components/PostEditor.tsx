@@ -536,12 +536,9 @@ function EditorToolbar({
       currentEditor.chain().focus().setColor("#65a30d").setBold().run();
       return;
     }
-    let tr = state.tr;
-    for (const range of ranges) {
-      tr = tr.addMark(range.from, range.to, textStyle.create({ color: "#65a30d" }));
-      if (bold) tr = tr.addMark(range.from, range.to, bold.create());
+    for (const range of [...ranges].reverse()) {
+      currentEditor.chain().setTextSelection(range).setColor("#65a30d").setBold().run();
     }
-    view.dispatch(tr);
     currentEditor.commands.focus();
   }
 
@@ -565,12 +562,9 @@ function EditorToolbar({
       currentEditor.chain().focus().setColor("#f97316").setBold().run();
       return;
     }
-    let tr = state.tr;
-    for (const range of ranges) {
-      tr = tr.addMark(range.from, range.to, textStyle.create({ color: "#f97316" }));
-      if (bold) tr = tr.addMark(range.from, range.to, bold.create());
+    for (const range of [...ranges].reverse()) {
+      currentEditor.chain().setTextSelection(range).setColor("#f97316").setBold().run();
     }
-    view.dispatch(tr);
     currentEditor.commands.focus();
   }
 
