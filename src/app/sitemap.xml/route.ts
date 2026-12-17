@@ -21,6 +21,9 @@ function staticEntries(): SitemapEntry[] {
     "/privacy",
     "/seat-view-tool",
     "/news/rumors",
+    "/movies",
+    "/movies/easter-eggs",
+    "/goods",
     ...siteConfig.categories.map((category) => category.href),
   ];
 

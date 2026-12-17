@@ -484,12 +484,13 @@ export function PostDetailClient({ category, slug }: PostDetailClientProps) {
           <div className="min-w-0 space-y-8">
             <div className="flex flex-wrap gap-2">
               {post.tags.map((tag) => (
-                <span
+                <a
                   key={tag}
+                  href={`/prefix/${encodeURIComponent(tag)}`}
                   className="rounded-full border border-[#e3ded2] bg-[#fffdf8] px-3 py-1 text-xs text-[#6d675c]"
                 >
                   #{tag}
-                </span>
+                </a>
               ))}
             </div>
 
