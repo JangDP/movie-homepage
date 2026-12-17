@@ -73,10 +73,10 @@ function StatCard({
     tone === "up" ? "text-red-300" : tone === "down" ? "text-sky-300" : "text-white";
 
   return (
-    <div className="rounded-lg border border-zinc-800 bg-black/55 p-5">
+    <div className="rounded-lg border border-zinc-800 bg-black/55 px-4 py-3">
       <p className="text-xs font-bold text-zinc-500">{label}</p>
-      <p className={`mt-3 text-2xl font-black ${toneClass}`}>{value}</p>
-      {helper ? <p className="mt-2 text-xs leading-5 text-zinc-500">{helper}</p> : null}
+      <p className={`mt-1 text-xl font-black ${toneClass}`}>{value}</p>
+      {helper ? <p className="mt-0.5 text-xs leading-4 text-zinc-500">{helper}</p> : null}
     </div>
   );
 }
@@ -106,7 +106,7 @@ function VisitorLineChart({ rows }: { rows: VisitorStatsRow[] }) {
   const hovered = hoveredIndex === null ? null : points[hoveredIndex];
 
   return (
-    <div className="rounded-lg border border-zinc-800 bg-black/55 p-5">
+    <div className="rounded-lg border border-zinc-800 bg-black/55 px-4 py-3">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-lg font-black text-white">방문자 변화 추이</h2>
@@ -288,7 +288,7 @@ export function AdminVisitorsDashboard() {
         <p className="text-sm font-bold uppercase tracking-[0.18em] text-red-500">
           접근 제한
         </p>
-        <h2 className="mt-3 text-2xl font-black text-white">관리자만 접근할 수 있습니다.</h2>
+        <h2 className="mt-1 text-xl font-black text-white">관리자만 접근할 수 있습니다.</h2>
         <p className="mt-3 text-sm leading-6 text-zinc-400">
           방문자 통계는 최고 관리자와 관리자 권한만 확인할 수 있습니다.
         </p>
@@ -320,7 +320,7 @@ export function AdminVisitorsDashboard() {
           <p className="mt-4 text-sm text-zinc-500">아직 유입 기록이 없습니다.</p>
         )}
       </section>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 xl:grid-cols-4">
         <StatCard label="오늘 방문자 수" value={formatNumber(stats.todayVisitors)} helper={today} />
         <StatCard label="어제 방문자 수" value={formatNumber(stats.yesterdayVisitors)} helper={yesterday} />
         <StatCard label="전체 방문자 수" value={formatNumber(stats.totalVisitors)} helper="일별 순방문자 합계" />
@@ -374,7 +374,7 @@ export function AdminVisitorsDashboard() {
 
       <VisitorLineChart rows={visibleRows} />
 
-      <section className="rounded-lg border border-zinc-800 bg-black/55 p-5">
+      <section className="rounded-lg border border-zinc-800 bg-black/55 px-4 py-3">
         <div className="flex items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-black text-white">날짜별 방문자 수</h2>
