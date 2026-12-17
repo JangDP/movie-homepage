@@ -72,11 +72,14 @@ a {
 .cinescope-editor-canvas .ProseMirror h3,
 .cinescope-editor-canvas .ProseMirror h4,
 .cinescope-editor-canvas .ProseMirror li,
-.cinescope-editor-canvas .ProseMirror strong,
-.cinescope-editor-canvas .ProseMirror em,
-.cinescope-editor-canvas .ProseMirror u,
 .cinescope-editor-canvas .ProseMirror a {
   color: #111827;
+}
+
+.cinescope-editor-canvas .ProseMirror strong,
+.cinescope-editor-canvas .ProseMirror em,
+.cinescope-editor-canvas .ProseMirror u {
+  color: inherit;
 }
 
 .cinescope-editor-canvas .ProseMirror p.is-editor-empty:first-child::before {
