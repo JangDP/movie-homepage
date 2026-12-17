@@ -225,7 +225,7 @@ export function AdminVisitorsDashboard() {
       }
 
       setRows((data ?? []) as VisitorStatsRow[]);
-      const { data: sourceData } = await supabase.from("traffic_sources" as never).select("source,count,visit_date").gte("visit_date", addDays(getKoreaDateKey(), -29));
+      const { data: sourceData } = await (supabase as unknown as { from: (t: string) => { select: (c: string) => { gte: (c: string, v: string) => Promise<{ data: unknown }> } } }).from("traffic_sources").select("source,count,visit_date").gte("visit_date", addDays(getKoreaDateKey(), -29));
       if (Array.isArray(sourceData)) {
         const map = new Map<string, number>();
         for (const row of sourceData as { source: string; count: number }[]) map.set(row.source, (map.get(row.source) ?? 0) + row.count);
