@@ -36,6 +36,7 @@ const adminNav: AdminNavItem[] = [
       { label: "띄어쓰기", href: "/admin/spell-check-rules?type=spacing" },
     ],
   },
+  { label: "배우 사전", href: "/admin/actors" },
   { label: "미디어", href: "/admin/media" },
   {
     label: "꾸미기",
