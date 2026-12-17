@@ -199,6 +199,7 @@ export function AdminVisitorsDashboard() {
   const [rows, setRows] = useState<VisitorStatsRow[]>([]);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(true);
+  const [sources, setSources] = useState<{ source: string; count: number }[]>([]);
 
   useEffect(() => {
     async function loadStats() {
@@ -224,6 +225,12 @@ export function AdminVisitorsDashboard() {
       }
 
       setRows((data ?? []) as VisitorStatsRow[]);
+      const { data: sourceData } = await supabase.from("traffic_sources" as never).select("source,count,visit_date").gte("visit_date", addDays(getKoreaDateKey(), -29));
+      if (Array.isArray(sourceData)) {
+        const map = new Map<string, number>();
+        for (const row of sourceData as { source: string; count: number }[]) map.set(row.source, (map.get(row.source) ?? 0) + row.count);
+        setSources([...map.entries()].map(([source, count]) => ({ source, count })).sort((a, b) => b.count - a.count));
+      }
     }
 
     void loadStats();
@@ -297,6 +304,22 @@ export function AdminVisitorsDashboard() {
         </div>
       ) : null}
 
+      <section className="rounded-lg border border-zinc-800 bg-black/50 p-5">
+        <h2 className="text-lg font-black text-white">유입 경로 (최근 30일)</h2>
+        <p className="mt-1 text-sm text-zinc-500">어디서 들어왔는지 출처 이름만 집계합니다. IP는 수집하지 않습니다.</p>
+        {sources.length ? (
+          <ul className="mt-4 grid gap-2">
+            {sources.map((item) => (
+              <li key={item.source} className="flex items-center justify-between rounded border border-zinc-800 px-3 py-2 text-sm">
+                <span className="font-bold text-zinc-200">{item.source}</span>
+                <span className="text-zinc-400">{formatNumber(item.count)}회</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-4 text-sm text-zinc-500">아직 유입 기록이 없습니다.</p>
+        )}
+      </section>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="오늘 방문자 수" value={formatNumber(stats.todayVisitors)} helper={today} />
         <StatCard label="어제 방문자 수" value={formatNumber(stats.yesterdayVisitors)} helper={yesterday} />

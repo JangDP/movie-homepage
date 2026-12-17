@@ -5,7 +5,7 @@ import { useEffect } from "react";
 
 import { getVisitorId, isOwnerBrowser, markOwnerBrowser } from "@/lib/visitor";
 import { supabase } from "@/lib/supabase";
-import { isLikelyBot, shouldTrackPath, trackSiteVisit } from "@/lib/visitor-stats";
+import { isLikelyBot, shouldTrackPath, trackSiteVisit, trackTrafficSourceOnce } from "@/lib/visitor-stats";
 
 export function VisitorTracker() {
   const pathname = usePathname();
@@ -39,6 +39,7 @@ export function VisitorTracker() {
         }
       }
       await trackSiteVisit({ visitorId, pathname });
+      await trackTrafficSourceOnce();
     })();
   }, [pathname]);
 

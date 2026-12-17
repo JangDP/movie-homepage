@@ -88,3 +88,29 @@ export function calculatePercentChange(current: number, previous: number) {
 
   return ((current - previous) / previous) * 100;
 }
+
+export function detectTrafficSource(referrer: string, currentHost: string) {
+  if (!referrer) return "직접 접속";
+  try {
+    const host = new URL(referrer).hostname.replace(/^www\./, "");
+    if (host === currentHost.replace(/^www\./, "")) return "사이트 내 이동";
+    if (host.includes("google.")) return "구글 검색";
+    if (host.includes("naver.")) return "네이버";
+    if (host.includes("daum.") || host.includes("kakao")) return "다음/카카오";
+    if (host.includes("youtube.")) return "유튜브";
+    if (host.includes("instagram.")) return "인스타그램";
+    if (host === "x.com" || host.includes("twitter.")) return "X(트위터)";
+    if (host.includes("facebook.")) return "페이스북";
+    if (host.includes("bing.")) return "빙 검색";
+    return host;
+  } catch { return "기타"; }
+}
+
+export async function trackTrafficSourceOnce() {
+  if (!supabase || typeof window === "undefined") return;
+  if (sessionStorage.getItem("cinescope_source_tracked")) return;
+  sessionStorage.setItem("cinescope_source_tracked", "1");
+  const source = detectTrafficSource(document.referrer, window.location.hostname);
+  if (source === "사이트 내 이동") return;
+  await supabase.rpc("track_traffic_source", { input_source: source });
+}
