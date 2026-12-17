@@ -103,7 +103,7 @@ export function detectTrafficSource(referrer: string, currentHost: string) {
     if (host.includes("facebook.")) return "페이스북";
     if (host.includes("bing.")) return "빙 검색";
     return host;
-  } catch { return "기타"; }
+  } catch { return "알 수 없음"; }
 }
 
 export async function trackTrafficSourceOnce() {
@@ -112,5 +112,6 @@ export async function trackTrafficSourceOnce() {
   sessionStorage.setItem("cinescope_source_tracked", "1");
   const source = detectTrafficSource(document.referrer, window.location.hostname);
   if (source === "사이트 내 이동") return;
-  await supabase.rpc("track_traffic_source", { input_source: source });
+  const { error } = await supabase.rpc("track_traffic_source", { input_source: source });
+  if (error) console.error("[traffic_source]", error.message);
 }
