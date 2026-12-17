@@ -22,6 +22,7 @@ import { AdminSelect } from "@/components/AdminSelect";
 import { ArticleBody } from "@/components/ArticleBody";
 import { MediaPicker } from "@/components/MediaPicker";
 import { siteConfig } from "@/data/site-config";
+import { actorNames } from "@/data/actors";
 import { fetchSpellCheckRules } from "@/lib/spell-check-rules";
 import { withFocal } from "@/lib/focal";
 import { useAdminUser } from "@/components/AdminAuthContext";
@@ -544,6 +545,35 @@ function EditorToolbar({
     currentEditor.commands.focus();
   }
 
+  function colorizeActorNames() {
+    const { state, view } = currentEditor;
+    const textStyle = state.schema.marks.textStyle;
+    const bold = state.schema.marks.bold;
+    if (!textStyle) return;
+    const ranges: { from: number; to: number }[] = [];
+    state.doc.descendants((node, pos) => {
+      if (!node.isText || !node.text) return;
+      for (const name of actorNames) {
+        let index = node.text.indexOf(name);
+        while (index !== -1) {
+          ranges.push({ from: pos + index, to: pos + index + name.length });
+          index = node.text.indexOf(name, index + name.length);
+        }
+      }
+    });
+    if (!ranges.length) {
+      currentEditor.chain().focus().setColor("#f97316").setBold().run();
+      return;
+    }
+    let tr = state.tr;
+    for (const range of ranges) {
+      tr = tr.addMark(range.from, range.to, textStyle.create({ color: "#f97316" }));
+      if (bold) tr = tr.addMark(range.from, range.to, bold.create());
+    }
+    view.dispatch(tr);
+    currentEditor.commands.focus();
+  }
+
   function insertYoutube() {
     const url = window.prompt("YouTube URL을 입력하세요.");
 
@@ -564,7 +594,7 @@ function EditorToolbar({
       <ToolbarButton active={currentEditor.isActive("bold")} onClick={() => currentEditor.chain().focus().toggleBold().run()}>B</ToolbarButton>
       <ToolbarButton active={currentEditor.isActive("italic")} onClick={() => currentEditor.chain().focus().toggleItalic().run()}>I</ToolbarButton>
       <ToolbarButton active={currentEditor.isActive("underline")} onClick={() => currentEditor.chain().focus().toggleUnderline().run()}>U</ToolbarButton>
-      <ToolbarButton onClick={() => currentEditor.chain().focus().setColor("#f97316").setBold().run()}><span style={{ color: "#f97316", fontWeight: 800 }}>인물</span></ToolbarButton>
+      <ToolbarButton onClick={colorizeActorNames}><span style={{ color: "#f97316", fontWeight: 800 }}>인물</span></ToolbarButton>
       <ToolbarButton onClick={colorizeBracketTitles}><span style={{ color: "#65a30d", fontWeight: 800 }}>영화제목</span></ToolbarButton>
       <label className="flex items-center gap-1 rounded border border-zinc-700 px-2 py-1 text-xs text-zinc-200">
         색상
