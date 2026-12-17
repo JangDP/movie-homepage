@@ -517,6 +517,33 @@ function EditorToolbar({
     currentEditor.chain().focus().extendMarkRange("link").setLink({ href: url.trim() }).run();
   }
 
+  function colorizeBracketTitles() {
+    const { state, view } = currentEditor;
+    const textStyle = state.schema.marks.textStyle;
+    const bold = state.schema.marks.bold;
+    if (!textStyle) return;
+    const ranges: { from: number; to: number }[] = [];
+    state.doc.descendants((node, pos) => {
+      if (!node.isText || !node.text) return;
+      const regex = /\[[^\[\]]+\]/g;
+      let match;
+      while ((match = regex.exec(node.text)) !== null) {
+        ranges.push({ from: pos + match.index, to: pos + match.index + match[0].length });
+      }
+    });
+    if (!ranges.length) {
+      currentEditor.chain().focus().setColor("#65a30d").setBold().run();
+      return;
+    }
+    let tr = state.tr;
+    for (const range of ranges) {
+      tr = tr.addMark(range.from, range.to, textStyle.create({ color: "#65a30d" }));
+      if (bold) tr = tr.addMark(range.from, range.to, bold.create());
+    }
+    view.dispatch(tr);
+    currentEditor.commands.focus();
+  }
+
   function insertYoutube() {
     const url = window.prompt("YouTube URL을 입력하세요.");
 
@@ -538,7 +565,7 @@ function EditorToolbar({
       <ToolbarButton active={currentEditor.isActive("italic")} onClick={() => currentEditor.chain().focus().toggleItalic().run()}>I</ToolbarButton>
       <ToolbarButton active={currentEditor.isActive("underline")} onClick={() => currentEditor.chain().focus().toggleUnderline().run()}>U</ToolbarButton>
       <ToolbarButton onClick={() => currentEditor.chain().focus().setColor("#f97316").setBold().run()}><span style={{ color: "#f97316", fontWeight: 800 }}>인물</span></ToolbarButton>
-      <ToolbarButton onClick={() => currentEditor.chain().focus().setColor("#65a30d").setBold().run()}><span style={{ color: "#65a30d", fontWeight: 800 }}>영화제목</span></ToolbarButton>
+      <ToolbarButton onClick={colorizeBracketTitles}><span style={{ color: "#65a30d", fontWeight: 800 }}>영화제목</span></ToolbarButton>
       <label className="flex items-center gap-1 rounded border border-zinc-700 px-2 py-1 text-xs text-zinc-200">
         색상
         <input type="color" defaultValue="#262320" onChange={(event) => currentEditor.chain().focus().setColor(event.target.value).run()} className="h-6 w-8 cursor-pointer bg-transparent" />
