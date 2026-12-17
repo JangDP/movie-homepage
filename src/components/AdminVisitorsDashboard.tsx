@@ -73,7 +73,7 @@ function StatCard({
     tone === "up" ? "text-red-300" : tone === "down" ? "text-sky-300" : "text-white";
 
   return (
-    <div className="rounded-lg border border-zinc-800 bg-black/55 px-4 py-3">
+    <div className="min-w-0 rounded-lg border border-zinc-800 bg-black/55 px-3 py-2.5">
       <p className="text-xs font-bold text-zinc-500">{label}</p>
       <p className={`mt-1 text-xl font-black ${toneClass}`}>{value}</p>
       {helper ? <p className="mt-0.5 text-xs leading-4 text-zinc-500">{helper}</p> : null}
@@ -106,7 +106,7 @@ function VisitorLineChart({ rows }: { rows: VisitorStatsRow[] }) {
   const hovered = hoveredIndex === null ? null : points[hoveredIndex];
 
   return (
-    <div className="rounded-lg border border-zinc-800 bg-black/55 px-4 py-3">
+    <div className="min-w-0 rounded-lg border border-zinc-800 bg-black/55 px-3 py-2.5">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-lg font-black text-white">방문자 변화 추이</h2>
@@ -320,7 +320,7 @@ export function AdminVisitorsDashboard() {
           <p className="mt-4 text-sm text-zinc-500">아직 유입 기록이 없습니다.</p>
         )}
       </section>
-      <div className="grid grid-cols-2 gap-2.5 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2 xl:grid-cols-4">
         <StatCard label="오늘 방문자 수" value={formatNumber(stats.todayVisitors)} helper={today} />
         <StatCard label="어제 방문자 수" value={formatNumber(stats.yesterdayVisitors)} helper={yesterday} />
         <StatCard label="전체 방문자 수" value={formatNumber(stats.totalVisitors)} helper="일별 순방문자 합계" />
@@ -374,7 +374,7 @@ export function AdminVisitorsDashboard() {
 
       <VisitorLineChart rows={visibleRows} />
 
-      <section className="rounded-lg border border-zinc-800 bg-black/55 px-4 py-3">
+      <section className="min-w-0 rounded-lg border border-zinc-800 bg-black/55 px-3 py-2.5">
         <div className="flex items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-black text-white">날짜별 방문자 수</h2>
