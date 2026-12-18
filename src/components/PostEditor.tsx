@@ -764,6 +764,7 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
   const [existingThumbnailUrl, setExistingThumbnailUrl] = useState<string | null>(null);
   const [featuredUrlInput, setFeaturedUrlInput] = useState("");
   const [pickerTarget, setPickerTarget] = useState<"featured" | "body" | null>(null);
+  const [contextMenu, setContextMenu] = useState<{ x: number; y: number } | null>(null);
   const [pendingMode, setPendingMode] = useState<SaveMode | null>(null);
   const [saveState, setSaveState] = useState<SaveState>({ type: "idle", message: "" });
   const [autoSaveState, setAutoSaveState] = useState<SaveState>({ type: "idle", message: "" });
@@ -1649,10 +1650,20 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
                 placeholder="제목을 입력하세요"
                 className="w-full border-0 border-b border-zinc-200 bg-transparent px-0 pb-5 text-4xl font-black leading-tight text-[#111827] outline-none placeholder:text-[#9ca3af]"
               />
-              <p className="mt-4 text-xs text-zinc-500">이미지는 넣을 위치에 커서를 두고 위쪽 [본문 이미지 추가] 버튼을 누르거나, 이미지를 복사해 본문에 붙여넣기/끌어다 놓으면 중간에 들어갑니다.</p>
-              <div className="cinescope-editor-canvas mt-4">
+              <p className="mt-4 text-xs text-zinc-500">이미지는 넣을 위치에 커서를 두고 마우스 오른쪽 버튼 → 이미지 추가하기, 또는 아래 버튼을 누르세요. 복사해 붙여넣기/끌어다 놓기도 됩니다.</p>
+              <div
+                className="cinescope-editor-canvas relative mt-4"
+                onContextMenu={(event) => { event.preventDefault(); setContextMenu({ x: event.clientX, y: event.clientY }); }}
+                onClick={() => setContextMenu(null)}
+              >
                 <EditorContent editor={editor} />
+                {contextMenu ? (
+                  <div className="fixed z-50 rounded-lg border border-zinc-300 bg-white py-1 shadow-xl" style={{ left: contextMenu.x, top: contextMenu.y }}>
+                    <button type="button" onClick={() => { setContextMenu(null); setPickerTarget("body"); }} className="block w-full px-4 py-2 text-left text-sm font-bold text-[#262320] hover:bg-[#f2eee5]">이미지 추가하기</button>
+                  </div>
+                ) : null}
               </div>
+              <button type="button" onClick={() => setPickerTarget("body")} className="mt-3 rounded border border-dashed border-zinc-400 px-4 py-2 text-sm font-bold text-zinc-600 hover:border-red-700 hover:text-red-700">+ 본문 이미지 추가</button>
             </div>
           </section>
 
