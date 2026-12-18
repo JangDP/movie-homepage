@@ -957,6 +957,7 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
       },
     },
     onUpdate({ editor: currentEditor }) {
+      try { window.localStorage.setItem("cinescope_draft_backup", currentEditor.getHTML()); } catch {}
       setPreviewHtml(currentEditor.getHTML());
       setBodyText(currentEditor.getText());
       setSelectedImage(getSelectedImage(currentEditor));
@@ -974,6 +975,19 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
     setSpellCheckHighlightIssues(editor, spellCheckResult?.issues.filter((issue) => issue.field === "body") ?? []);
     editor.view.dispatch(editor.state.tr.setMeta(spellCheckHighlightPluginKey, { refresh: true }));
   }, [editor, spellCheckResult]);
+
+  useEffect(() => {
+    if (!editor || existingPost) return;
+    try {
+      const backup = window.localStorage.getItem("cinescope_draft_backup");
+      if (backup && backup !== emptyContent && editor.getText().trim() === "") {
+        editor.commands.setContent(backup);
+        setPreviewHtml(backup);
+        setBodyText(editor.getText());
+      }
+    } catch {}
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [editor]);
 
   useEffect(() => {
     if (!editor || !existingPost) {
