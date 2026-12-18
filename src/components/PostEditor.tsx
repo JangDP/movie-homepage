@@ -1682,14 +1682,15 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
               <div
                 className="cinescope-editor-canvas relative mt-4"
                 onContextMenu={(event) => { event.preventDefault(); setContextMenu({ x: event.clientX, y: event.clientY }); }}
-                onClick={() => setContextMenu(null)}
+                onClick={() => setContextMenu(null)} onKeyDown={(event) => { if (event.key === "Escape") setContextMenu(null); }}
               >
                 <EditorContent editor={editor} />
-                {contextMenu ? (
+                {contextMenu ? (<>
+                  <div className="fixed inset-0 z-40" onClick={() => setContextMenu(null)} onContextMenu={(event) => { event.preventDefault(); setContextMenu(null); }} />
                   <div className="fixed z-50 rounded-lg border border-zinc-300 bg-white py-1 shadow-xl" style={{ left: contextMenu.x, top: contextMenu.y }}>
                     <button type="button" onClick={() => { setContextMenu(null); setPickerTarget("body"); }} className="block w-full px-4 py-2 text-left text-sm font-bold text-[#262320] hover:bg-[#f2eee5]">이미지 추가하기</button>
                     <button type="button" onClick={() => { setContextMenu(null); insertImageByUrl(); }} className="block w-full px-4 py-2 text-left text-sm font-bold text-[#262320] hover:bg-[#f2eee5]">URL로 이미지 추가</button>
-                  </div>
+                  </div></>
                 ) : null}
               </div>
               <button type="button" onClick={() => setPickerTarget("body")} className="mt-3 rounded border border-dashed border-zinc-400 px-4 py-2 text-sm font-bold text-zinc-600 hover:border-red-700 hover:text-red-700">+ 본문 이미지 추가</button>
