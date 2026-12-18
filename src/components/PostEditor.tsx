@@ -979,6 +979,8 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
   useEffect(() => {
     if (!editor || existingPost) return;
     try {
+      const backupTitle = window.localStorage.getItem("cinescope_draft_title");
+      if (backupTitle) setTitle(backupTitle);
       const backup = window.localStorage.getItem("cinescope_draft_backup");
       if (backup && backup !== emptyContent && editor.getText().trim() === "") {
         editor.commands.setContent(backup);
@@ -1634,7 +1636,7 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
               </select>
               <input
                 value={title}
-                onChange={(event) => setTitle(event.target.value)}
+                onChange={(event) => { setTitle(event.target.value); try { window.localStorage.setItem("cinescope_draft_title", event.target.value); } catch {} }}
                 name="title"
                 spellCheck
                 placeholder="제목을 입력하세요"
