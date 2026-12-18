@@ -1,4 +1,5 @@
 import { boxOfficeAsOf, boxOfficeTop10, presaleAsOf, presaleTop } from "@/data/box-office";
+import { PosterImage } from "@/components/PosterImage";
 
 function formatNumber(value: number) {
   return value.toLocaleString("ko-KR");
@@ -20,10 +21,7 @@ export function BoxOfficeSection() {
         <ol className="space-y-5">
           {boxOfficeTop10.map((entry) => (
             <li key={entry.rank} className="flex gap-3">
-              {entry.poster ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={entry.poster} alt={`${entry.title} 포스터`} className="h-16 w-11 shrink-0 rounded-md object-cover" loading="lazy" referrerPolicy="no-referrer" />
-              ) : (<div className="flex h-16 w-11 shrink-0 items-center justify-center rounded-md bg-[#efece5] px-1 text-center text-[10px] leading-tight text-[#a79e8e]">이미지 준비중</div>)}
+              <PosterImage src={entry.poster} alt={`${entry.title} 포스터`} className="h-16 w-11 shrink-0 rounded-md object-cover" placeholderClassName="flex h-16 w-11 shrink-0 items-center justify-center rounded-md bg-[#efece5] px-1 text-center text-[10px] leading-tight text-[#a79e8e]" />
               <div className="min-w-0 flex-1">
               <div className="flex items-baseline justify-between gap-3 text-sm">
                 <span className="font-bold text-[#262320]">
@@ -56,10 +54,7 @@ export function BoxOfficeSection() {
         <ol className="space-y-5">
           {presaleTop.map((entry) => (
             <li key={entry.rank} className="flex gap-3">
-              {entry.poster ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={entry.poster} alt={`${entry.title} 포스터`} className="h-16 w-11 shrink-0 rounded-md object-cover" loading="lazy" referrerPolicy="no-referrer" />
-              ) : (<div className="flex h-16 w-11 shrink-0 items-center justify-center rounded-md bg-[#efece5] px-1 text-center text-[10px] leading-tight text-[#a79e8e]">이미지 준비중</div>)}
+              <PosterImage src={entry.poster} alt={`${entry.title} 포스터`} className="h-16 w-11 shrink-0 rounded-md object-cover" placeholderClassName="flex h-16 w-11 shrink-0 items-center justify-center rounded-md bg-[#efece5] px-1 text-center text-[10px] leading-tight text-[#a79e8e]" />
               <div className="min-w-0 flex-1">
               <div className="flex items-baseline justify-between gap-3 text-sm">
                 <span className="font-bold text-[#262320]">

@@ -49,10 +49,12 @@ function ArticleImage({ block }: { block: ArticleImageBlock }) {
 
 export function ArticleBody({ content }: ArticleBodyProps) {
   if (content.includes('data-cinescope-content="true"') || /<\/?(p|h1|h2|h3|h4|ul|ol|li|blockquote|img|iframe|table|hr|strong|em|u|a)\b/i.test(content)) {
+    // 예전에 저장된 본문 이미지에도 referrer 차단을 피하도록 속성을 보탠다.
+    const html = content.replace(/<img(?![^>]*\breferrerpolicy=)/gi, '<img referrerpolicy="no-referrer"');
     return (
       <div
         className="cinescope-rich-content text-base leading-8 text-[#3d3831]"
-        dangerouslySetInnerHTML={{ __html: content }}
+        dangerouslySetInnerHTML={{ __html: html }}
       />
     );
   }

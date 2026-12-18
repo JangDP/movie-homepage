@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { movieCards as fallbackCards, type MovieCard } from "@/data/movies";
 import { supabase } from "@/lib/supabase";
+import { PosterImage } from "@/components/PosterImage";
 
 const HANGUL = ["ㄱ","ㄴ","ㄷ","ㄹ","ㅁ","ㅂ","ㅅ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
 const ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
@@ -24,7 +25,20 @@ export function MovieCards() {
   const [cards, setCards] = useState<MovieCard[]>(fallbackCards);
   useEffect(() => {
     supabase?.from("site_settings").select("value").eq("key", "movie_info_cards").maybeSingle()
-      .then(({ data }) => { if (Array.isArray(data?.value) && data.value.length) setCards(data.value as MovieCard[]); });
+      .then(({ data }) => {
+        if (!Array.isArray(data?.value) || !data.value.length) return;
+        // 관리자 저장본이 있어도 매일 갱신되는 관객수(fallback)와 빈 고정 정보는 코드 데이터로 채운다.
+        const merged = (data.value as MovieCard[]).map((card) => {
+          const base = fallbackCards.find((item) => item.title === card.title);
+          if (!base) return card;
+          return {
+            ...base,
+            ...Object.fromEntries(Object.entries(card).filter(([, value]) => value !== "" && value !== null && value !== undefined)),
+            audience: base.audience ?? card.audience,
+          } as MovieCard;
+        });
+        setCards(merged);
+      });
   }, []);
   const sorted = useMemo(
     () => [...cards].filter((c) => c.title.trim()).sort((a, b) => a.title.localeCompare(b.title, "ko")),
@@ -49,12 +63,7 @@ export function MovieCards() {
       <div className="mt-6 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
         {shown.map((movie) => (
           <article key={movie.title} className="overflow-hidden rounded-2xl border border-[#e3ded2] bg-[#fffdf8]">
-            {movie.poster ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={movie.poster} alt={`${movie.title} 포스터`} referrerPolicy="no-referrer" className="aspect-[2/3] w-full object-cover" />
-            ) : (
-              <div className="flex aspect-[2/3] items-center justify-center bg-[#efece5] text-sm text-[#a79e8e]">포스터 준비 중</div>
-            )}
+            <PosterImage src={movie.poster} alt={`${movie.title} 포스터`} className="aspect-[2/3] w-full object-cover" placeholderClassName="flex aspect-[2/3] items-center justify-center bg-[#efece5] text-sm text-[#a79e8e]" placeholderText="이미지 준비중" />
             <div className="space-y-1 p-4">
               <h2 className="font-black text-[#262320]">{movie.title}</h2>
               {movie.originalTitle ? <p className="text-xs text-[#a79e8e]">{movie.originalTitle}</p> : null}

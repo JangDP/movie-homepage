@@ -158,6 +158,8 @@ export const CinescopeImage = Node.create({
         {
           src: attrs.src,
           alt: attrs.alt,
+          // 외부 포스터 주소 중에는 사이트 주소(referer)가 붙으면 차단하는 곳이 있어 붙이지 않는다.
+          referrerpolicy: "no-referrer",
           loading: "lazy",
           decoding: "async",
           width: widthPx ? String(widthPx) : "1200",

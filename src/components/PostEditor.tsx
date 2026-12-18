@@ -1073,9 +1073,30 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
 
 
   function insertImageByUrl() {
-    const url = window.prompt("이미지 URL을 입력하세요.");
-    if (!url?.trim() || !editor) return;
-    editor.chain().focus().insertContent({ type: "cinescopeImage", attrs: { src: url.trim(), alt: "", caption: "" } }).run();
+    const input = window.prompt("이미지 URL을 입력하세요. (기사 페이지 주소가 아니라 이미지 파일 주소여야 합니다)");
+    const url = input?.trim();
+    if (!url || !editor) return;
+    if (!/^https?:\/\//i.test(url)) {
+      window.alert("http:// 또는 https://로 시작하는 이미지 주소를 입력해주세요.");
+      return;
+    }
+    // 넣기 전에 실제로 열리는 이미지인지 확인해, 안 열리는 주소는 이유를 알려준다.
+    const probe = new window.Image();
+    probe.referrerPolicy = "no-referrer";
+    probe.onload = () => {
+      editor
+        .chain()
+        .focus()
+        .insertContent({
+          type: "cinescopeImage",
+          attrs: { src: url, alt: "", caption: "", align: "center", size: "large" },
+        })
+        .run();
+    };
+    probe.onerror = () => {
+      window.alert("이 주소의 이미지를 불러오지 못했습니다. 기사 페이지 주소가 아니라 이미지 파일 주소(.jpg, .png, .webp 등)인지 확인해주세요. 그래도 안 되면 이미지를 저장해서 파일로 올려주세요.");
+    };
+    probe.src = url;
   }
 
   function selectMedia(asset: MediaFile) {
