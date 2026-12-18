@@ -604,7 +604,7 @@ function EditorToolbar({
       <ToolbarButton active={currentEditor.isActive("orderedList")} onClick={() => currentEditor.chain().focus().toggleOrderedList().run()}>번호</ToolbarButton>
       <ToolbarButton active={currentEditor.isActive("blockquote")} onClick={() => currentEditor.chain().focus().toggleBlockquote().run()}>인용</ToolbarButton>
       <ToolbarButton onClick={() => currentEditor.chain().focus().setHorizontalRule().run()}>구분선</ToolbarButton>
-      <ToolbarButton onClick={onOpenMedia}>이미지</ToolbarButton>
+      <ToolbarButton onClick={onOpenMedia}>본문 이미지 추가</ToolbarButton>
       <ToolbarButton onClick={insertYoutube}>유튜브</ToolbarButton>
       <ToolbarButton onClick={() => currentEditor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}>표</ToolbarButton>
       <ToolbarButton disabled={!currentEditor.can().addColumnAfter()} onClick={() => currentEditor.chain().focus().addColumnAfter().run()}>열+</ToolbarButton>
@@ -1649,7 +1649,8 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
                 placeholder="제목을 입력하세요"
                 className="w-full border-0 border-b border-zinc-200 bg-transparent px-0 pb-5 text-4xl font-black leading-tight text-[#111827] outline-none placeholder:text-[#9ca3af]"
               />
-              <div className="cinescope-editor-canvas mt-8">
+              <p className="mt-4 text-xs text-zinc-500">이미지는 넣을 위치에 커서를 두고 위쪽 [본문 이미지 추가] 버튼을 누르거나, 이미지를 복사해 본문에 붙여넣기/끌어다 놓으면 중간에 들어갑니다.</p>
+              <div className="cinescope-editor-canvas mt-4">
                 <EditorContent editor={editor} />
               </div>
             </div>
