@@ -63,6 +63,7 @@ export function MovieCards() {
               {movie.cast ? <p className="text-xs text-[#6d675c]">출연 {movie.cast}</p> : null}
               {movie.genre ? <p className="text-xs text-[#6d675c]">{movie.genre}</p> : null}
               {movie.note ? <p className="text-xs text-[#6d675c]">{movie.note}</p> : null}
+              {movie.audience ? <p className="text-xs text-[#6d675c]">관객수 {movie.audience.toLocaleString("ko-KR")}명</p> : null}
               <p className="text-xs text-[#6d675c]">쿠키영상 {!movie.cookieScene ? "없음" : `${movie.cookieScene}개`}</p>
             </div>
           </article>
