@@ -76,6 +76,7 @@ const imageAlignOptions: Array<{ value: CinescopeImageAlign; label: string }> = 
   { value: "center", label: "가운데" },
   { value: "right", label: "오른쪽" },
   { value: "full", label: "전체폭" },
+  { value: "inline", label: "나란히 (옆 사진과)" },
 ];
 
 const imageSizeOptions: Array<{ value: CinescopeImageSize; label: string }> = [
