@@ -1353,6 +1353,13 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
       return { ok: false, message };
     }
 
+    if (!silent) {
+      try {
+        window.localStorage.removeItem("cinescope_draft_title");
+        window.localStorage.removeItem("cinescope_draft_backup");
+      } catch {}
+    }
+
     if (savedPostId) {
       setActivePostId(savedPostId);
     }
@@ -1618,10 +1625,10 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
                 defaultValue=""
                 onChange={(event) => {
                   const prefix = event.target.value;
-                  setTitle((prev) => {
-                    const stripped = prev.replace(/^\[[^\]]+\]\s*/, "");
-                    return prefix ? `[${prefix}] ${stripped}` : stripped;
-                  });
+                  const stripped = title.replace(/^\[[^\]]+\]\s*/, "");
+                  const nextTitle = prefix ? `[${prefix}] ${stripped}` : stripped;
+                  setTitle(nextTitle);
+                  try { window.localStorage.setItem("cinescope_draft_title", nextTitle); } catch {}
                 }}
                 className="mb-4 rounded border border-zinc-300 bg-white px-3 py-2 text-sm font-bold text-[#c8402a]"
               >
