@@ -1,6 +1,6 @@
 import { mergeAttributes, Node } from "@tiptap/core";
 
-export type CinescopeImageAlign = "left" | "center" | "right" | "full";
+export type CinescopeImageAlign = "left" | "center" | "right" | "full" | "inline";
 export type CinescopeImageSize = "small" | "medium" | "large" | "full";
 export type CinescopeCaptionSize = "small" | "normal" | "large";
 
@@ -30,6 +30,7 @@ const alignClass: Record<CinescopeImageAlign, string> = {
   center: "cinescope-image-align-center",
   right: "cinescope-image-align-right",
   full: "cinescope-image-align-full",
+  inline: "cinescope-image-align-inline",
 };
 
 const captionSizeClass: Record<CinescopeCaptionSize, string> = {

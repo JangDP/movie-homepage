@@ -321,3 +321,18 @@ a {
   width: max-content;
   animation: search-marquee 6s ease-in-out infinite alternate;
 }
+
+.cinescope-rich-content .cinescope-image-align-inline {
+  display: inline-block;
+  width: 48%;
+  max-width: 48%;
+  margin: 0 1% 1rem;
+  vertical-align: top;
+}
+.cinescope-editor-canvas .cinescope-image-align-inline {
+  display: inline-block;
+  width: 48%;
+  max-width: 48%;
+  margin: 0 1% 1rem;
+  vertical-align: top;
+}
