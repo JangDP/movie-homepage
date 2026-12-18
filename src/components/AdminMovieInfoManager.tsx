@@ -52,7 +52,6 @@ export function AdminMovieInfoManager() {
                 <option value={3}>쿠키영상 3개</option>
                 <option value={4}>쿠키영상 4개</option>
               </select>
-              <input value={card.ott ?? ""} onChange={(e) => update(i, { ott: e.target.value || null })} placeholder="OTT 예: 넷플릭스 (비우면 미정)" className={input} />
               <button type="button" onClick={() => setCards((cur) => cur.filter((_, j) => j !== i))} className="rounded border border-red-900 px-3 py-2 text-sm font-bold text-red-300 md:col-span-2">이 카드 삭제</button>
             </article>
           ))}

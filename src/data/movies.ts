@@ -58,13 +58,14 @@ export type MovieCard = {
   cookieScene?: number | null; // 쿠키영상 개수 0~4 (null=미정)
   ott?: string | null; // OTT 제공처 (null=미정/없음)
   director?: string;
+  cast?: string;
   genre?: string;
   note?: string;
 };
 
 export const movieCards: MovieCard[] = [
-  { title: "어벤져스: 둠스데이", originalTitle: "Avengers: Doomsday", cookieScene: 1, poster: "https://cdnweb01.wikitree.co.kr/webdata/editor/202608/18/img_20260818132011_6d44170d.jpg", releaseDate: "2026-12-16", ott: null, director: "루소 형제", genre: "액션 · SF", note: "" },
-  { title: "듄: 파트 3", originalTitle: "Dune: Part Three", poster: "https://img.etoday.co.kr/pto_db/2026/11/20261130135937_2426024_1200_1713.jpg", releaseDate: "2026-12-16", cookieScene: 0, ott: null, director: "드니 빌뇌브", genre: "SF · 드라마" },
+  { title: "어벤져스: 둠스데이", originalTitle: "Avengers: Doomsday", cookieScene: 1, poster: "https://cdnweb01.wikitree.co.kr/webdata/editor/202608/18/img_20260818132011_6d44170d.jpg", releaseDate: "2026-12-16", ott: null, director: "루소 형제", cast: "로버트 다우니 주니어, 크리스 헴스워스", genre: "액션 · SF", note: "" },
+  { title: "듄: 파트 3", originalTitle: "Dune: Part Three", poster: "https://img.etoday.co.kr/pto_db/2026/11/20261130135937_2426024_1200_1713.jpg", releaseDate: "2026-12-16", cookieScene: 0, ott: null, director: "드니 빌뇌브", cast: "티모시 샬라메, 젠데이아", genre: "SF · 드라마" },
   { title: "폭설", genre: "드라마", poster: "https://photo.newsen.com/news_photo/2026/10/27/202610271336436710_1.jpg", cookieScene: 0, ott: null },
   { title: "밤을 기다리는 사람들", poster: "https://img.etoday.co.kr/pto_db/2026/11/20261127134451_2424932_1000_1425.jpg", releaseDate: "2026-12-16", cookieScene: 0, ott: null },
 ];

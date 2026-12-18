@@ -60,10 +60,10 @@ export function MovieCards() {
               {movie.originalTitle ? <p className="text-xs text-[#a79e8e]">{movie.originalTitle}</p> : null}
               {movie.releaseDate ? <p className="text-xs text-[#6d675c]">개봉 {movie.releaseDate}</p> : null}
               {movie.director ? <p className="text-xs text-[#6d675c]">감독 {movie.director}</p> : null}
+              {movie.cast ? <p className="text-xs text-[#6d675c]">출연 {movie.cast}</p> : null}
               {movie.genre ? <p className="text-xs text-[#6d675c]">{movie.genre}</p> : null}
               {movie.note ? <p className="text-xs text-[#6d675c]">{movie.note}</p> : null}
               <p className="text-xs text-[#6d675c]">쿠키영상 {!movie.cookieScene ? "없음" : `${movie.cookieScene}개`}</p>
-              <p className="text-xs text-[#6d675c]">OTT {movie.ott ?? "미정"}</p>
             </div>
           </article>
         ))}
