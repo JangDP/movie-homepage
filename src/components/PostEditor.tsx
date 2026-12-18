@@ -22,6 +22,7 @@ import { AdminSelect } from "@/components/AdminSelect";
 import { ArticleBody } from "@/components/ArticleBody";
 import { MediaPicker } from "@/components/MediaPicker";
 import { siteConfig } from "@/data/site-config";
+import { prefixGroups } from "@/data/prefixes";
 import { actorNames } from "@/data/actors";
 import { fetchSpellCheckRules } from "@/lib/spell-check-rules";
 import { withFocal } from "@/lib/focal";
@@ -1596,6 +1597,27 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
         <main className="min-w-0">
           <section className="mx-auto max-w-6xl rounded-lg border border-zinc-800 bg-zinc-200 p-3 shadow-2xl shadow-black/40 md:p-6">
             <div className="cinescope-editor-paper min-h-[920px] rounded bg-white px-5 py-8 text-[#111827] shadow-sm md:px-14 md:py-12 xl:px-20">
+              <select
+                aria-label="머리글 선택"
+                defaultValue=""
+                onChange={(event) => {
+                  const prefix = event.target.value;
+                  setTitle((prev) => {
+                    const stripped = prev.replace(/^\[[^\]]+\]\s*/, "");
+                    return prefix ? `[${prefix}] ${stripped}` : stripped;
+                  });
+                }}
+                className="mb-4 rounded border border-zinc-300 bg-white px-3 py-2 text-sm font-bold text-[#c8402a]"
+              >
+                <option value="">머리글 없음</option>
+                {prefixGroups.map((group) => (
+                  <optgroup key={group.label} label={group.label}>
+                    {group.items.map((item) => (
+                      <option key={item} value={item}>[{item}]</option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
               <input
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}

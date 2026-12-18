@@ -48,7 +48,7 @@ export function ArticleCard({ article, priority = false }: ArticleCardProps) {
             <span>{article.author}</span>
           </div>
           <h3 className="line-clamp-2 text-lg font-bold leading-snug text-[#262320]">
-            {article.title}
+            {(() => { const m = article.title.match(/^(\[[^\]]+\])\s*(.*)$/); return m ? (<><span className="text-[#c8402a]">{m[1]}</span> {m[2]}</>) : article.title; })()}
           </h3>
           <p className="line-clamp-3 text-sm leading-6 text-[#6d675c]">
             {article.excerpt}
