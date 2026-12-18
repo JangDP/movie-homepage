@@ -1071,6 +1071,13 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
     existingThumbnailUrl,
   ]);
 
+
+  function insertImageByUrl() {
+    const url = window.prompt("이미지 URL을 입력하세요.");
+    if (!url?.trim() || !editor) return;
+    editor.chain().focus().insertContent({ type: "cinescopeImage", attrs: { src: url.trim(), alt: "", caption: "" } }).run();
+  }
+
   function selectMedia(asset: MediaFile) {
     if (pickerTarget === "featured") {
       setFeaturedImage(asset);
@@ -1660,10 +1667,12 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
                 {contextMenu ? (
                   <div className="fixed z-50 rounded-lg border border-zinc-300 bg-white py-1 shadow-xl" style={{ left: contextMenu.x, top: contextMenu.y }}>
                     <button type="button" onClick={() => { setContextMenu(null); setPickerTarget("body"); }} className="block w-full px-4 py-2 text-left text-sm font-bold text-[#262320] hover:bg-[#f2eee5]">이미지 추가하기</button>
+                    <button type="button" onClick={() => { setContextMenu(null); insertImageByUrl(); }} className="block w-full px-4 py-2 text-left text-sm font-bold text-[#262320] hover:bg-[#f2eee5]">URL로 이미지 추가</button>
                   </div>
                 ) : null}
               </div>
               <button type="button" onClick={() => setPickerTarget("body")} className="mt-3 rounded border border-dashed border-zinc-400 px-4 py-2 text-sm font-bold text-zinc-600 hover:border-red-700 hover:text-red-700">+ 본문 이미지 추가</button>
+              <button type="button" onClick={insertImageByUrl} className="ml-2 mt-3 rounded border border-dashed border-zinc-400 px-4 py-2 text-sm font-bold text-zinc-600 hover:border-red-700 hover:text-red-700">+ URL로 이미지 추가</button>
             </div>
           </section>
 
