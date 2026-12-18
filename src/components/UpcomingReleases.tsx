@@ -21,7 +21,7 @@ export function UpcomingReleases() {
           {release.poster ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={release.poster} alt={`${release.title} 포스터`} className="aspect-[2/3] w-full object-cover" loading="lazy" referrerPolicy="no-referrer" />
-          ) : null}
+          ) : (<div className="flex aspect-[2/3] w-full items-center justify-center bg-[#efece5] text-sm text-[#a79e8e]">이미지 준비중</div>)}
           <div className="p-5">
           <span className="inline-flex rounded-full bg-[#fdf0ec] px-2.5 py-1 text-xs font-black text-[#c8402a]">
             {ddayLabel(release.releaseDate)}
