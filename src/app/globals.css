@@ -334,3 +334,9 @@ a {
   max-width: 48%;
   margin: 0 1% 1rem;
 }
+.cinescope-editor-canvas .ProseMirror figure.cinescope-image-align-inline {
+  display: inline-block !important;
+  width: 48% !important;
+  max-width: 48% !important;
+  vertical-align: top;
+}
