@@ -953,6 +953,20 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
     ],
     content: emptyContent,
     editorProps: {
+      handleDrop(view, event) {
+        const target = event.target as HTMLElement;
+        if (target.closest("figure")) {
+          setTimeout(() => {
+            const { state, dispatch } = view;
+            let tr = state.tr;
+            state.doc.descendants((node, pos) => {
+              if (node.type.name === "cinescopeImage") tr = tr.setNodeMarkup(pos, undefined, { ...node.attrs, align: "inline" });
+            });
+            dispatch(tr);
+          }, 50);
+        }
+        return false;
+      },
       attributes: {
         class: "cinescope-rich-content min-h-[760px] w-full max-w-none focus:outline-none",
         spellcheck: "true",
