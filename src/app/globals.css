@@ -323,13 +323,13 @@ a {
 }
 
 .cinescope-rich-content .cinescope-image-align-inline {
-  float: left;
+  display: inline-block; vertical-align: top;
   width: 48%;
   max-width: 48%;
   margin: 0 1% 1rem;
 }
 .cinescope-editor-canvas .cinescope-image-align-inline {
-  float: left;
+  display: inline-block; vertical-align: top;
   width: 48%;
   max-width: 48%;
   margin: 0 1% 1rem;
