@@ -1660,9 +1660,9 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
         onApplyAll={applyAllSpellCheckIssues}
       />
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
         <main className="min-w-0">
-          <section className="mx-auto max-w-6xl rounded-lg border border-zinc-800 bg-zinc-200 p-3 shadow-2xl shadow-black/40 md:p-6">
+          <section className="w-full rounded-lg border border-zinc-800 bg-zinc-200 p-3 shadow-2xl shadow-black/40 md:p-6">
             <div className="cinescope-editor-paper min-h-[920px] rounded bg-white px-5 py-8 text-[#111827] shadow-sm md:px-14 md:py-12 xl:px-20">
               <select
                 aria-label="머리글 선택"

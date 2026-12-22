@@ -67,7 +67,7 @@ export function AdminShell({ title, description, children }: AdminShellProps) {
     <AdminAuthGate>
       <main className="admin-theme min-h-screen bg-zinc-950 pt-16 text-zinc-100">
         <div className="border-b border-zinc-800 bg-black/70">
-          <div className="mx-auto flex max-w-[1560px] flex-col gap-5 px-4 py-6 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+          <div className="mx-auto flex max-w-none flex-col gap-5 px-4 py-6 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
             <div>
               <Link href="/" className="text-sm font-bold text-red-500">
                 {siteConfig.appearance.logoText}
@@ -78,7 +78,7 @@ export function AdminShell({ title, description, children }: AdminShellProps) {
             <AdminSessionStatus />
           </div>
         </div>
-        <div className="mx-auto grid max-w-[1560px] gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:px-8">
+        <div className="mx-auto grid max-w-none gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:px-8">
           <aside className="h-fit rounded-lg border border-zinc-800 bg-black/50 p-3">
             <nav className="grid gap-2" aria-label="관리자 메뉴">
               {adminNav.map((item) =>
