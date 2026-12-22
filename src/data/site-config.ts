@@ -25,7 +25,7 @@ export const siteConfig: SiteConfig = {
     {
       id: "reviews",
       label: "리뷰",
-      href: "/reviews",
+      href: "/guide/reviews",
       description: "신작과 화제작을 장면, 연기, 연출, 사운드 관점에서 분석합니다.",
       order: 2,
       visible: true,
@@ -41,7 +41,7 @@ export const siteConfig: SiteConfig = {
     {
       id: "recommendations",
       label: "추천",
-      href: "/recommendations",
+      href: "/guide/recommendations",
       description: "기분, 장르, 시즌에 맞춘 영화 큐레이션을 소개합니다.",
       order: 4,
       visible: true,
@@ -57,7 +57,7 @@ export const siteConfig: SiteConfig = {
     {
       id: "ott",
       label: "OTT",
-      href: "/ott",
+      href: "/news/ott",
       description: "넷플릭스, 디즈니+, 웨이브, 티빙 등 스트리밍 신작을 정리합니다.",
       order: 6,
       visible: true,
@@ -68,8 +68,8 @@ export const siteConfig: SiteConfig = {
     title: "극장과 OTT 사이, 지금 봐야 할 영화의 흐름",
     description:
       "신작 뉴스부터 깊이 있는 리뷰, 주말 추천작까지 한 화면에서 빠르게 훑어보세요.",
-    primaryCta: { label: "최신 리뷰 보기", href: "/reviews" },
-    secondaryCta: { label: "OTT 추천 보기", href: "/ott" },
+    primaryCta: { label: "최신 리뷰 보기", href: "/guide/reviews" },
+    secondaryCta: { label: "OTT 추천 보기", href: "/news/ott" },
     image:
       "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1800&q=80",
     imageAlt: "어두운 영화관 좌석과 스크린",

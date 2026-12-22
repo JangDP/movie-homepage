@@ -1,7 +1,2 @@
-import { CategoryPage, createCategoryMetadata } from "@/components/CategoryPage";
-
-export const metadata = createCategoryMetadata("recommendations");
-
-export default function RecommendationsPage() {
-  return <CategoryPage categoryId="recommendations" />;
-}
+import { redirect } from "next/navigation";
+export default function Page() { redirect("/guide/recommendations"); }

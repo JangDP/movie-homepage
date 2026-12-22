@@ -23,7 +23,7 @@ function staticEntries(): SitemapEntry[] {
     "/news/rumors",
     "/movies",
     "/movies/easter-eggs",
-    "/goods",
+    "/goods","/news/ott","/news/movie","/news/drama","/guide/reviews","/guide/recommendations","/events",
     ...siteConfig.categories.map((category) => category.href),
   ];
 
