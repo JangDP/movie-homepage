@@ -694,7 +694,7 @@ function ImageEditPanel({
         </label>
         <label className="block text-xs font-bold text-zinc-400">
           캡션
-          <input value={attrs.caption ?? ""} onChange={(event) => updateImage({ caption: event.target.value })} className="mt-1 w-full rounded border border-zinc-800 bg-black px-3 py-2 text-sm text-zinc-100 outline-none focus:border-red-700" />
+          <input placeholder="이미지 제목 (위)" value={attrs.title ?? ""} onChange={(event) => updateImage({ title: event.target.value })} className="mt-1 w-full rounded border border-zinc-800 bg-black px-3 py-2 text-sm text-zinc-100 outline-none focus:border-red-700" /><input placeholder="부연설명 (아래)" value={attrs.caption ?? ""} onChange={(event) => updateImage({ caption: event.target.value })} className="mt-1 w-full rounded border border-zinc-800 bg-black px-3 py-2 text-sm text-zinc-100 outline-none focus:border-red-700" />
         </label>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
           <label className="block text-xs font-bold text-zinc-400">

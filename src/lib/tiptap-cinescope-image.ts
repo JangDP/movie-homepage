@@ -7,7 +7,7 @@ export type CinescopeCaptionSize = "small" | "normal" | "large";
 export type CinescopeImageAttrs = {
   src: string;
   alt: string;
-  caption: string;
+  caption: string; title?: string;
   align: CinescopeImageAlign;
   size: CinescopeImageSize;
   widthPx: number | null;
@@ -60,6 +60,7 @@ export const CinescopeImage = Node.create({
         default: "",
         parseHTML: (element) => element.querySelector("img")?.getAttribute("alt") ?? element.getAttribute("alt") ?? "",
       },
+      title: { default: "", parseHTML: (element) => element.getAttribute("data-title") ?? "" },
       caption: {
         default: "",
         parseHTML: (element) => element.querySelector("figcaption")?.textContent ?? "",
@@ -144,7 +145,7 @@ export const CinescopeImage = Node.create({
         "data-width-px": widthPx ? String(widthPx) : "",
         "data-height-px": heightPx ? String(heightPx) : "",
         style: figureStyle,
-        "data-caption-color": attrs.captionColor,
+        "data-title": attrs.title ?? "", "data-caption-color": attrs.captionColor,
         "data-caption-size": attrs.captionSize,
         "data-caption-bold": String(Boolean(attrs.captionBold)),
         "data-caption-italic": String(Boolean(attrs.captionItalic)),
@@ -154,6 +155,7 @@ export const CinescopeImage = Node.create({
           sizeClass[attrs.size] ?? sizeClass.large,
         ].join(" "),
       }),
+      attrs.title ? ["figcaption", { class: "cinescope-image-title" }, attrs.title] : ["figcaption", { class: "cinescope-caption cinescope-caption-empty" }, ""],
       [
         "img",
         {
