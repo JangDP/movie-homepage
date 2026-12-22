@@ -7,14 +7,11 @@ export const siteConfig: SiteConfig = {
   description:
     "영화 뉴스, 리뷰, 관람 가이드, OTT 추천을 다루는 다크톤 영화 전문 매거진입니다.",
   menus: [
-    { id: "nav-news", label: "뉴스", href: "/news", order: 1, children: [{ id: "nav-news-all", label: "전체 뉴스", href: "/news" }, { id: "nav-rumors", label: "루머", href: "/news/rumors" }] },
-    { id: "nav-reviews", label: "리뷰", href: "/reviews", order: 2 },
-    { id: "nav-guide", label: "가이드", href: "/guide", order: 3 },
-    { id: "nav-recommendations", label: "추천", href: "/recommendations", order: 4 },
-    { id: "nav-upcoming", label: "개봉예정", href: "/upcoming", order: 5 },
-    { id: "nav-ott", label: "OTT", href: "/ott", order: 6 },
-    { id: "nav-movies", label: "영화", href: "/movies", order: 6.5, children: [{ id: "nav-movie-find", label: "영화찾기", href: "/movies" }, { id: "nav-easter-eggs", label: "떡밥/이스터에그", href: "/movies/easter-eggs" }] },
-    { id: "nav-theaters", label: "영화관", href: "/seat-view-tool", order: 7, children: [{ id: "nav-seat-view", label: "좌석 시야", href: "/seat-view-tool" }, { id: "nav-goods", label: "굿즈", href: "/goods" }] },
+    { id: "nav-news", label: "뉴스", href: "/news", order: 1, children: [{ id: "nav-news-ott", label: "OTT", href: "/news/ott" }, { id: "nav-news-movie", label: "영화", href: "/news/movie" }, { id: "nav-news-drama", label: "드라마", href: "/news/drama" }, { id: "nav-rumors", label: "루머", href: "/news/rumors" }] },
+    { id: "nav-guide", label: "가이드", href: "/guide", order: 2, children: [{ id: "nav-reviews", label: "리뷰", href: "/guide/reviews" }, { id: "nav-recommendations", label: "추천", href: "/guide/recommendations" }] },
+    { id: "nav-upcoming", label: "개봉예정", href: "/upcoming", order: 3 },
+    { id: "nav-movies", label: "영화", href: "/movies", order: 4, children: [{ id: "nav-movie-find", label: "영화 찾기", href: "/movies" }, { id: "nav-easter-eggs", label: "떡밥 / 이스터에그", href: "/movies/easter-eggs" }] },
+    { id: "nav-theaters", label: "영화관", href: "/seat-view-tool", order: 5, children: [{ id: "nav-seat-view", label: "좌석 시야", href: "/seat-view-tool" }, { id: "nav-goods", label: "굿즈", href: "/goods" }, { id: "nav-events", label: "시사회 / 이벤트", href: "/events" }] },
   ],
   categories: [
     {
