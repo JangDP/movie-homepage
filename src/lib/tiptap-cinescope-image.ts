@@ -133,7 +133,7 @@ export const CinescopeImage = Node.create({
     const widthPx = Number(attrs.widthPx) > 0 ? Math.round(Number(attrs.widthPx)) : null;
     const heightPx = Number(attrs.heightPx) > 0 ? Math.round(Number(attrs.heightPx)) : null;
     const figureStyle = widthPx ? `width: min(100%, ${widthPx}px); max-width: 100%` : "";
-    const imgStyle = heightPx ? `height: ${heightPx}px; object-fit: contain` : "";
+    const imgStyle = heightPx ? `height: ${heightPx}px; object-fit: cover; width: 100%` : "";
 
     return [
       "figure",
