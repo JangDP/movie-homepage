@@ -43,7 +43,7 @@ export async function fetchNavigationMenus() {
     return dbItem ? { ...dbItem, label: configItem.label, href: configItem.href, order: configItem.order, children: configItem.children } : configItem;
   });
   const extras = menus.filter(
-    (item) => !siteConfig.menus.some((configItem) => configItem.href === item.href || configItem.id === item.id) && !["/seat-view-tool","/news/rumors","/reviews","/recommendations","/ott"].includes(item.href) && !["루머","리뷰","추천","OTT"].includes(item.label),
+    (item) => !siteConfig.menus.some((configItem) => configItem.href === item.href || configItem.id === item.id) && !["/seat-view-tool","/news/rumors","/reviews","/recommendations","/ott","/events","/news/ott","/news/movie","/news/drama","/guide/reviews","/guide/recommendations","/movies/easter-eggs","/goods"].includes(item.href) && !["루머","리뷰","추천","OTT","시사회 / 이벤트","영화","드라마","떡밥 / 이스터에그","굿즈","좌석 시야","영화 찾기"].includes(item.label),
   );
   return normalizeMenus([...structured, ...extras]);
 }
