@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "추천", description: "추천" };
 export default async function Page() {
   const articles = await searchPosts("추천");
   return (<main className="min-h-screen pt-24"><section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-  <h1 className="mb-8 text-3xl font-black text-[#262320]">추천</h1>
+  <div className="mb-8 space-y-3"><p className="text-xs font-bold uppercase tracking-[0.24em] text-[#c8402a]">시네마틱 유니버스</p><h1 className="text-3xl font-black text-[#262320] sm:text-4xl">추천</h1><p className="max-w-2xl text-sm leading-6 text-[#6d675c]">지금 보기 좋은 영화와 드라마를 추천합니다.</p></div>
   {articles.length ? <ArticleGrid articles={articles} /> : <p className="rounded-xl border border-[#e3ded2] bg-[#fffdf8] px-5 py-10 text-center text-sm text-[#6d675c]">아직 글이 없습니다.</p>}
   </section></main>);
 }
