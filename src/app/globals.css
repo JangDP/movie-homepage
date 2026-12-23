@@ -330,14 +330,10 @@ a {
 }
 .cinescope-editor-canvas .cinescope-image-align-inline {
   display: inline-block; vertical-align: top;
-  width: 48%;
-  max-width: 48%;
   margin: 0 1% 1rem;
 }
 .cinescope-editor-canvas .ProseMirror figure.cinescope-image-align-inline {
   display: inline-block !important;
-  width: 48% !important;
-  max-width: 48% !important;
   vertical-align: top;
 }
 .cinescope-image-title{font-weight:700;text-align:center;padding:8px 4px}
