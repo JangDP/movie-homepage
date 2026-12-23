@@ -133,8 +133,9 @@ export const CinescopeImage = Node.create({
         const startX = e.clientX, startY = e.clientY;
         const startW = dom.offsetWidth, startH = img.offsetHeight;
         const move = (ev: PointerEvent) => {
-          const w = Math.max(80, Math.round(startW + ev.clientX - startX));
-          const h = Math.max(60, Math.round(startH + ev.clientY - startY));
+          let w = Math.max(80, Math.round(startW + ev.clientX - startX));
+          let h = Math.max(60, Math.round(startH + ev.clientY - startY));
+          document.querySelectorAll(".cinescope-image img").forEach((o:any)=>{ if(o!==img){ const oh=Math.round(o.getBoundingClientRect().height); if(Math.abs(h-oh)<20) h=oh; }});
           dom.style.width = w + "px"; img.style.height = h + "px"; img.style.objectFit = "contain";
           (dom as any)._w = w; (dom as any)._h = h;
         };
