@@ -106,6 +106,44 @@ export const CinescopeImage = Node.create({
     };
   },
 
+
+  addNodeView() {
+    return ({ node, getPos, editor }) => {
+      const dom = document.createElement("figure");
+      dom.className = "cinescope-image " + (alignClass[node.attrs.align] ?? alignClass.center);
+      dom.style.position = "relative";
+      if (node.attrs.widthPx) dom.style.width = "min(100%, " + node.attrs.widthPx + "px)";
+      const title = document.createElement("figcaption");
+      title.className = "cinescope-image-title"; title.textContent = node.attrs.title || "";
+      const img = document.createElement("img");
+      img.src = node.attrs.src; img.alt = node.attrs.alt || ""; img.referrerPolicy = "no-referrer"; img.draggable = false;
+      img.style.width = "100%"; img.style.display = "block";
+      if (node.attrs.heightPx) { img.style.height = node.attrs.heightPx + "px"; img.style.objectFit = "cover"; }
+      const cap = document.createElement("figcaption"); cap.className = "cinescope-caption"; cap.textContent = node.attrs.caption || "";
+      const handle = document.createElement("div");
+      handle.textContent = "↘";
+      handle.style.cssText = "position:absolute;right:2px;bottom:2px;width:28px;height:28px;background:#c8402a;color:#fff;display:flex;align-items:center;justify-content:center;cursor:nwse-resize;border-radius:4px;z-index:5;touch-action:none;user-select:none";
+      handle.addEventListener("pointerdown", (e) => {
+        e.preventDefault(); e.stopPropagation();
+        const startX = e.clientX, startY = e.clientY;
+        const startW = dom.offsetWidth, startH = img.offsetHeight;
+        const move = (ev: PointerEvent) => {
+          const w = Math.max(80, Math.round(startW + ev.clientX - startX));
+          const h = Math.max(60, Math.round(startH + ev.clientY - startY));
+          dom.style.width = w + "px"; img.style.height = h + "px"; img.style.objectFit = "cover";
+          (dom as any)._w = w; (dom as any)._h = h;
+        };
+        const up = () => {
+          window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up);
+          const pos = typeof getPos === "function" ? getPos() : null;
+          if (pos != null && (dom as any)._w) editor.chain().focus().setNodeSelection(pos).updateAttributes("cinescopeImage", { widthPx: (dom as any)._w, heightPx: (dom as any)._h }).run();
+        };
+        window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
+      });
+      dom.append(title, img, cap, handle);
+      return { dom, update: () => false, ignoreMutation: () => true };
+    };
+  },
   parseHTML() {
     return [
       {
