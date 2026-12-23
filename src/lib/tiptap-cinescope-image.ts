@@ -63,7 +63,7 @@ export const CinescopeImage = Node.create({
       title: { default: "", parseHTML: (element) => element.getAttribute("data-title") ?? "" },
       caption: {
         default: "",
-        parseHTML: (element) => element.querySelector("figcaption")?.textContent ?? "",
+        parseHTML: (element) => element.querySelector("figcaption.cinescope-caption")?.textContent ?? "",
       },
       align: {
         default: "center",
@@ -110,16 +110,21 @@ export const CinescopeImage = Node.create({
   addNodeView() {
     return ({ node, getPos, editor }) => {
       const dom = document.createElement("figure");
-      dom.className = "cinescope-image " + (alignClass[node.attrs.align] ?? alignClass.center);
+      dom.className = "cinescope-image " + (alignClass[node.attrs.align as CinescopeImageAlign] ?? alignClass.center);
       dom.style.position = "relative";
-      if (node.attrs.widthPx) dom.style.width = "min(100%, " + node.attrs.widthPx + "px)";
+      dom.contentEditable = "false";
+      if (node.attrs.widthPx) { dom.style.width = "min(100%, " + node.attrs.widthPx + "px)"; dom.style.maxWidth = "100%"; }
       const title = document.createElement("figcaption");
       title.className = "cinescope-image-title"; title.textContent = node.attrs.title || "";
+      if (!node.attrs.title) title.style.display = "none";
+      const wrap = document.createElement("div");
+      wrap.style.cssText = "position:relative";
       const img = document.createElement("img");
       img.src = node.attrs.src; img.alt = node.attrs.alt || ""; img.referrerPolicy = "no-referrer"; img.draggable = false;
       img.style.width = "100%"; img.style.display = "block";
       if (node.attrs.heightPx) { img.style.height = node.attrs.heightPx + "px"; img.style.objectFit = "contain"; }
       const cap = document.createElement("figcaption"); cap.className = "cinescope-caption"; cap.textContent = node.attrs.caption || "";
+      if (!node.attrs.caption) cap.style.display = "none";
       const handle = document.createElement("div");
       handle.textContent = "↘";
       handle.style.cssText = "position:absolute;right:2px;bottom:2px;width:28px;height:28px;background:#c8402a;color:#fff;display:flex;align-items:center;justify-content:center;cursor:nwse-resize;border-radius:4px;z-index:5;touch-action:none;user-select:none";
@@ -140,7 +145,8 @@ export const CinescopeImage = Node.create({
         };
         window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
       });
-      dom.append(title, img, cap, handle);
+      wrap.append(img, handle);
+      dom.append(title, wrap, cap);
       return { dom, update: () => false, ignoreMutation: () => true };
     };
   },
