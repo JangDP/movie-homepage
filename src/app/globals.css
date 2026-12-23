@@ -351,3 +351,5 @@ a {
 
 .cinescope-rich-content .cinescope-image{border:1px solid #e3ded2;border-radius:.5rem;background:#fffdf8;overflow:hidden}
 .cinescope-rich-content .cinescope-image img{border:0!important;border-radius:0!important}
+
+.cinescope-rich-content .cinescope-image img{object-fit:cover!important;width:100%!important;height:auto!important}
