@@ -344,3 +344,5 @@ a {
 .cinescope-rich-content{text-align:center}
 .cinescope-rich-content .cinescope-image-align-inline{display:inline-block!important;vertical-align:top;text-align:center}
 .cinescope-rich-content .cinescope-image img{margin:0 auto}
+.cinescope-editor-canvas .ProseMirror{text-align:center}
+.cinescope-editor-canvas .ProseMirror p{text-align:center}
