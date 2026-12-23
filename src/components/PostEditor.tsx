@@ -720,7 +720,7 @@ function ImageEditPanel({
             <input type="number" min={1} max={3000} placeholder="비우면 비율 자동" value={attrs.heightPx ?? ""} onChange={(event) => updateImage({ heightPx: event.target.value ? Number(event.target.value) : null })} className="mt-1 w-full rounded border border-zinc-800 bg-black px-3 py-2 text-sm text-zinc-100 outline-none focus:border-red-700" />
           </label>
         </div>
-        <p className="text-xs leading-5 text-zinc-500">px를 입력하면 작게/중간/크게 선택보다 우선 적용됩니다. 세로를 비우면 원래 비율대로 자동 조절됩니다.</p>
+        <button type="button" onClick={() => { const imgs=[...document.querySelectorAll(".cinescope-editor-canvas .cinescope-image img")]; const hs=imgs.map(i=>i.getBoundingClientRect().height); const h=Math.round(Math.max(...hs)); updateImage({heightPx:h}); }} className="rounded bg-red-700 px-3 py-2 text-sm font-bold text-white">같은 줄 높이 맞추기</button><p className="text-xs leading-5 text-zinc-500">px를 입력하면 작게/중간/크게 선택보다 우선 적용됩니다. 세로를 비우면 원래 비율대로 자동 조절됩니다.</p>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
           <label className="block text-xs font-bold text-zinc-400">
             캡션 색상
