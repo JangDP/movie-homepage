@@ -120,7 +120,7 @@ export const CinescopeImage = Node.create({
       const wrap = document.createElement("div");
       wrap.style.cssText = "position:relative";
       const img = document.createElement("img");
-      img.src = node.attrs.src; img.alt = node.attrs.alt || ""; img.referrerPolicy = "no-referrer"; img.draggable = false;
+      img.src = node.attrs.src; img.alt = node.attrs.alt || ""; img.referrerPolicy = "no-referrer"; img.draggable = true;
       img.style.width = "100%"; img.style.display = "block";
       if (node.attrs.heightPx) { img.style.height = node.attrs.heightPx + "px"; img.style.objectFit = "contain"; }
       const cap = document.createElement("figcaption"); cap.className = "cinescope-caption"; cap.textContent = node.attrs.caption || "";
