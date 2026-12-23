@@ -324,8 +324,7 @@ a {
 
 .cinescope-rich-content .cinescope-image-align-inline {
   display: inline-block; vertical-align: top;
-  width: 48%;
-  max-width: 48%;
+  max-width: 100%;
   margin: 0 1% 1rem;
 }
 .cinescope-editor-canvas .cinescope-image-align-inline {
