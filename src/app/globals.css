@@ -344,3 +344,7 @@ a {
 
 .cinescope-rich-content p:has(> .cinescope-image-align-inline){text-align:center}
 .cinescope-rich-content .cinescope-image-align-inline{margin-left:auto;margin-right:auto}
+
+.cinescope-rich-content{text-align:center}
+.cinescope-rich-content .cinescope-image-align-inline{display:inline-block!important;vertical-align:top;text-align:center}
+.cinescope-rich-content .cinescope-image img{margin:0 auto}
