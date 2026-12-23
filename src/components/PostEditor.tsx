@@ -596,7 +596,7 @@ function EditorToolbar({
         색상
         <input type="color" defaultValue="#262320" onChange={(event) => currentEditor.chain().focus().setColor(event.target.value).run()} className="h-6 w-8 cursor-pointer bg-transparent" />
       </label>
-      <ToolbarButton onClick={() => currentEditor.chain().focus().unsetColor().run()}>색 해제</ToolbarButton>
+      <ToolbarButton onClick={() => currentEditor.chain().focus().unsetColor().run()}>색 해제</ToolbarButton><select onChange={(e)=>{const v=e.target.value; if(v) currentEditor.chain().focus().setMark("textStyle",{fontFamily:v}).run();}} className="rounded border border-zinc-700 bg-black px-2 py-1 text-xs text-zinc-200"><option value="">폰트</option><option value="Pretendard, sans-serif">기본</option><option value="'Noto Sans KR', sans-serif">노토산스</option><option value="'Noto Serif KR', serif">명조</option><option value="Malgun Gothic, sans-serif">맑은고딕</option></select><input type="number" min={8} max={72} placeholder="크기" onChange={(e)=>{const v=e.target.value; if(v) currentEditor.chain().focus().setMark("textStyle",{fontSize:v+"px"}).run();}} className="w-16 rounded border border-zinc-700 bg-black px-2 py-1 text-xs text-zinc-200" />
       <ToolbarButton active={currentEditor.isActive("link")} onClick={setLink}>링크</ToolbarButton>
       <ToolbarButton active={currentEditor.isActive({ textAlign: "left" })} onClick={() => currentEditor.chain().focus().setTextAlign("left").run()}>왼쪽</ToolbarButton>
       <ToolbarButton active={currentEditor.isActive({ textAlign: "center" })} onClick={() => currentEditor.chain().focus().setTextAlign("center").run()}>가운데</ToolbarButton>
@@ -910,7 +910,7 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
         heading: { levels: [1, 2, 3, 4] },
       }),
       Underline,
-      TextStyle,
+      TextStyle.extend({ addAttributes(){ return { ...this.parent?.(), fontFamily:{default:null,parseHTML:e=>e.style.fontFamily||null,renderHTML:a=>a.fontFamily?{style:`font-family:${a.fontFamily}`}:{}}, fontSize:{default:null,parseHTML:e=>e.style.fontSize||null,renderHTML:a=>a.fontSize?{style:`font-size:${a.fontSize}`}:{}} }; } }),
       Color,
       SpellCheckHighlight,
       Link.configure({
