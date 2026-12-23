@@ -577,7 +577,7 @@ function EditorToolbar({
       return;
     }
 
-    currentEditor.chain().focus().setYoutubeVideo({ src: url.trim(), width: 960, height: 540 }).run();
+    currentEditor.chain().focus().setYoutubeVideo({ src: url.trim(), width: 640, height: 360 }).run();
   }
 
   return (
@@ -926,7 +926,7 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
         controls: true,
         nocookie: true,
         HTMLAttributes: {
-          class: "aspect-video w-full rounded-lg border border-zinc-800 bg-black",
+          class: "aspect-video max-w-[640px] mx-auto rounded-lg border border-zinc-800 bg-black",
         },
       }),
       TextAlign.configure({
