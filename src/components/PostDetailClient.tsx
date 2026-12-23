@@ -479,7 +479,7 @@ export function PostDetailClient({ category, slug }: PostDetailClientProps) {
           </div>
         </header>
 
-        <div className="mx-auto grid w-full max-w-[1480px] gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[320px_minmax(0,760px)_320px] lg:justify-center lg:px-8">
+        <div className="mx-auto grid w-full max-w-[1900px] gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[320px_minmax(0,1200px)_320px] lg:justify-center lg:px-8">
           <div className="hidden lg:block" aria-hidden="true" />
           <div className="min-w-0 space-y-8">
             <div className="flex flex-wrap gap-2">

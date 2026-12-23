@@ -1695,7 +1695,7 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
               />
               <p className="mt-4 text-xs text-zinc-500">이미지는 넣을 위치에 커서를 두고 마우스 오른쪽 버튼 → 이미지 추가하기, 또는 아래 버튼을 누르세요. 복사해 붙여넣기/끌어다 놓기도 됩니다.</p>
               <div
-                className="cinescope-editor-canvas relative mt-4 mx-auto w-full max-w-[760px]"
+                className="cinescope-editor-canvas relative mt-4 mx-auto w-full max-w-[1200px]"
                 onContextMenu={(event) => { event.preventDefault(); setContextMenu({ x: event.clientX, y: event.clientY }); }}
                 onClick={() => setContextMenu(null)} onKeyDown={(event) => { if (event.key === "Escape") setContextMenu(null); }}
               >
@@ -1718,7 +1718,7 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
               <h2 className="text-lg font-bold text-white">실제 글 미리보기</h2>
               <span className="text-xs text-zinc-500">상세 페이지와 같은 스타일</span>
             </div>
-            <div className="mx-auto w-full max-w-[760px]"><ArticleBody content={previewHtml} /></div>
+            <div className="mx-auto w-full max-w-[1200px]"><ArticleBody content={previewHtml} /></div>
           </section>
         </main>
 
