@@ -341,3 +341,6 @@ a {
   vertical-align: top;
 }
 .cinescope-image-title{font-weight:700;text-align:center;padding:8px 4px}
+
+.cinescope-rich-content p:has(> .cinescope-image-align-inline){text-align:center}
+.cinescope-rich-content .cinescope-image-align-inline{margin-left:auto;margin-right:auto}

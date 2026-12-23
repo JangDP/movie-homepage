@@ -118,7 +118,7 @@ export const CinescopeImage = Node.create({
       const img = document.createElement("img");
       img.src = node.attrs.src; img.alt = node.attrs.alt || ""; img.referrerPolicy = "no-referrer"; img.draggable = false;
       img.style.width = "100%"; img.style.display = "block";
-      if (node.attrs.heightPx) { img.style.height = node.attrs.heightPx + "px"; img.style.objectFit = "cover"; }
+      if (node.attrs.heightPx) { img.style.height = node.attrs.heightPx + "px"; img.style.objectFit = "contain"; }
       const cap = document.createElement("figcaption"); cap.className = "cinescope-caption"; cap.textContent = node.attrs.caption || "";
       const handle = document.createElement("div");
       handle.textContent = "↘";
@@ -130,7 +130,7 @@ export const CinescopeImage = Node.create({
         const move = (ev: PointerEvent) => {
           const w = Math.max(80, Math.round(startW + ev.clientX - startX));
           const h = Math.max(60, Math.round(startH + ev.clientY - startY));
-          dom.style.width = w + "px"; img.style.height = h + "px"; img.style.objectFit = "cover";
+          dom.style.width = w + "px"; img.style.height = h + "px"; img.style.objectFit = "contain";
           (dom as any)._w = w; (dom as any)._h = h;
         };
         const up = () => {
@@ -172,7 +172,7 @@ export const CinescopeImage = Node.create({
     const widthPx = Number(attrs.widthPx) > 0 ? Math.round(Number(attrs.widthPx)) : null;
     const heightPx = Number(attrs.heightPx) > 0 ? Math.round(Number(attrs.heightPx)) : null;
     const figureStyle = widthPx ? `width: min(100%, ${widthPx}px); max-width: 100%` : "";
-    const imgStyle = heightPx ? `height: ${heightPx}px; object-fit: cover; width: 100%` : "";
+    const imgStyle = heightPx ? `height: ${heightPx}px; object-fit: contain; width: 100%` : "";
 
     return [
       "figure",
