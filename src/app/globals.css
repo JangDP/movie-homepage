@@ -348,3 +348,6 @@ a {
 
 .cinescope-rich-content .cinescope-image{padding:0!important;margin:0 4px 1rem!important;box-sizing:border-box}
 .cinescope-rich-content .cinescope-image img{width:100%!important}
+
+.cinescope-rich-content .cinescope-image{border:1px solid #e3ded2;border-radius:.5rem;background:#fffdf8;overflow:hidden}
+.cinescope-rich-content .cinescope-image img{border:0!important;border-radius:0!important}
