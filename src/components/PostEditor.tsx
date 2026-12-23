@@ -606,7 +606,7 @@ function EditorToolbar({
       <ToolbarButton active={currentEditor.isActive("blockquote")} onClick={() => currentEditor.chain().focus().toggleBlockquote().run()}>인용</ToolbarButton>
       <ToolbarButton onClick={() => currentEditor.chain().focus().setHorizontalRule().run()}>구분선</ToolbarButton>
       <ToolbarButton onClick={onOpenMedia}>본문 이미지 추가</ToolbarButton>
-      <ToolbarButton onClick={insertYoutube}>유튜브</ToolbarButton>
+      
       <ToolbarButton onClick={() => currentEditor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}>표</ToolbarButton>
       <ToolbarButton disabled={!currentEditor.can().addColumnAfter()} onClick={() => currentEditor.chain().focus().addColumnAfter().run()}>열+</ToolbarButton>
       <ToolbarButton disabled={!currentEditor.can().addRowAfter()} onClick={() => currentEditor.chain().focus().addRowAfter().run()}>행+</ToolbarButton>
