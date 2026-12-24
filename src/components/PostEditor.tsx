@@ -926,7 +926,7 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
         addNodeView() {
           return ({ node, getPos, editor }) => {
             const dom = document.createElement("div");
-            dom.style.cssText = "position:relative;margin:1rem auto;width:min(100%," + (node.attrs.width || 640) + "px)";
+            dom.style.cssText = "position:relative;margin:1rem auto;width:min(100%," + Math.min(node.attrs.width || 640, 640) + "px)";
             const iframe = document.createElement("iframe");
             iframe.src = node.attrs.src; iframe.style.cssText = "pointer-events:none;width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px;display:block;background:#000";
             iframe.setAttribute("allowfullscreen", "true");
