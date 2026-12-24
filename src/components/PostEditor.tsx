@@ -922,29 +922,7 @@ export function PostEditor({ postId }: PostEditorProps = {}) {
         },
       }),
       CinescopeImage,
-      Youtube.extend({
-        addNodeView() {
-          return ({ node, getPos, editor }) => {
-            const dom = document.createElement("div");
-            dom.style.cssText = "position:relative;margin:1rem auto;width:min(100%," + Math.min(node.attrs.width || 640, 640) + "px)";
-            const iframe = document.createElement("iframe");
-            iframe.src = node.attrs.src; iframe.style.cssText = "pointer-events:none;width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px;display:block;background:#000";
-            iframe.setAttribute("allowfullscreen", "true");
-            const handle = document.createElement("div");
-            handle.textContent = "↘";
-            handle.style.cssText = "position:absolute;right:2px;bottom:2px;width:28px;height:28px;background:#c8402a;color:#fff;display:flex;align-items:center;justify-content:center;cursor:nwse-resize;border-radius:4px;z-index:5;touch-action:none;user-select:none";
-            handle.addEventListener("pointerdown", (e) => {
-              e.preventDefault(); e.stopPropagation();
-              const startX = e.clientX; const startW = dom.offsetWidth;
-              const move = (ev: PointerEvent) => { const w = Math.max(200, Math.round(startW + ev.clientX - startX)); dom.style.width = w + "px"; (dom as any)._w = w; };
-              const up = () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); const pos = typeof getPos === "function" ? getPos() : null; if (pos != null && (dom as any)._w) editor.chain().focus().setNodeSelection(pos).updateAttributes("youtube", { width: (dom as any)._w, height: Math.round((dom as any)._w * 9 / 16) }).run(); };
-              window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
-            });
-            dom.append(iframe, handle);
-            return { dom, update: () => false, ignoreMutation: () => true };
-          };
-        },
-      }).configure({ controls: true, nocookie: true }),
+      Youtube.configure({ controls: true, nocookie: true, HTMLAttributes: { class: "aspect-video max-w-[640px] mx-auto rounded-lg border border-zinc-800 bg-black" } }),
       TextAlign.configure({
         types: ["heading", "paragraph"],
         defaultAlignment: "center",
