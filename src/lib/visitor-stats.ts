@@ -89,6 +89,32 @@ export function calculatePercentChange(current: number, previous: number) {
   return ((current - previous) / previous) * 100;
 }
 
+// 리퍼러 스팸: 가짜 유입 경로로 통계에 도메인을 띄우는 봇들. 기록·표시에서 제외한다.
+const REFERRER_SPAM_DOMAINS = [
+  "linkchex.com",
+  "semalt.com",
+  "buttons-for-website.com",
+  "darodar.com",
+  "ilovevitaly.com",
+  "trafficmonetize.org",
+  "best-seo-offer.com",
+  "free-share-buttons.com",
+  "get-free-traffic-now.com",
+  "o-o-6-o-o.com",
+  "hulfingtonpost.com",
+  "econom.co",
+  "ranksonic.com",
+  "sitevaluation.org",
+  "traffic2money.com",
+];
+
+export function isReferrerSpamSource(source: string) {
+  const host = source.trim().toLowerCase().replace(/^www\./, "");
+  return REFERRER_SPAM_DOMAINS.some(
+    (domain) => host === domain || host.endsWith(`.${domain}`),
+  );
+}
+
 export function detectTrafficSource(referrer: string, currentHost: string) {
   if (!referrer) return "직접 접속";
   try {
@@ -111,7 +137,7 @@ export async function trackTrafficSourceOnce() {
   if (sessionStorage.getItem("cinescope_source_tracked")) return;
   sessionStorage.setItem("cinescope_source_tracked", "1");
   const source = detectTrafficSource(document.referrer, window.location.hostname);
-  if (source === "사이트 내 이동") return;
+  if (source === "사이트 내 이동" || isReferrerSpamSource(source)) return;
   const { error } = await supabase.rpc("track_traffic_source", { input_source: source });
   if (error) console.error("[traffic_source]", error.message);
 }

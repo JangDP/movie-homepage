@@ -8,6 +8,7 @@ import {
   addDays,
   getDateRange,
   getKoreaDateKey,
+  isReferrerSpamSource,
   type VisitorStatsRow,
 } from "@/lib/visitor-stats";
 import { canViewVisitorStats } from "@/types/admin";
@@ -228,7 +229,10 @@ export function AdminVisitorsDashboard() {
       const { data: sourceData } = await (supabase as unknown as { from: (t: string) => { select: (c: string) => { gte: (c: string, v: string) => Promise<{ data: unknown }> } } }).from("traffic_sources").select("source,count,visit_date").gte("visit_date", addDays(getKoreaDateKey(), -29));
       if (Array.isArray(sourceData)) {
         const map = new Map<string, number>();
-        for (const row of sourceData as { source: string; count: number }[]) map.set(row.source, (map.get(row.source) ?? 0) + row.count);
+        for (const row of sourceData as { source: string; count: number }[]) {
+          if (isReferrerSpamSource(row.source)) continue;
+          map.set(row.source, (map.get(row.source) ?? 0) + row.count);
+        }
         setSources([...map.entries()].map(([source, count]) => ({ source, count })).sort((a, b) => b.count - a.count));
       }
     }
