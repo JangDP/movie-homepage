@@ -6,6 +6,8 @@ type MediaFileRow = Database["public"]["Tables"]["media_files"]["Row"];
 
 export const MEDIA_BUCKET = "media";
 export const MAX_MEDIA_FILE_SIZE = 20 * 1024 * 1024;
+export const MAX_MEDIA_UPLOAD_FILES = 10;
+export const MAX_MEDIA_UPLOAD_TOTAL_SIZE = 50 * 1024 * 1024;
 export const SUPPORTED_IMAGE_TYPES = [
   "image/jpeg",
   "image/jpg",
@@ -251,6 +253,14 @@ export async function enrichMediaUsage(files: MediaFile[]) {
 export async function uploadMediaFiles(files: File[], uploadedBy?: string | null) {
   if (!supabase) {
     throw new Error("Supabase가 설정되지 않았습니다.");
+  }
+
+  if (files.length > MAX_MEDIA_UPLOAD_FILES) {
+    throw new Error(`이미지는 한 번에 최대 ${MAX_MEDIA_UPLOAD_FILES}개까지 업로드할 수 있습니다.`);
+  }
+
+  if (files.reduce((sum, file) => sum + file.size, 0) > MAX_MEDIA_UPLOAD_TOTAL_SIZE) {
+    throw new Error("한 번에 업로드하는 이미지 합계는 최대 50MB까지 가능합니다.");
   }
 
   const uploaded: MediaFile[] = [];

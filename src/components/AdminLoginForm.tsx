@@ -72,10 +72,6 @@ export function AdminLoginForm() {
       return;
     }
 
-    console.log("[Admin login submit]", {
-      email: normalizedEmail,
-      supabase: supabaseDebug,
-    });
 
     setPending(true);
     setState({ type: "idle", message: "" });
@@ -85,11 +81,6 @@ export function AdminLoginForm() {
       password,
     });
 
-    console.log("[Admin login result]", {
-      hasSession: Boolean(data.session),
-      userEmail: data.user?.email,
-      error,
-    });
 
     setPending(false);
 

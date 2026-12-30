@@ -128,7 +128,12 @@ export function detectTrafficSource(referrer: string, currentHost: string) {
     if (host === "x.com" || host.includes("twitter.")) return "X(트위터)";
     if (host.includes("facebook.")) return "페이스북";
     if (host.includes("bing.")) return "빙 검색";
-    return host;
+    if (host.includes("duckduckgo.")) return "덕덕고 검색";
+    if (host.includes("threads.")) return "스레드";
+    if (host.includes("tiktok.")) return "틱톡";
+    if (host.includes("reddit.")) return "레딧";
+    // 허용 목록에 없는 출처는 임의 이름으로 카운트를 부풀릴 수 없게 묶는다.
+    return "알 수 없음";
   } catch { return "알 수 없음"; }
 }
 
