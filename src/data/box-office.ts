@@ -1,6 +1,6 @@
 // 박스오피스·개봉 예정 데이터. 수치는 영화진흥위원회 통합전산망 보도 기준이며,
 // 갱신할 때는 asOf와 항목만 바꾸면 홈 섹션에 그대로 반영됩니다.
-export const boxOfficeAsOf = "2026-12-29 마감";
+export const boxOfficeAsOf = "2026-12-30 마감";
 
 export type BoxOfficeEntry = {
   rank: number;
@@ -11,19 +11,19 @@ export type BoxOfficeEntry = {
 };
 
 export const boxOfficeTop10: BoxOfficeEntry[] = [
-  { rank: 1, title: "어벤져스: 둠스데이", dailyAudience: 88979, cumulativeAudience: 4766784, poster: "https://cdnweb01.wikitree.co.kr/webdata/editor/202608/18/img_20260818132011_6d44170d.jpg" },
-  { rank: 2, title: "듄: 파트 3", dailyAudience: 48075, cumulativeAudience: 1273136, poster: "https://img.etoday.co.kr/pto_db/2026/11/20261130135937_2426024_1200_1713.jpg" },
-  { rank: 3, title: "극장판 짱구는 못말려: 기기괴괴! 나의 요괴 바캉스", dailyAudience: 9230, cumulativeAudience: 566468, poster: "https://ouhlwmtwgxewrktgrzkd.supabase.co/storage/v1/object/public/event-goods/covers/aa502a8a3b7c46035cd355f5d3e32778b8852f77828cae2472c5522293394a5c.webp" },
-  { rank: 4, title: "앵그리버드 3: 버드 아일랜드를 지켜라!", dailyAudience: 5626, cumulativeAudience: 92213 },
-  { rank: 5, title: "유 캔 씨 에브리씽", dailyAudience: 3706, cumulativeAudience: 104048, poster: "https://thumb.mt.co.kr/cdn-cgi/image/f=avif/21/2026/11/2026110614247243365_1.jpg" },
-  { rank: 6, title: "극장판 치이카와: 인어 섬의 비밀", dailyAudience: 3496, cumulativeAudience: 3367348 },
-  { rank: 7, title: "폭설", dailyAudience: 3099, cumulativeAudience: 1411008, poster: "https://photo.newsen.com/news_photo/2026/10/27/202610271336436710_1.jpg" },
-  { rank: 8, title: "파더랜드", dailyAudience: 2467, cumulativeAudience: 17079 },
-  { rank: 9, title: "러브 액츄얼리", dailyAudience: 2278, cumulativeAudience: 360449 },
-  { rank: 10, title: "와일드우드", dailyAudience: 1508, cumulativeAudience: 4649 },
+  { rank: 1, title: "어벤져스: 둠스데이", dailyAudience: 99888, cumulativeAudience: 4866676, poster: "https://cdnweb01.wikitree.co.kr/webdata/editor/202608/18/img_20260818132011_6d44170d.jpg" },
+  { rank: 2, title: "듄: 파트 3", dailyAudience: 59591, cumulativeAudience: 1332725, poster: "https://img.etoday.co.kr/pto_db/2026/11/20261130135937_2426024_1200_1713.jpg" },
+  { rank: 3, title: "실연당한 사람들을 위한 일곱 시 조찬모임", dailyAudience: 50209, cumulativeAudience: 64530 },
+  { rank: 4, title: "신병 더 무비: 군병원에 귀신이 산다", dailyAudience: 42642, cumulativeAudience: 46614 },
+  { rank: 5, title: "극장판 짱구는 못말려: 기기괴괴! 나의 요괴 바캉스", dailyAudience: 9149, cumulativeAudience: 575617, poster: "https://ouhlwmtwgxewrktgrzkd.supabase.co/storage/v1/object/public/event-goods/covers/aa502a8a3b7c46035cd355f5d3e32778b8852f77828cae2472c5522293394a5c.webp" },
+  { rank: 6, title: "앵그리버드 3: 버드 아일랜드를 지켜라!", dailyAudience: 5129, cumulativeAudience: 97342 },
+  { rank: 7, title: "극장판 치이카와: 인어 섬의 비밀", dailyAudience: 4208, cumulativeAudience: 3371556 },
+  { rank: 8, title: "유 캔 씨 에브리씽", dailyAudience: 3584, cumulativeAudience: 107632, poster: "https://thumb.mt.co.kr/cdn-cgi/image/f=avif/21/2026/11/2026110614247243365_1.jpg" },
+  { rank: 9, title: "천사의 알", dailyAudience: 2467, cumulativeAudience: 2725 },
+  { rank: 10, title: "파더랜드", dailyAudience: 2318, cumulativeAudience: 19397 },
 ];
 
-export const presaleAsOf = "2026-12-30 오전";
+export const presaleAsOf = "2026-12-31 오전";
 
 export type PresaleEntry = {
   rank: number;
@@ -34,8 +34,10 @@ export type PresaleEntry = {
 };
 
 export const presaleTop: PresaleEntry[] = [
-  { rank: 1, title: "듄: 파트 3", audience: 158638, rate: 29.2, poster: "https://img.etoday.co.kr/pto_db/2026/11/20261130135937_2426024_1200_1713.jpg" },
-  { rank: 2, title: "어벤져스: 둠스데이", audience: 120908, rate: 22.3, poster: "https://cdnweb01.wikitree.co.kr/webdata/editor/202608/18/img_20260818132011_6d44170d.jpg" },
+  { rank: 1, title: "듄: 파트 3", audience: 161198, rate: 29.7, poster: "https://img.etoday.co.kr/pto_db/2026/11/20261130135937_2426024_1200_1713.jpg" },
+  { rank: 2, title: "어벤져스: 둠스데이", audience: 122268, rate: 22.5, poster: "https://cdnweb01.wikitree.co.kr/webdata/editor/202608/18/img_20260818132011_6d44170d.jpg" },
+  { rank: 3, title: "실연당한 사람들을 위한 일곱 시 조찬모임", audience: 51170, rate: 9.4 },
+  { rank: 4, title: "신병 더 무비: 군병원에 귀신이 산다", audience: 47843, rate: 8.8 },
 ];
 
 export type UpcomingRelease = {
